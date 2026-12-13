@@ -37,8 +37,8 @@
       send('consent','default',{...denied});
       send('consent','update',{...denied,analytics_storage:'granted'});
       send('js',new Date(now()));
-      send('config',id,{...page,send_page_view:false,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:90*86400,cookie_update:false,linker:{accept_incoming:false}});
-      send('event','page_view',{...page,send_to:id});
+      // Let the Google tag send its normal page view; do not send a second manual one.
+      send('config',id,{...page,send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:90*86400,cookie_update:false,linker:{accept_incoming:false}});
       if(!loaded){loaded=true;loadTag()}
     }
     function stop(){

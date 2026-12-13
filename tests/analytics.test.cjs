@@ -28,10 +28,11 @@ test('godkännande ger en sidvisning utan frågeparametrar, fragment eller perso
   const f=fixture({url:'https://kavor.se/?email=someone@example.test&token=private#access_token=secret'});
   f.controller.boot();f.controller.decide('granted');f.controller.decide('granted');
   assert.equal(f.actions.filter(x=>x==='load').length,1);
-  const views=f.calls.filter(x=>x[0]==='event'&&x[1]==='page_view');assert.equal(views.length,1);
-  assert.equal(views[0][2].page_location,'https://kavor.se/');assert.equal(views[0][2].page_referrer,'https://example.test/');
+  const configs=f.calls.filter(x=>x[0]==='config');assert.equal(configs.length,1);
+  assert.equal(configs[0][2].page_location,'https://kavor.se/');assert.equal(configs[0][2].page_referrer,'https://example.test/');
+  assert.equal(f.calls.filter(x=>x[0]==='event'&&x[1]==='page_view').length,0,'Ingen extra manuell sidvisning ska skickas.');
   assert.doesNotMatch(JSON.stringify(f.calls),/someone|private|access_token|secret/);
-  const config=f.calls.find(x=>x[0]==='config')[2];assert.equal(config.send_page_view,false);assert.equal(config.allow_google_signals,false);assert.equal(config.allow_ad_personalization_signals,false);
+  const config=f.calls.find(x=>x[0]==='config')[2];assert.equal(config.send_page_view,true);assert.equal(config.allow_google_signals,false);assert.equal(config.allow_ad_personalization_signals,false);
   const update=f.calls.find(x=>x[0]==='consent'&&x[1]==='update')[2];assert.equal(update.analytics_storage,'granted');assert.equal(update.ad_storage,'denied');assert.equal(update.ad_user_data,'denied');assert.equal(update.ad_personalization,'denied');
   assert.equal(JSON.parse(f.raw()).choice,'granted');
 });
