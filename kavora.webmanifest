@@ -1,6 +1,6 @@
 {
-  "name": "Kavora – Kavors företagsassistent",
-  "short_name": "Kavora",
+  "name": "Kavor Admin",
+  "short_name": "Kavor Admin",
   "description": "Kundärenden, ekonomi, företagskunder, beställningar och uppgifter för Kavor.",
   "start_url": "/admin.html",
   "scope": "/",

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="robots" content="noindex,nofollow">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net; style-src 'self'; img-src 'self' data:; connect-src 'self' https://knhidfmifdsfajtqzojy.supabase.co; object-src 'none'; base-uri 'self'; form-action 'self'">
-  <title>Kavora – Kavors adminassistent</title>
+  <title>Kavor Admin</title>
   <meta name="theme-color" content="#0b1014">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,9 +17,9 @@
 <body>
   <div class="admin-shell">
     <aside class="sidebar" aria-label="Huvudmeny">
-      <a class="brand" href="admin.html" aria-label="Kavora – Kavors adminassistent">
+      <a class="brand" href="admin.html" aria-label="Kavor Admin">
         <img src="assets/logo-kavor-gold.png" alt="Kavor">
-        <span>Kavora</span>
+        <span>Administration</span>
       </a>
       <nav id="adminNav" hidden>
         <button class="nav-button active" data-view="overview"><span>Översikt</span></button>
@@ -40,15 +40,16 @@
     <main>
       <section class="login-panel" id="loginPanel">
         <div class="login-card">
-          <p class="eyebrow">KAVORA</p>
-          <h1>Din digitala Kavor-assistent</h1>
-          <p>Samla kundärenden, ekonomi, butiksstatus, annonser, företag, beställningar, dokument och påminnelser på ett ställe.</p>
+          <p class="eyebrow">ADMINISTRATION</p>
+          <h1>Logga in på Kavor Admin</h1>
+          <p>Använd det Kavor-konto som har administratörsbehörighet för att hantera kunder, ekonomi och licenser.</p>
           <form id="loginForm" class="stack-form">
             <label>E-post<input id="loginEmail" type="email" autocomplete="username" required></label>
             <label>Lösenord<input id="loginPassword" type="password" autocomplete="current-password" required></label>
             <button class="primary-button" type="submit">Logga in säkert</button>
           </form>
           <p class="form-message" id="loginMessage" role="status"></p>
+          <a class="text-button" href="account.html#showRecovery">Glömt lösenordet? Gå till Kavor-kontot</a>
         </div>
       </section>
 
@@ -56,9 +57,10 @@
         <div class="login-card">
           <p class="eyebrow">FÖRSTA GÅNGEN</p>
           <h1>Kontot behöver administratörsbehörighet</h1>
-          <p>Databasschemat måste installeras och ditt användar-id läggas till en gång i Supabase. Instruktionen finns i <strong>docs/KAVOR-ADMIN-SETUP.md</strong>.</p>
+          <p>Kontrollera att du använder rätt Kavor-konto. Välj ett annat konto om du saknar administratörsbehörighet.</p>
           <div class="copy-row"><code id="currentUserId"></code><button type="button" id="copyUserId">Kopiera id</button></div>
           <button class="secondary-button" id="retryAdminButton" type="button">Kontrollera igen</button>
+          <button class="text-button" id="switchAccountButton" type="button">Logga ut och byt konto</button>
           <p class="form-message" id="setupMessage" role="status"></p>
         </div>
       </section>
@@ -66,12 +68,12 @@
       <section class="workspace" id="workspace" hidden>
         <header class="topbar">
           <div>
-            <p class="eyebrow">KAVORA</p>
+            <p class="eyebrow">KAVOR ADMIN</p>
             <h1 id="viewTitle">Översikt</h1>
             <p id="todayText"></p>
           </div>
           <div class="topbar-actions">
-            <button class="secondary-button" id="installKavoraButton" type="button" hidden>Installera på mobilen</button>
+            <button class="secondary-button" id="installAdminButton" type="button" hidden>Installera på mobilen</button>
             <button class="secondary-button" id="newTaskButton" type="button">Ny uppgift</button>
             <button class="primary-button" id="newOrderButton" type="button">Ny beställning</button>
           </div>
@@ -107,7 +109,7 @@
 
         <section class="view" data-view-panel="cases">
           <article class="panel">
-            <div class="panel-heading"><div><h2>Kundärenden från Kavora</h2><p>Besökare som uttryckligen har bett om personlig hjälp.</p></div><div class="filter-row compact"><button class="filter active" data-case-filter="active">Aktiva</button><button class="filter" data-case-filter="all">Alla</button></div></div>
+            <div class="panel-heading"><div><h2>Kundärenden</h2><p>Besökare som uttryckligen har bett om personlig hjälp.</p></div><div class="filter-row compact"><button class="filter active" data-case-filter="active">Aktiva</button><button class="filter" data-case-filter="all">Alla</button></div></div>
             <div class="table-wrap"><table><thead><tr><th>Datum</th><th>Kund</th><th>Ärende</th><th>Status</th><th></th></tr></thead><tbody id="casesTable"></tbody></table></div>
           </article>
         </section>
@@ -135,7 +137,7 @@
             <article class="metric-card danger"><span>Kostnader</span><strong id="financeExpenses">0 kr</strong><small>exkl. moms</small></article>
             <article class="metric-card success"><span>Preliminärt resultat</span><strong id="financeResult">0 kr</strong><small>inbetalt minus kostnader</small></article>
           </div>
-          <article class="panel finance-notice"><strong>Ekonomiöversikt – inte bokföring.</strong> Fortnox är fortsatt källa för fakturor, moms och bokföring. Kavora hjälper dig att följa läget.</article>
+          <article class="panel finance-notice"><strong>Ekonomiöversikt – inte bokföring.</strong> Fortnox är fortsatt källa för fakturor, moms och bokföring.</article>
           <div class="metric-grid finance-metrics compact-metrics">
             <article class="metric-card danger"><span>Periodens kostnader</span><strong id="financePeriodExpenses">0 kr</strong><small>exkl. moms</small></article>
             <article class="metric-card"><span>Ingående moms</span><strong id="financePeriodVat">0 kr</strong><small>registrerad för perioden</small></article>
@@ -143,19 +145,19 @@
             <article class="metric-card success"><span>Klara för Fortnox</span><strong id="financeReadyExpenses">0</strong><small>inte bokförda ännu</small></article>
           </div>
           <article class="panel">
-            <div class="panel-heading"><div><h2>Kostnadsinkorg</h2><p>Fota eller ladda upp underlaget. Kavora sorterar privat under Ekonomi → år → månad → kategori.</p></div><div class="heading-actions"><input id="expenseMonth" type="month" aria-label="Välj kostnadsmånad"><button class="secondary-button" id="printExpenseSummaryButton" type="button">Sammanställning</button><button class="secondary-button" id="exportExpensesButton" type="button">Fortnox-underlag</button><button class="primary-button" id="newExpenseButton" type="button">+ Kostnad</button></div></div>
+            <div class="panel-heading"><div><h2>Kostnadsinkorg</h2><p>Fota eller ladda upp underlaget. Det sparas privat under Ekonomi → år → månad → kategori.</p></div><div class="heading-actions"><input id="expenseMonth" type="month" aria-label="Välj kostnadsmånad"><button class="secondary-button" id="printExpenseSummaryButton" type="button">Sammanställning</button><button class="secondary-button" id="exportExpensesButton" type="button">Fortnox-underlag</button><button class="primary-button" id="newExpenseButton" type="button">+ Kostnad</button></div></div>
             <div class="table-wrap"><table><thead><tr><th>Datum</th><th>Leverantör</th><th>Beskrivning</th><th>Belopp</th><th>Moms</th><th>Underlag</th><th>Status</th><th></th></tr></thead><tbody id="expensesTable"></tbody></table></div>
           </article>
         </section>
 
         <section class="view" data-view-panel="integrations">
           <article class="panel">
-            <div class="panel-heading"><div><h2>Kavors tjänster</h2><p>Kavora använder säkra API-anslutningar – aldrig dina vanliga lösenord.</p></div></div>
+            <div class="panel-heading"><div><h2>Kavors tjänster</h2><p>Välj en tjänst för att hämta aktuell status.</p></div></div>
             <div class="integration-grid" id="integrationGrid"></div>
           </article>
           <article class="panel integration-policy">
-            <h2>Så arbetar Kavora</h2>
-            <ul><li>Läser lanseringsstatus, nedladdningar, intäkter och annonskostnader.</li><li>Samlar avvikelser och åtgärder i din översikt.</li><li>Publicering, prisändringar, annonser och budgetändringar kräver alltid ditt godkännande.</li><li>Hemliga nycklar lagras som serverhemligheter och visas aldrig i webbläsaren.</li></ul>
+            <h2>Manuell synkronisering</h2>
+            <p>Synkronisering läser uppgifter från tjänsten. Den publicerar inte appar och ändrar inte priser, annonser eller budgetar.</p>
           </article>
         </section>
 
@@ -260,7 +262,7 @@
 
   <dialog id="expenseDialog">
     <form method="dialog" id="expenseForm" class="dialog-form">
-      <div class="dialog-heading"><div><p class="eyebrow">KAVORA EKONOMI</p><h2 id="expenseDialogTitle">Ny kostnad</h2></div><button class="icon-button" value="cancel" aria-label="Stäng">×</button></div>
+      <div class="dialog-heading"><div><p class="eyebrow">KAVOR EKONOMI</p><h2 id="expenseDialogTitle">Ny kostnad</h2></div><button class="icon-button" value="cancel" aria-label="Stäng">×</button></div>
       <input id="expenseId" type="hidden">
       <div class="form-grid">
         <label>Datum<input id="expenseDate" type="date" required></label>
@@ -283,6 +285,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="account-config.js"></script>
-  <script src="admin.js?v=10"></script>
+  <script src="admin.js?v=13"></script>
 </body>
 </html>

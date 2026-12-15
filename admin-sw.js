@@ -1,7 +1,9 @@
-const CACHE='kavora-shell-v10';
-const SHELL=['/admin.html','/admin.css','/admin.js?v=10','/account-config.js','/kavora.webmanifest','/assets/logo-kavor-gold.png','/assets/apple-touch-icon.png','/assets/favicon-192.png'];
+const CACHE='kavor-admin-shell-v13';
+const SHELL=['/admin.html','/admin.css','/admin.js?v=13','/account-config.js','/kavora.webmanifest','/assets/logo-kavor-gold.png','/assets/apple-touch-icon.png','/assets/favicon-192.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(SHELL))));
-self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(key=>key!==CACHE).map(key=>caches.delete(key))))));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(
+  keys.filter(key=>key!==CACHE && /^(kavora|kavor-admin)-shell-v\d+$/.test(key)).map(key=>caches.delete(key))
+))));
 self.addEventListener('fetch',event=>{
   const request=event.request;
   if(request.method!=='GET')return;

@@ -41,6 +41,7 @@
   }
   function errorText(error){
     const text=String(error?.message||error||'Något gick fel.');
+    if(/invalid login credentials/i.test(text))return 'E-postadressen eller lösenordet är fel. Försök igen eller välj Glömt lösenordet på kontosidan.';
     if(/relation .* does not exist|Could not find the table|404/i.test(text))return 'Admin-databasen är inte installerad ännu.';
     if(/row-level security|permission denied/i.test(text))return 'Kontot saknar administratörsbehörighet.';
     return text;
@@ -104,21 +105,20 @@
 
   async function refreshData(){
     try{
-      const [companies,orders,tasks,documents,cases,expenses,integrations]=await Promise.all([
+      const [companies,orders,tasks,documents,cases,expenses]=await Promise.all([
         api('/rest/v1/business_companies?select=*&order=created_at.desc'),
         api('/rest/v1/business_orders?select=*,business_companies(id,name)&order=created_at.desc'),
         api('/rest/v1/business_tasks?select=*,business_companies(id,name)&order=due_date.asc,created_at.desc'),
         api('/rest/v1/business_documents?select=*,business_companies(id,name)&order=created_at.desc'),
         api('/rest/v1/support_cases?select=*&order=created_at.desc'),
-        api('/rest/v1/business_expenses?select=*&order=expense_date.desc,created_at.desc'),
-        api('/rest/v1/kavora_integrations?select=*&order=provider.asc')
+        api('/rest/v1/business_expenses?select=*&order=expense_date.desc,created_at.desc')
       ]);
-      state.companies=companies||[];state.orders=orders||[];state.tasks=tasks||[];state.documents=documents||[];state.cases=cases||[];state.expenses=expenses||[];state.integrations=integrations||[];
+      state.companies=companies||[];state.orders=orders||[];state.tasks=tasks||[];state.documents=documents||[];state.cases=cases||[];state.expenses=expenses||[];
       renderAll();
     }catch(error){showMessage(errorText(error),'error')}
   }
 
-  function renderAll(){renderMetrics();renderNextActions();renderPipeline();renderCases();renderCompanies();renderOrders();renderFinance();renderExpenses();renderIntegrations();renderTasks();renderDocuments();fillCompanySelects()}
+  function renderAll(){renderMetrics();renderNextActions();renderPipeline();renderCases();renderCompanies();renderOrders();renderFinance();renderExpenses();renderTasks();renderDocuments();fillCompanySelects()}
   function renderMetrics(){
     $('#metricAction').textContent=state.orders.filter(order=>!['licenses_delivered','cancelled'].includes(order.status)).length;
     $('#metricOverdue').textContent=state.tasks.filter(task=>task.status==='open'&&task.due_date&&task.due_date<todayIso).length;
@@ -181,11 +181,19 @@
     const rows=periodExpenses();
     $('#expensesTable').innerHTML=rows.length?rows.map(item=>`<tr><td>${formatDate(item.expense_date)}</td><td>${escapeHtml(item.supplier||'–')}<small>${escapeHtml(paymentMethodLabels[item.payment_method]||'')}</small></td><td><strong>${escapeHtml(item.description)}</strong><small>${escapeHtml(statusLabels[item.category]||item.category)}${item.reference?` · ${escapeHtml(item.reference)}`:''}</small></td><td>${formatMoney(expenseTotal(item))}<small>${formatMoney(item.amount_ex_vat)} exkl.</small></td><td>${formatMoney(item.vat_amount)}</td><td>${item.receipt_storage_path?`<button class="table-action" data-open-expense-receipt="${item.id}">Öppna</button>`:'<span class="badge missing_receipt">Saknas</span>'}</td><td><span class="badge ${escapeHtml(item.status||'missing_receipt')}">${escapeHtml(statusLabels[item.status]||statusLabels.missing_receipt)}</span></td><td><button class="table-action" data-edit-expense="${item.id}">Ändra</button>${item.status==='ready'&&item.receipt_storage_path?` <button class="table-action" data-book-expense="${item.id}">Bokförd</button>`:''} <button class="table-action danger-action" data-delete-expense="${item.id}">Ta bort</button></td></tr>`).join(''):'<tr><td colspan="8"><div class="empty-state">Inga kostnader för vald månad.</div></td></tr>';
   }
+  async function refreshIntegrations(){
+    const grid=$('#integrationGrid');
+    grid.textContent='Hämtar sparad status…';
+    try{
+      state.integrations=await api('/rest/v1/kavora_integrations?select=*&order=provider.asc')||[];
+      renderIntegrations();
+    }catch(error){grid.textContent='Kunde inte läsa integrationsstatus. '+errorText(error)}
+  }
   function renderIntegrations(){
     const definitions=[
       {provider:'app_store_connect',name:'App Store Connect',description:'Appstatus, granskning, nedladdningar och intäkter.'},
       {provider:'google_play',name:'Google Play Console',description:'Lanseringsstatus, installationer, prenumerationer och intäkter.'},
-      {provider:'meta_ads',name:'Meta Ads Manager',description:'Annonskostnader, räckvidd och kampanjresultat.',note:'Läsanslutning via Meta Marketing API. Kavora kan inte skapa eller ändra annonser.'}
+      {provider:'meta_ads',name:'Meta Ads Manager',description:'Annonskostnader, räckvidd och kampanjresultat.',note:'Läsanslutning via Meta Marketing API. Anslutningen kan inte skapa eller ändra annonser.'}
     ];
     $('#integrationGrid').innerHTML=definitions.map(def=>{const item=state.integrations.find(row=>row.provider===def.provider)||{status:'not_connected'};const syncable=['app_store_connect','google_play','meta_ads'].includes(def.provider);const displayStatus=item.status;const appName=item.metadata?.name;const appIdentifier=item.metadata?.bundle_id||item.metadata?.package_name||(item.metadata?.ad_account_id?`Annonskonto ${item.metadata.ad_account_id}`:'');const metaSummary=def.provider==='meta_ads'&&item.status==='connected'?`Senaste 30 dagarna: ${formatMoney(item.metadata?.spend||0)} · ${new Intl.NumberFormat('sv-SE').format(Number(item.metadata?.reach||0))} i räckvidd · ${new Intl.NumberFormat('sv-SE').format(Number(item.metadata?.clicks||0))} klick · ${Number(item.metadata?.active_campaign_count||0)} aktiva kampanjer`:'';return `<article class="integration-card"><h3>${def.name}</h3><p>${def.description}</p>${appName?`<small>${escapeHtml(appName)}${appIdentifier?` · ${escapeHtml(appIdentifier)}`:''}</small>`:''}${metaSummary?`<small>${escapeHtml(metaSummary)}</small>`:''}${def.note?`<small>${escapeHtml(def.note)}</small>`:''}<div class="integration-meta"><span class="badge ${displayStatus}">${escapeHtml(statusLabels[displayStatus]||displayStatus)}</span><button class="table-action" data-configure-integration="${def.provider}">${syncable?(item.status==='connected'?'Synka':'Kontrollera anslutning'):(item.status==='connected'?'Visa':'Anslut säkert')}</button></div>${item.last_synced_at?`<small>Senast synkad ${formatDate(item.last_synced_at)}</small>`:''}${item.last_error?`<small>${escapeHtml(item.last_error)}</small>`:''}</article>`}).join('');
   }
@@ -194,25 +202,25 @@
     showMessage('Kontrollerar App Store Connect…');
     try{
       await api('/functions/v1/kavora-apple',{method:'POST',body:{action:'sync'}});
-      showMessage('App Store Connect är anslutet till Kavora.');
-      await refreshData();
-    }catch(error){showMessage(errorText(error),'error');await refreshData()}
+      showMessage('App Store Connect har synkroniserats.');
+    }catch(error){showMessage(errorText(error),'error')}
+    await refreshIntegrations();
   }
   async function syncGooglePlay(){
     showMessage('Kontrollerar Google Play Console…');
     try{
       await api('/functions/v1/kavora-google-play',{method:'POST',body:{action:'sync'}});
-      showMessage('Google Play Console är anslutet till Kavora.');
-      await refreshData();
-    }catch(error){showMessage(errorText(error),'error');await refreshData()}
+      showMessage('Google Play Console har synkroniserats.');
+    }catch(error){showMessage(errorText(error),'error')}
+    await refreshIntegrations();
   }
   async function syncMetaAds(){
     showMessage('Kontrollerar Meta Ads Manager…');
     try{
       await api('/functions/v1/kavora-meta-ads',{method:'POST',body:{action:'sync'}});
-      showMessage('Meta Ads Manager är anslutet till Kavora med läsbehörighet.');
-      await refreshData();
-    }catch(error){showMessage(errorText(error),'error');await refreshData()}
+      showMessage('Meta Ads Manager har synkroniserats.');
+    }catch(error){showMessage(errorText(error),'error')}
+    await refreshIntegrations();
   }
   function renderTasks(){
     const tasks=state.tasks.filter(task=>state.taskFilter==='all'||task.status===state.taskFilter);
@@ -236,6 +244,7 @@
     $$('.view').forEach(panel=>panel.classList.toggle('active',panel.dataset.viewPanel===view));
     $$('.nav-button').forEach(button=>button.classList.toggle('active',button.dataset.view===view));
     $('#viewTitle').textContent=titles[view]||'Översikt';
+    if(view==='integrations')refreshIntegrations();
     window.scrollTo({top:0,behavior:'smooth'});
   }
   function openCompany(company=null){
@@ -254,7 +263,7 @@
     const due=new Date();due.setDate(due.getDate()+1);$('#taskDueDate').value=localDate(due);$('#taskDialog').showModal();
   }
   function openCase(item){
-    if(!item)return;$('#caseId').value=item.id;$('#caseDialogTitle').textContent=item.subject||'Kundärende';$('#caseStatus').value=item.status;$('#caseNotes').value=item.internal_notes||'';$('#caseContact').innerHTML=`<strong>${escapeHtml(item.name)}</strong><br><a href="mailto:${encodeURIComponent(item.email)}">${escapeHtml(item.email)}</a><br><small>Skickat ${formatDate(item.created_at)} · ${escapeHtml((item.language||'sv').toUpperCase())}</small>`;const transcript=Array.isArray(item.transcript)?item.transcript:[];$('#caseTranscript').innerHTML=transcript.length?transcript.map(message=>`<div class="case-message ${message.role==='assistant'?'assistant':'user'}"><small>${message.role==='assistant'?'Kavora':'Kund'}</small>${escapeHtml(message.content||'')}</div>`).join(''):`<div class="case-message user">${escapeHtml(item.initial_message||item.subject||'')}</div>`;$('#caseEmailLink').href=`mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(`Svar från Kavor: ${item.subject||'din fråga'}`)}`;$('#caseDialog').showModal();
+    if(!item)return;$('#caseId').value=item.id;$('#caseDialogTitle').textContent=item.subject||'Kundärende';$('#caseStatus').value=item.status;$('#caseNotes').value=item.internal_notes||'';$('#caseContact').innerHTML=`<strong>${escapeHtml(item.name)}</strong><br><a href="mailto:${encodeURIComponent(item.email)}">${escapeHtml(item.email)}</a><br><small>Skickat ${formatDate(item.created_at)} · ${escapeHtml((item.language||'sv').toUpperCase())}</small>`;const transcript=Array.isArray(item.transcript)?item.transcript:[];$('#caseTranscript').innerHTML=transcript.length?transcript.map(message=>`<div class="case-message ${message.role==='assistant'?'assistant':'user'}"><small>${message.role==='assistant'?'Automatiskt svar':'Kund'}</small>${escapeHtml(message.content||'')}</div>`).join(''):`<div class="case-message user">${escapeHtml(item.initial_message||item.subject||'')}</div>`;$('#caseEmailLink').href=`mailto:${encodeURIComponent(item.email)}?subject=${encodeURIComponent(`Svar från Kavor: ${item.subject||'din fråga'}`)}`;$('#caseDialog').showModal();
   }
   function openExpense(item=null){
     $('#expenseForm').reset();$('#expenseId').value=item?.id||'';$('#expenseDialogTitle').textContent=item?'Ändra kostnad':'Ny kostnad';
@@ -328,7 +337,7 @@
     }catch(error){showMessage(errorText(error),'error')}
   }
   async function deleteExpense(id){
-    if(!window.confirm('Ta bort den här kostnaden från Kavora? Fortnox påverkas inte.'))return;
+    if(!window.confirm('Ta bort den här kostnaden från Kavor Admin? Fortnox påverkas inte.'))return;
     try{await api(`/rest/v1/business_expenses?id=eq.${id}`,{method:'DELETE'});showMessage('Kostnaden har tagits bort.');await refreshData()}catch(error){showMessage(errorText(error),'error')}
   }
   async function markExpenseBooked(id){
@@ -344,13 +353,13 @@
     const rows=periodExpenses();if(!rows.length){showMessage('Det finns inga kostnader att exportera för vald månad.','error');return}
     const header=['Datum','Leverantör','Beskrivning','Kategori','Kontoförslag','Betalsätt','Belopp exkl moms','Moms','Belopp inkl moms','Referens','Status','Underlagsfil'];
     const lines=[header,...rows.map(item=>[item.expense_date,item.supplier||'',item.description,statusLabels[item.category]||item.category,expenseAccountSuggestions[item.category]||'',paymentMethodLabels[item.payment_method]||'',Number(item.amount_ex_vat||0).toFixed(2),Number(item.vat_amount||0).toFixed(2),expenseTotal(item).toFixed(2),item.reference||'',statusLabels[item.status]||item.status,item.receipt_file_name||''])].map(row=>row.map(csvCell).join(';'));
-    const blob=new Blob([`\ufeff${lines.join('\n')}`],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`kavora-fortnox-underlag-${state.expenseMonth||'alla'}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showMessage('Fortnox-underlaget har skapats.')
+    const blob=new Blob([`\ufeff${lines.join('\n')}`],{type:'text/csv;charset=utf-8'}),url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=`kavor-fortnox-underlag-${state.expenseMonth||'alla'}.csv`;link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);showMessage('Fortnox-underlaget har skapats.')
   }
   function printExpenseSummary(){
     const rows=periodExpenses();if(!rows.length){showMessage('Det finns inga kostnader att sammanställa för vald månad.','error');return}
     const ex=rows.reduce((sum,item)=>sum+Number(item.amount_ex_vat||0),0),vat=rows.reduce((sum,item)=>sum+Number(item.vat_amount||0),0),total=ex+vat,win=window.open('','_blank');if(!win){showMessage('Tillåt popup-fönster för att skapa sammanställningen.','error');return}
     const body=rows.map(item=>`<tr><td>${escapeHtml(formatDate(item.expense_date))}</td><td>${escapeHtml(item.supplier||'–')}</td><td>${escapeHtml(item.description)}</td><td>${escapeHtml(statusLabels[item.category]||item.category)}</td><td>${escapeHtml(formatMoney(expenseTotal(item)))}</td><td>${escapeHtml(formatMoney(item.vat_amount))}</td><td>${escapeHtml(statusLabels[item.status]||item.status)}</td></tr>`).join('');
-    win.document.write(`<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>Kostnadssammanställning ${escapeHtml(state.expenseMonth)}</title><style>body{font:14px/1.5 Arial,sans-serif;color:#172027;max-width:1000px;margin:45px auto;padding:0 28px}h1{margin-bottom:4px}p{color:#667}table{width:100%;border-collapse:collapse;margin-top:25px}th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}th{font-size:11px;text-transform:uppercase}.totals{margin:25px 0 0 auto;width:330px}.totals div{display:flex;justify-content:space-between;padding:7px}.grand{font-weight:bold;border-top:2px solid #172027}button{padding:10px 14px}@media print{button{display:none}body{margin:0}}</style></head><body><h1>Kostnadssammanställning</h1><p>Kavor · ${escapeHtml(state.expenseMonth||'Alla perioder')} · framtagen av Kavora</p><table><thead><tr><th>Datum</th><th>Leverantör</th><th>Beskrivning</th><th>Kategori</th><th>Inkl. moms</th><th>Moms</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><div class="totals"><div><span>Exkl. moms</span><span>${escapeHtml(formatMoney(ex))}</span></div><div><span>Moms</span><span>${escapeHtml(formatMoney(vat))}</span></div><div class="grand"><span>Totalt</span><span>${escapeHtml(formatMoney(total))}</span></div></div><button onclick="window.print()">Skriv ut / Spara som PDF</button></body></html>`);win.document.close()
+    win.document.write(`<!doctype html><html lang="sv"><head><meta charset="utf-8"><title>Kostnadssammanställning ${escapeHtml(state.expenseMonth)}</title><style>body{font:14px/1.5 Arial,sans-serif;color:#172027;max-width:1000px;margin:45px auto;padding:0 28px}h1{margin-bottom:4px}p{color:#667}table{width:100%;border-collapse:collapse;margin-top:25px}th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}th{font-size:11px;text-transform:uppercase}.totals{margin:25px 0 0 auto;width:330px}.totals div{display:flex;justify-content:space-between;padding:7px}.grand{font-weight:bold;border-top:2px solid #172027}button{padding:10px 14px}@media print{button{display:none}body{margin:0}}</style></head><body><h1>Kostnadssammanställning</h1><p>Kavor · ${escapeHtml(state.expenseMonth||'Alla perioder')}</p><table><thead><tr><th>Datum</th><th>Leverantör</th><th>Beskrivning</th><th>Kategori</th><th>Inkl. moms</th><th>Moms</th><th>Status</th></tr></thead><tbody>${body}</tbody></table><div class="totals"><div><span>Exkl. moms</span><span>${escapeHtml(formatMoney(ex))}</span></div><div><span>Moms</span><span>${escapeHtml(formatMoney(vat))}</span></div><div class="grand"><span>Totalt</span><span>${escapeHtml(formatMoney(total))}</span></div></div><button onclick="window.print()">Skriv ut / Spara som PDF</button></body></html>`);win.document.close()
   }
   function safeFileName(name){return String(name||'dokument').normalize('NFKD').replace(/[^a-zA-Z0-9._-]+/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'')||'dokument'}
   async function uploadDocument(event){
@@ -382,7 +391,7 @@
   }
 
   function bindEvents(){
-    let installPrompt=null;const installButton=$('#installKavoraButton');
+    let installPrompt=null;const installButton=$('#installAdminButton');
     window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.hidden=false});
     installButton.addEventListener('click',async()=>{if(installPrompt){installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.hidden=true;return}showMessage('På iPhone: öppna admin.html i Safari, tryck Dela och välj Lägg till på hemskärmen.')});
     if(/iPhone|iPad|iPod/i.test(navigator.userAgent)&&!window.matchMedia('(display-mode: standalone)').matches)installButton.hidden=false;
@@ -392,6 +401,11 @@
       try{const {data,error}=await client.auth.signInWithPassword({email:$('#loginEmail').value.trim(),password:$('#loginPassword').value});if(error)throw error;state.session=data.session;$('#signedInAs').textContent=state.session.user?.email||'';$('#signOutButton').hidden=false;message.textContent='';await enterAdmin()}catch(error){message.textContent=errorText(error);message.className='form-message error'}
     });
     $('#signOutButton').addEventListener('click',async()=>{await client.auth.signOut();state.session=null;showLogin()});
+    $('#switchAccountButton').addEventListener('click',async()=>{
+      const {error}=await client.auth.signOut({scope:'local'});
+      if(error){$('#setupMessage').textContent=errorText(error);return}
+      window.location.reload();
+    });
     $('#retryAdminButton').addEventListener('click',enterAdmin);
     $('#copyUserId').addEventListener('click',async()=>{await navigator.clipboard.writeText($('#currentUserId').textContent);$('#setupMessage').textContent='Användar-id kopierat.'});
     $$('.nav-button').forEach(button=>button.addEventListener('click',()=>switchView(button.dataset.view)));
