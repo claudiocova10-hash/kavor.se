@@ -1,0 +1,125 @@
+/* Keep section links clear of the sticky menu, including on notched screens. */
+html {
+  --menu-offset: 6rem;
+  scroll-padding-top: calc(var(--menu-offset) + env(safe-area-inset-top));
+}
+
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  padding: env(safe-area-inset-top) max(16px, env(safe-area-inset-right)) 0 max(16px, env(safe-area-inset-left));
+  border-bottom: 1px solid rgba(212, 165, 86, 0.22);
+  background: rgba(15, 19, 23, 0.96);
+  backdrop-filter: blur(18px);
+}
+
+.nav {
+  max-width: 1180px;
+  min-height: 84px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 2vw, 28px);
+  font: 700 0.92rem/1.25 Inter, system-ui, sans-serif;
+}
+
+.nav a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.625rem;
+  color: #d5d9dc;
+  text-align: center;
+  text-decoration: none;
+  text-wrap: balance;
+}
+
+.nav .brand {
+  margin-right: auto;
+}
+
+.brand img {
+  display: block;
+  width: clamp(158px, 17vw, 205px);
+  max-width: 100%;
+  height: auto;
+}
+
+.nav .nav-status {
+  padding: 0 1rem;
+  border: 1px solid rgba(212, 165, 86, 0.55);
+  border-radius: 999px;
+  color: #f0cf88;
+}
+
+.nav a:hover,
+.nav a:focus-visible,
+.nav a[aria-current],
+body:has(#sa-fungerar:target) .nav a[href="#sa-fungerar"],
+body:has(#funktioner:target) .nav a[href="#funktioner"],
+body:has(#om:target) .nav a[href="#om"],
+body:has(#lansering:target) .nav a[href="#lansering"] {
+  color: #f0cf88;
+  text-decoration: underline;
+  text-underline-offset: 0.22em;
+}
+
+@media (max-width: 68rem) {
+  html {
+    --menu-offset: 6.5rem;
+  }
+
+  .nav {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0 4px;
+    padding: 8px 0 4px;
+    font-size: 0.88rem;
+  }
+
+  .nav a {
+    min-height: 2.375rem;
+    overflow-wrap: anywhere;
+  }
+
+  .nav .brand {
+    grid-area: 1 / 1 / 2 / 4;
+  }
+
+  .nav .nav-status {
+    grid-area: 1 / 4 / 2 / 7;
+    justify-self: end;
+  }
+}
+
+@media (max-width: 46rem) {
+  html {
+    --menu-offset: 8.75rem;
+  }
+
+  .site-header {
+    padding-inline: max(8px, env(safe-area-inset-left)) max(8px, env(safe-area-inset-right));
+  }
+
+  .nav {
+    font-size: clamp(0.8rem, 3.45vw, 0.9rem);
+  }
+
+  .nav a {
+    grid-column: span 2;
+  }
+
+  .nav .brand {
+    margin-left: 6px;
+  }
+
+  .brand img {
+    width: min(36vw, 142px);
+  }
+
+  .nav .nav-status {
+    margin-right: 6px;
+    padding-inline: 0.8rem;
+  }
+}

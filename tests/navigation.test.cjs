@@ -1,0 +1,34 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+
+const read = file => readFileSync(join(__dirname, '..', file), 'utf8');
+const pages = ['index.html', 'handhavandefel-husbil.html', 'account.html', 'support.html', 'activate.html', 'privacy.html'];
+const home = read('index.html');
+
+function menu(html, file) {
+  const nav = html.match(/<nav class="nav"[^>]*>([\s\S]*?)<\/nav>/);
+  assert.ok(nav, file);
+  return Array.from(nav[1].matchAll(/<a [^>]*href="([^"]+)"[^>]*>([^<]+)<\/a>/g),
+    ([, href, label]) => [label, new URL(href, 'https://kavor.se/' + file).href]);
+}
+
+test('Alla publika sidor har samma sju menyval och fungerande länkar till startsidans avsnitt', () => {
+  const expected = menu(home, '');
+  assert.equal(expected.length, 7);
+  for (const [, href] of expected) {
+    const { hash, pathname } = new URL(href);
+    if (hash) {
+      assert.equal(pathname, '/');
+      assert.ok(home.includes(`id="${hash.slice(1)}"`), href);
+    } else {
+      assert.ok(pages.includes(pathname.slice(1)), href);
+    }
+  }
+  for (const page of pages) {
+    const html = read(page);
+    assert.match(html, /href="navigation\.css[?"]/);
+    assert.deepEqual(menu(html, page === 'index.html' ? '' : page), expected, page);
+  }
+});

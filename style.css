@@ -19,7 +19,6 @@
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 96px;
 }
 
 body {
@@ -66,70 +65,9 @@ h3 {
   line-height: 1.2;
 }
 
-.site-header {
-  position: sticky;
-  top: 0;
-  z-index: 30;
-  border-bottom: 1px solid rgba(212, 165, 86, 0.18);
-  background: rgba(15, 19, 23, 0.9);
-  backdrop-filter: blur(18px);
-}
-
-.header-inner,
 .footer-inner {
   width: min(var(--max), calc(100% - 48px));
   margin: 0 auto;
-}
-
-.header-inner {
-  min-height: 84px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 28px;
-}
-
-.brand {
-  flex: 0 0 auto;
-  display: inline-flex;
-  align-items: center;
-  text-decoration: none;
-}
-
-.brand img {
-  display: block;
-  width: clamp(158px, 17vw, 205px);
-  height: auto;
-}
-
-.nav {
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: clamp(14px, 2.1vw, 28px);
-  font-size: 0.92rem;
-}
-
-.nav a {
-  color: #d5d9dc;
-  font-weight: 700;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.nav a:hover,
-.nav a:focus-visible {
-  color: var(--gold-light);
-}
-
-.nav-status {
-  display: inline-flex;
-  min-height: 42px;
-  align-items: center;
-  padding: 0 18px;
-  border: 1px solid rgba(212, 165, 86, 0.5);
-  border-radius: 999px;
-  color: var(--gold-light) !important;
 }
 
 .hero {
@@ -680,10 +618,6 @@ h3 {
 }
 
 @media (max-width: 940px) {
-  .nav > a:not(.support-link):not(.nav-status) {
-    display: none;
-  }
-
   .hero-shell {
     grid-template-columns: minmax(0, 1fr) minmax(270px, 0.58fr);
     gap: 34px;
@@ -703,35 +637,11 @@ h3 {
 }
 
 @media (max-width: 700px) {
-  html {
-    scroll-padding-top: 76px;
-  }
-
-  .header-inner,
   .footer-inner,
   .hero-shell,
   .section,
   .page {
     width: min(100% - 32px, var(--max));
-  }
-
-  .header-inner {
-    min-height: 72px;
-    gap: 16px;
-  }
-
-  .brand img {
-    width: 145px;
-  }
-
-  .nav {
-    gap: 10px;
-    font-size: 0.84rem;
-  }
-
-  .nav-status {
-    min-height: 38px;
-    padding: 0 13px;
   }
 
   .hero {
@@ -823,16 +733,6 @@ h3 {
 }
 
 @media (max-width: 480px) {
-  .nav .support-link {
-    display: none;
-  }
-
-  .nav-status {
-    min-height: 36px;
-    padding: 0 11px;
-    font-size: 0.77rem;
-  }
-
   .hero-shell {
     padding-top: 48px;
   }
@@ -872,17 +772,6 @@ h3 {
 
   .launch-actions {
     display: grid;
-  }
-}
-
-@media (max-width: 360px) {
-  .brand img {
-    width: 118px;
-  }
-
-  .nav-status {
-    padding: 0 8px;
-    font-size: 0.68rem;
   }
 }
 
