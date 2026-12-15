@@ -23,12 +23,20 @@
     .notice{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px}
   </style>
   <link rel="stylesheet" href="navigation.css?v=20261215-1">
+  <link rel="stylesheet" href="appearance.css?v=20261215-2">
+  <script src="appearance.js?v=20261215-2" defer></script>
   <link rel="stylesheet" href="analytics.css?v=20261213-1">
   <script src="analytics-config.js?v=20261213-1" defer></script>
   <script src="analytics-core.js?v=20261213-2" defer></script>
   <script src="analytics.js?v=20261213-1" defer></script>
 </head>
 <body>
+  <div class="scenery" aria-hidden="true">
+    <span class="sunset"></span>
+    <span class="marsh"></span>
+    <span class="moose"></span>
+    <span class="river"></span>
+  </div>
   <header class="site-header">
     <nav class="nav" aria-label="Huvudmeny">
       <a class="brand" href="/" aria-label="Kavor startsida">
@@ -43,7 +51,19 @@
       <a class="nav-status" href="/#lansering">Hämta appen</a>
     </nav>
   </header>
-<main>
+  <div class="social-banner" lang="sv">
+    <div class="social-window">
+      <div class="social-track">
+        <p>Följ oss på
+          <a href="https://www.facebook.com/profile.php?id=61592559572999" target="_blank" rel="noopener noreferrer">Facebook</a>,
+          <a href="https://www.instagram.com/kavor.se/" target="_blank" rel="noopener noreferrer">Instagram</a> och
+          <a href="https://www.linkedin.com/company/kavor-app/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+    <button class="motion-toggle" type="button" aria-label="Pausa bildspel och rullande text" hidden></button>
+  </div>
+<main class="privacy-page">
   <header>
     <h1>Integritetspolicy / Privacy Policy / Política de privacidad</h1>
     <p>Senast uppdaterad / Last updated / Última actualización: 13 december 2026</p>

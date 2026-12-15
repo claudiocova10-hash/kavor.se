@@ -1,0 +1,259 @@
+/* One fixed landscape behind every section, independent of page length. */
+body {
+  isolation: isolate;
+}
+
+.scenery {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  overflow: hidden;
+  background: #10181f url("assets/images/hero-slides/road-desktop.jpg") center / cover no-repeat;
+}
+
+.scenery span,
+.scenery::after {
+  position: absolute;
+  inset: 0;
+}
+
+.scenery::after {
+  content: "";
+  background:
+    linear-gradient(90deg, rgba(7, 13, 19, .8), rgba(7, 13, 19, .58) 46%, rgba(7, 13, 19, .26)),
+    linear-gradient(0deg, rgba(6, 12, 17, .65), transparent 60%, rgba(6, 12, 17, .32));
+}
+
+@media (max-width: 700px) {
+  .scenery {
+    background-image: url("assets/images/hero-slides/road-mobile.jpg");
+    background-position: 54% center;
+  }
+
+  .scenery::after {
+    background: linear-gradient(165deg, rgba(7, 13, 19, .68), rgba(7, 13, 19, .55) 44%, rgba(7, 13, 19, .8));
+  }
+}
+
+/* The next photo fades over the previous one; the road stays behind them. */
+@media (prefers-reduced-motion: no-preference) {
+  .scenery span {
+    opacity: 0;
+    background-position: center;
+    background-size: cover;
+    animation: landscape 30s ease-in-out infinite;
+  }
+
+  .scenery .sunset {
+    background-image: url("assets/images/hero-slides/sunset-desktop.jpg");
+    animation-delay: 4.5s;
+  }
+
+  .scenery .marsh {
+    background-image: url("assets/images/hero-slides/marsh-desktop.jpg");
+    animation-delay: 10.5s;
+  }
+
+  .scenery .moose {
+    background-image: url("assets/images/hero-slides/moose-desktop.jpg");
+    filter: brightness(1.75);
+    transform: scaleX(-1);
+    animation-delay: 16.5s;
+  }
+
+  .scenery .river {
+    background-image: url("assets/images/hero-slides/river-desktop.jpg");
+    animation-name: landscape-last;
+    animation-delay: 22.5s;
+  }
+
+  @media (max-width: 700px) {
+    .scenery .sunset { background-image: url("assets/images/hero-slides/sunset-mobile.jpg"); }
+    .scenery .marsh { background-image: url("assets/images/hero-slides/marsh-mobile.jpg"); }
+    .scenery .moose { background-image: url("assets/images/hero-slides/moose-mobile.jpg"); background-position: 72% center; }
+    .scenery .river { background-image: url("assets/images/hero-slides/river-mobile.jpg"); }
+  }
+}
+
+@keyframes landscape {
+  0%, 26%, 100% { opacity: 0; }
+  5%, 25% { opacity: 1; }
+}
+
+@keyframes landscape-last {
+  0%, 25%, 100% { opacity: 0; }
+  5%, 20% { opacity: 1; }
+}
+
+.site-header { background: rgba(11, 17, 22, .86); }
+.site-footer { background: rgba(11, 17, 22, .78); }
+
+.social-banner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 4px max(12px, env(safe-area-inset-right)) 4px max(12px, env(safe-area-inset-left));
+  min-height: 43px;
+  border-bottom: 1px solid #e8ba6e40;
+  background: linear-gradient(90deg, #15191df5, #332c22ed 50%, #15191df5);
+  color: #f6f1e8;
+  font: 500 .875rem/1.5 system-ui, sans-serif;
+  letter-spacing: .02em;
+  text-align: center;
+}
+
+.social-window {
+  min-width: 0;
+  width: min(100%, 1180px);
+  overflow: hidden;
+}
+
+.social-track p { margin: 0; color: inherit; }
+.social-track a {
+  color: #f6d393;
+  font-weight: 700;
+  display: inline-block;
+  padding-block: 4px;
+  text-decoration-color: #e7bb675c;
+  text-underline-offset: .2em;
+}
+
+.social-track a:is(:hover, :focus-visible) {
+  color: #fff;
+  text-decoration-color: currentColor;
+  outline-offset: -1px;
+}
+
+.social-track [aria-hidden], .motion-toggle { display: none; }
+.motion-paused .scenery span { animation-play-state: paused; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .motion-toggle:not([hidden]) {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 34px;
+    height: 34px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1px solid #f6d39366;
+    background: #10161ac9;
+    color: #f6d393;
+    cursor: pointer;
+  }
+
+  .motion-toggle::before {
+    content: "";
+    width: 4px;
+    height: 12px;
+    border-inline: 3px solid;
+  }
+
+  .motion-paused .motion-toggle::before {
+    width: 0;
+    height: 0;
+    margin-left: 3px;
+    border: 7px solid transparent;
+    border-right: 0;
+    border-left: 10px solid;
+  }
+
+  /* Keyboard users get a stationary, fully visible set of links. */
+  body:not(.motion-paused) .is-ready .social-window:not(:has(a:focus-visible)) {
+    mask-image: linear-gradient(90deg, transparent, black 5%, black 95%, transparent);
+  }
+
+  body:not(.motion-paused) .is-ready .social-track:not(:has(a:focus-visible)) {
+    display: flex;
+    width: max-content;
+    animation: ticker 16s linear infinite;
+    animation-play-state: var(--ticker-state, running);
+  }
+
+  .social-window:is(:hover, :active) {
+    --ticker-state: paused;
+  }
+
+  body:not(.motion-paused) .is-ready .social-track:not(:has(a:focus-visible)) p {
+    display: block;
+    padding: 0 clamp(20px, 5vw, 72px);
+    white-space: nowrap;
+  }
+
+  .social-track p::before {
+    content: "";
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    margin-right: 16px;
+    vertical-align: 2px;
+    background: #e9b86a;
+    transform: rotate(45deg);
+  }
+}
+
+@keyframes ticker {
+  to { transform: translateX(-25%); }
+}
+
+.hero-copy > :not(.hero-actions), .section-heading > :is(h2, p),
+.page > :is(h1, p), .privacy-page header,
+.phone-preview figcaption, .account-footer {
+  text-shadow: 0 2px 5px #0009, 0 4px 24px #0008;
+}
+
+.eyebrow { color: #f0c77e; }
+
+/* A fine lit rim, a dark bevel and two shadows at different distances. */
+.system-card, .learning-card, .step-card, .story-copy, .story-visual,
+.safety-card, .launch-card, .policy-card, .account-card, .privacy-page > section {
+  border: 1px solid rgba(223, 231, 234, .22);
+  border-top-color: rgba(255, 246, 222, .5);
+  border-bottom-color: rgba(0, 0, 0, .48);
+  background:
+    radial-gradient(ellipse 85% 180px at 10% 0, var(--panel-light, rgba(196, 221, 240, .1)), transparent),
+    linear-gradient(145deg, rgba(31, 41, 50, .94), rgba(14, 20, 26, .93));
+  box-shadow:
+    inset 0 1px 1px #ffffff18, inset 0 -2px 4px #0003,
+    0 4px 0 -1px #0b1117, 0 12px 18px -8px #000a,
+    0 30px 44px -14px #0009;
+}
+
+.learning-card, .launch-card, .safety-card {
+  --panel-light: rgba(219, 158, 69, .18);
+  border-color: #dfab5b66;
+  border-top-color: #f2cf89aa;
+}
+
+.safety-card {
+  --panel-light: rgba(221, 119, 52, .22);
+  border-color: #d9895b99;
+}
+
+.system-icon, .learning-icon, .step-number {
+  background-image: linear-gradient(145deg, #ffffff24, transparent 56%, #0002);
+  box-shadow: inset 0 1px 1px #fff4, 0 2px 1px #0008, 0 7px 12px #0004;
+}
+
+.privacy-page > section {
+  padding: clamp(18px, 4vw, 36px);
+  margin-bottom: 32px;
+  border-radius: 24px;
+  overflow-wrap: anywhere;
+}
+
+.privacy-page > section > h2:first-child { margin-top: 0; }
+.story-copy > p:last-child, .policy-card > p:last-child { margin-bottom: 0; }
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  :is(.system-card, .learning-card, .step-card) {
+    transition: transform 240ms ease, border-color 240ms ease;
+  }
+
+  :is(.system-card, .learning-card, .step-card):hover {
+    transform: perspective(900px) translateY(-6px) rotateX(2deg);
+    border-color: #f0cf88aa;
+  }
+}

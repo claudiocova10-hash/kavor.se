@@ -22,8 +22,10 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/images/hero-slides/road-desktop.jpg" media="(min-width: 701px)">
   <link rel="preload" as="image" href="assets/images/hero-slides/road-mobile.jpg" media="(max-width: 700px)">
-  <link rel="stylesheet" href="style.css?v=20261215-1">
+  <link rel="stylesheet" href="style.css?v=20261215-2">
   <link rel="stylesheet" href="navigation.css?v=20261215-1">
+  <link rel="stylesheet" href="appearance.css?v=20261215-2">
+  <script src="appearance.js?v=20261215-2" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kavor", "url": "https://kavor.se/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "iOS, Android", "inLanguage": ["sv", "en", "es"], "description": "Stegvis felsökning av värme, el, vatten och kylskåp i husbil och husvagn, med checklistor, fordonsprofil och rapporter.", "sameAs": ["https://apps.apple.com/se/app/kavor/id6796431004", "https://play.google.com/store/apps/details?id=se.kavor.app"]}</script>
   <link rel="stylesheet" href="analytics.css?v=20261213-1">
   <script src="analytics-config.js?v=20261213-1" defer></script>
@@ -31,6 +33,12 @@
   <script src="analytics.js?v=20261213-1" defer></script>
 </head>
 <body>
+  <div class="scenery" aria-hidden="true">
+    <span class="sunset"></span>
+    <span class="marsh"></span>
+    <span class="moose"></span>
+    <span class="river"></span>
+  </div>
   <header class="site-header">
     <nav class="nav" aria-label="Huvudmeny">
       <a class="brand" href="/" aria-label="Kavor startsida">
@@ -45,32 +53,21 @@
       <a class="nav-status" href="#lansering">Hämta appen</a>
     </nav>
   </header>
+  <div class="social-banner" lang="sv">
+    <div class="social-window">
+      <div class="social-track">
+        <p>Följ oss på
+          <a href="https://www.facebook.com/profile.php?id=61592559572999" target="_blank" rel="noopener noreferrer">Facebook</a>,
+          <a href="https://www.instagram.com/kavor.se/" target="_blank" rel="noopener noreferrer">Instagram</a> och
+          <a href="https://www.linkedin.com/company/kavor-app/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+    <button class="motion-toggle" type="button" aria-label="Pausa bildspel och rullande text" hidden></button>
+  </div>
 
   <main>
     <section class="hero">
-      <div class="hero-slides" aria-hidden="true">
-        <picture class="hero-slide hero-slide-road">
-          <source media="(max-width: 700px)" srcset="assets/images/hero-slides/road-mobile.jpg">
-          <img src="assets/images/hero-slides/road-desktop.jpg" alt="" fetchpriority="high">
-        </picture>
-        <picture class="hero-slide hero-slide-sunset">
-          <source media="(max-width: 700px)" srcset="assets/images/hero-slides/sunset-mobile.jpg">
-          <img src="assets/images/hero-slides/sunset-desktop.jpg" alt="" decoding="async">
-        </picture>
-        <picture class="hero-slide hero-slide-marsh">
-          <source media="(max-width: 700px)" srcset="assets/images/hero-slides/marsh-mobile.jpg">
-          <img src="assets/images/hero-slides/marsh-desktop.jpg" alt="" decoding="async">
-        </picture>
-        <picture class="hero-slide hero-slide-moose">
-          <source media="(max-width: 700px)" srcset="assets/images/hero-slides/moose-mobile.jpg">
-          <img src="assets/images/hero-slides/moose-desktop.jpg" alt="" decoding="async">
-        </picture>
-        <picture class="hero-slide hero-slide-river">
-          <source media="(max-width: 700px)" srcset="assets/images/hero-slides/river-mobile.jpg">
-          <img src="assets/images/hero-slides/river-desktop.jpg" alt="" decoding="async">
-        </picture>
-      </div>
-
       <div class="hero-shell">
         <div class="hero-copy">
           <p class="eyebrow">Hjälpen innan verkstaden</p>
