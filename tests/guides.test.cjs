@@ -91,8 +91,8 @@ test('Alla märken och system har öppningsbara symtom med tre steg, nästa åtg
       const label = body.match(/<summary>(.+)<\/summary>/)?.[1];
       assert.ok(label && !labels.has(label), key);
       labels.add(label);
-      assert.match(body, /<ol>[\s\S]+<\/ol>\s*<p>.+<\/p>/);
-      assert.equal(body.match(/<li>.+<\/li>/g)?.length, 3, label);
+      assert.match(body, /<ol>[\s\S]+<\/ol>\s*<p>[\s\S]+<\/p>/);
+      assert.equal(body.match(/<li>[\s\S]+?<\/li>/g)?.length, 3, label);
     }
   }
 });
@@ -100,8 +100,8 @@ test('Alla märken och system har öppningsbara symtom med tre steg, nästa åtg
 test('El och vatten hänvisar till varandra när flera funktioner slutar fungera', () => {
   const power = '12v-bodelsbatteri-husbil-husvagn.html';
   const water = 'vattenpump-husbil-husvagn.html';
-  assert.ok(read(power).includes('href="' + water + '#symtom-vattenpump"'));
-  assert.ok(read(water).includes('href="' + power + '#symtom-12v"'));
+  assert.ok(read(power).includes('class="symptom-back" href="' + water + '#symtom-vattenpump"'));
+  assert.ok(read(water).includes('class="symptom-back" href="' + power + '#symtom-12v"'));
 });
 
 test('Länkar inom guiderna pekar på unika avsnitt', () => {
