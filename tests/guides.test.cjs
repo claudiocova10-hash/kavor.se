@@ -57,6 +57,20 @@ test('Varje märkeslänk går till rätt modell, förklaring och tillverkarens m
   }
 });
 
+test('Kyl- och värmeguiderna länkar mellan modellhjälpen och felkoderna', () => {
+  const guides = ['kylskap-kyler-inte-husbil-husvagn.html', 'varmen-fungerar-inte-husbil-husvagn.html'];
+  for (const file of guides) {
+    const html = read(file);
+    assert.ok(read(hub).includes('href="' + file + '#typskylt"'), file);
+    assert.equal(html.match(/id="typskylt"/g)?.length, 1, file);
+    assert.match(html, /<nav class="code-links"[^>]*>[\s\S]*?href="#typskylt">Hitta modellnumret<\/a>/);
+    const section = html.split('id="typskylt"')[1].split('</section>')[0];
+    assert.match(section, /serienum(?:mer|ret)/i);
+    assert.match(section, /href="#felkod"/);
+    assert.match(html.split('id="felkod"')[1], /href="#typskylt"/);
+  }
+});
+
 test('Guider mäts först efter samtycke, med separata butiksklick', () => {
   for (const file of pages) {
     const calls = [];

@@ -38,6 +38,16 @@ test('Alla publika sidor har samma sju menyval och fungerande länkar till start
   }
 });
 
+test('Bildspelets fotograf har en egen Instagramlänk i sidfoten på varje publik sida', () => {
+  for (const file of pages) {
+    const html = read(file);
+    const footer = html.match(/<footer\b[^>]*>([\s\S]*?)<\/footer>/)?.[1];
+    assert.ok(footer?.includes('Bakgrundsfoto:'), file);
+    assert.equal(html.match(/href="https:\/\/www\.instagram\.com\/photoeditc\.c\/"/g)?.length, 1, file);
+    assert.match(footer, /<a href="https:\/\/www\.instagram\.com\/photoeditc\.c\/"[^>]*rel="noopener noreferrer"[^>]*>@photoeditc\.c<\/a>/, file);
+  }
+});
+
 test('Alla publika sidor visar Kavors bildspel och samma tre publika profillänkar', () => {
   const expected = [
     ['Facebook', 'https://www.facebook.com/profile.php?id=61592559572999'],
