@@ -71,27 +71,37 @@ test('Kyl- och värmeguiderna länkar mellan modellhjälpen och felkoderna', () 
   }
 });
 
-test('Alla fem märken har öppningsbara symtom med tre steg, nästa åtgärd och manual', () => {
-  for (const brand of ['alde', 'truma', 'webasto', 'dometic', 'thetford']) {
-    const id = 'symtom-' + brand;
+test('Alla märken och system har öppningsbara symtom med tre steg, nästa åtgärd och manual', () => {
+  const brands = ['alde', 'truma', 'webasto', 'dometic', 'thetford'];
+  const systems = { '12v': 4, bodelsbatteri: 5, vattenpump: 5 };
+  for (const key of [...brands, ...Object.keys(systems)]) {
+    const id = 'symtom-' + key;
     const file = read(hub).match(new RegExp('href="([^"]+\\.html)#' + id + '"'))?.[1];
-    assert.ok(pages.includes(file), brand);
+    assert.ok(pages.includes(file), key);
     const html = read(file);
-    assert.ok(html.includes('href="#' + id + '"'), brand);
+    assert.ok(html.includes('href="#' + id + '"'), key);
     const section = html.split('id="' + id + '"')[1].split('</section>')[0];
-    assert.ok(section.includes('href="#' + brand + '"'), brand);
+    if (brands.includes(key)) assert.ok(section.includes('href="#' + key + '"'), key);
+    assert.match(section, /class="symptom-alert"/);
     assert.match(section, /href="https:\/\/[^"]+#page=\d+"/);
     const symptoms = [...section.matchAll(/<details>([\s\S]*?)<\/details>/g)];
-    assert.ok(symptoms.length >= 3, brand);
+    assert.ok(symptoms.length >= (systems[key] || 3), key);
     const labels = new Set();
     for (const [, body] of symptoms) {
       const label = body.match(/<summary>(.+)<\/summary>/)?.[1];
-      assert.ok(label && !labels.has(label), brand);
+      assert.ok(label && !labels.has(label), key);
       labels.add(label);
       assert.match(body, /<ol>[\s\S]+<\/ol>\s*<p>.+<\/p>/);
       assert.equal(body.match(/<li>.+<\/li>/g)?.length, 3, label);
     }
   }
+});
+
+test('El och vatten hänvisar till varandra när flera funktioner slutar fungera', () => {
+  const power = '12v-bodelsbatteri-husbil-husvagn.html';
+  const water = 'vattenpump-husbil-husvagn.html';
+  assert.ok(read(power).includes('href="' + water + '#symtom-vattenpump"'));
+  assert.ok(read(water).includes('href="' + power + '#symtom-12v"'));
 });
 
 test('Länkar inom guiderna pekar på unika avsnitt', () => {
