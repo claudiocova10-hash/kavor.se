@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="style.css?v=20261215-2">
   <link rel="stylesheet" href="navigation.css?v=20261215-1">
   <link rel="stylesheet" href="appearance.css?v=20261215-2">
-  <link rel="stylesheet" href="guider.css?v=20261217-2">
+  <link rel="stylesheet" href="guider.css?v=20261217-3">
   <script src="appearance.js?v=20261215-2" defer></script>
   <link rel="stylesheet" href="analytics.css?v=20261213-1">
   <script src="analytics-config.js?v=20261213-1" defer></script>
@@ -70,16 +70,143 @@
     <h1>Värmen fungerar inte i husbilen eller husvagnen</h1>
     <p class="guide-intro">Om kranvattnet blir varmt men bodelen förblir kall, börja med att läsa av inställningen för rumsvärme. På vissa värmare kan du få varmvatten utan att värma upp resten av fordonet.</p>
     <p class="guide-stop"><strong>Gaslukt, rök eller brandrisk?</strong> Avbryt felsökningen och lämna fordonet. Undvik strömbrytare vid gaslukt. Ring 112 från en säker plats vid akut fara.</p>
-    <nav class="code-links" aria-label="Modell och felkoder för värmare">
-      <strong>Felkoder för värmare</strong>
-      <a href="#typskylt">Hitta modellnumret</a>
+    <nav class="code-links" aria-label="Symtom, modell och felkoder">
+      <strong>Välj märke</strong>
       <span>
-        <a href="#alde">Alde</a>
-        <a href="#truma">Truma</a>
-        <a href="#webasto">Webasto</a>
+        <a href="#symtom-alde">Alde</a>
+        <a href="#symtom-truma">Truma</a>
+        <a href="#symtom-webasto">Webasto</a>
       </span>
+      <a href="#allmanna-rad">Allmänna råd</a>
+      <a href="#typskylt">Hitta modellnumret</a>
+      <a href="#felkod">Felkoder</a>
     </nav>
-    <section class="policy-card">
+    <section class="policy-card symptoms" id="symtom-alde" aria-labelledby="titel-alde">
+      <h2 id="titel-alde">Alde <span>Compact 3020 HE, 4000 D och D Plus</span></h2>
+      <p class="symptom-alert">Vid gaslukt eller rök: avbryt och lämna fordonet. Undvik strömbrytare vid gaslukt. Ring 112 från säker plats vid akut fara.</p>
+      <details>
+        <summary>Varmt vatten men kall bodel · 3020 HE</summary>
+        <ol>
+          <li>Läs av temperaturen i bodelen på panelens startsida. Öppna sedan temperaturinställningen och jämför med värdet där.</li>
+          <li>Är den valda temperaturen lägre än rumstemperaturen? Välj i så fall en något högre rumstemperatur med plusknappen. Låt kransymbolen vara.</li>
+          <li>Titta efter pumpsymbolen när rummet behöver värme. Notera om någon del av bodelen börjar bli varmare.</li>
+        </ol>
+        <p><strong>Fortfarande kallt?</strong> Berätta för verkstaden vilka två temperaturer du såg och om pumpsymbolen visades.</p>
+      </details>
+      <details>
+        <summary>Varmt fram men kallt bak · 3020 HE</summary>
+        <ol>
+          <li>Jämför sittgruppen och sovdelen när värmen är igång. Var går gränsen mellan varmt och kallt?</li>
+          <li>Titta om en väska eller bäddning täcker luftspalten vid det kalla området. Flytta bara lösa saker som står i vägen.</li>
+          <li>Lyssna efter porlande ljud och notera om pumpsymbolen syns. Ojämn värme kan bero på luft i systemet, men ljudet räcker inte för en säker diagnos.</li>
+        </ol>
+        <p><strong>Om skillnaden består:</strong> Låt verkstaden kontrollera cirkulationen. Öppna inte ett varmt eller trycksatt system.</p>
+      </details>
+      <details>
+        <summary>Elvärmen fungerar men inte gasolen · 3020 HE</summary>
+        <ol>
+          <li>Läs av om gasol är vald på panelen. Elvärme i sig visar inte att gasoldriften är aktiv.</li>
+          <li>Visas <strong lang="en">Window open</strong>? Kontrollera om fönstret vid avgasutloppet är öppet. Koppla aldrig förbi fönsterkontakten.</li>
+          <li>Visas i stället <strong lang="en">Gas failure</strong>? Notera om det kom direkt vid bytet till gasol. Det är ett tändfel, inte ett säkert besked om att flaskan är tom.</li>
+        </ol>
+        <p><strong>Vid tändfel:</strong> Undvik upprepade startförsök. Låt en verkstad undersöka gasoldriften om felet kvarstår.</p>
+      </details>
+      <details>
+        <summary>Dieselvärmen startar inte · 4000 D och D Plus</summary>
+        <ol>
+          <li>Läs av felnumret innan du gör något nytt startförsök. Kontrollera bränslemätaren från förarplatsen.</li>
+          <li>Vid <strong>560 eller 561</strong> har starten misslyckats. Försök inte gång på gång. Fler försök kan låsa brännaren.</li>
+          <li>Vid <strong>418 eller 419</strong> är brännaren redan spärrad. Även då kan elvärmen fungera.</li>
+        </ol>
+        <p><strong>Vid spärr eller fortsatta startfel:</strong> Kontakta en Alde-servicepartner med koden. Försök inte häva spärren själv.</p>
+      </details>
+      <div class="symptom-links">
+        <a href="#alde">Felkoder för Alde</a>
+        <a href="https://products.alde.se/storage/media/15554015215cb58b31cb0cd/v-3020-rev-1767-bruksanvisning-180507-sv.pdf#page=20">3020 HE · temperatur (PDF)</a>
+        <a href="https://products.alde.se/storage/media/176111728868f884686e7f9/v-400002-rev-2387-operating-4000-d-europe-en-de-fr-sv.pdf#page=105">4000 D · startfel (PDF)</a>
+      </div>
+    </section>
+    <section class="policy-card symptoms" id="symtom-truma" aria-labelledby="titel-truma">
+      <h2 id="titel-truma">Truma <span>Combi med CP plus</span></h2>
+      <p class="symptom-alert">Vid gaslukt eller rök: avbryt och lämna fordonet. Undvik strömbrytare vid gaslukt. Ring 112 från säker plats vid akut fara.</p>
+      <details>
+        <summary>Värmen försvinner när vattnet värms</summary>
+        <ol>
+          <li>Läs av vattenläget på CP plus. Om det står <strong>BOOST</strong> får varmvattnet tillfälligt förtur framför rumsvärmen.</li>
+          <li>Kontrollera inställningen för rummet separat. Om panelen visar flera enheter är <strong>HEATER</strong> värmaren. Jämför vald temperatur med aktuell rumstemperatur.</li>
+          <li>Om BOOST är aktivt, se om rumsvärmen återkommer när vattenuppvärmningen är klar. Höj inte vattentemperaturen för att värma rummet.</li>
+        </ol>
+        <p><strong>Om rumsvärmen inte återkommer:</strong> Notera vattenläget, rumstemperaturen och eventuella koder inför kontakt med verkstad.</p>
+      </details>
+      <details>
+        <summary>Panelen lyser men värmaren svarar inte</summary>
+        <ol>
+          <li>Läs hela koden. <strong>W 255 H</strong> på Combi eller Combi E kan betyda att värmaren saknar ström eller kontakt med panelen.</li>
+          <li>Titta på fordonets 12 V-indikering och se om belysningen i bodelen också har slocknat. Att panelen lyser räcker inte för att bekräfta ström till värmaren.</li>
+          <li>Har flera funktioner slutat fungera? Börja med <a href="12v-bodelsbatteri-husbil-husvagn.html">guiden för 12 V</a>. På en Combi D kan <strong>E 131 H</strong> visa ett kontaktfel.</li>
+        </ol>
+        <p><strong>Om felet är kvar:</strong> Låt verkstaden mäta matningen och kontrollera anslutningarna. Lossa inga kablar.</p>
+      </details>
+      <details>
+        <summary>Det kommer knappt luft ur utblåsen · Combi och Combi E</summary>
+        <ol>
+          <li>Notera om bara ett utblås eller alla ger svagt flöde. Läs av om panelen visar <strong>W 18 H</strong> eller <strong>W 402 H</strong>.</li>
+          <li>Vid övertemperaturvarning: stäng av värmaren på panelen och låt den svalna. Bryt inte strömmen under fläktens eftergång.</li>
+          <li>Se om lösa föremål täcker något utblås eller luftintaget i bodelen. Flytta bara föremål som går att nå utan att öppna värmaren.</li>
+        </ol>
+        <p><strong>Om varningen kvarstår eller återkommer:</strong> Använd inte värmaren vidare innan en verkstad har kontrollerat luftvägarna.</p>
+      </details>
+      <details>
+        <summary>Värmaren stannar på gasol · Combi och Combi E</summary>
+        <ol>
+          <li>Leta efter <strong>E 507 H, E 516 H eller E 517 H</strong>. De gäller gasoltillförseln. Läs även sista bokstaven så att du inte förväxlar koden med en annan enhets.</li>
+          <li>Kontrollera om panelen visade gasol eller blanddrift när värmen försvann. Notera om du nyligen bytt flaska.</li>
+          <li>Om du har en nivåmätare, läs av den. En felkod bevisar inte att flaskan är tom. Undvik att kvittera larmet gång på gång.</li>
+        </ol>
+        <p><strong>Vid fortsatt avbrott:</strong> Låt en verkstad kontrollera tillförseln. Öppna inga gasolkopplingar.</p>
+      </details>
+      <div class="symptom-links">
+        <a href="#truma">Felkoder för Truma</a>
+        <a href="https://www.truma.com/sv/download/cp-plus-bruksanvisning/?wpdmdl=68323#page=14">CP plus · inställningar (PDF)</a>
+        <a href="https://www.truma.com/sv/download/cp-plus-bruksanvisning/?wpdmdl=68323#page=25">Combi · varningar (PDF)</a>
+      </div>
+    </section>
+    <section class="policy-card symptoms" id="symtom-webasto" aria-labelledby="titel-webasto">
+      <h2 id="titel-webasto">Webasto <span>Air Top 2000 ST</span></h2>
+      <p class="symptom-alert">Vid gaslukt eller rök: avbryt och lämna fordonet. Undvik strömbrytare vid gaslukt. Ring 112 från säker plats vid akut fara.</p>
+      <details>
+        <summary>Lampan blinkar men jag ser ingen kod</summary>
+        <ol>
+          <li>Kontrollera att det står <strong>Air Top 2000 ST</strong> på typskylten. Använd inte den här blinkguiden för STC.</li>
+          <li>På reglaget med blinklampa börjar en felserie med fem snabba blinkningar. Vänta in dem och räkna sedan bara de långa blinkningarna.</li>
+          <li>Tre långa blinkningar motsvarar exempelvis <strong>F03</strong>. Har du kombiklocka läser du i stället numret på displayen.</li>
+        </ol>
+        <p><strong>Svårt att räkna?</strong> Filma en hel serie om det kan göras säkert. Visa den för verkstaden i stället för att starta om värmaren.</p>
+      </details>
+      <details>
+        <summary>Fläkten går men värmen kommer aldrig</summary>
+        <ol>
+          <li>Notera om det blåste kallt hela tiden eller om du först fick varm luft. Det skiljer startproblem från stopp under drift.</li>
+          <li>Läs av bränslemätaren. Kontrollera om displayen visar <strong>F01</strong>. Då har värmaren försökt tända två gånger utan att lyckas.</li>
+          <li>Vid <strong>F03</strong>, läs i stället av fordonets batteripanel. Koden kan bero på både för låg och för hög spänning.</li>
+        </ol>
+        <p><strong>Vid upprepade stopp:</strong> Avbryt startförsöken och låt en Webasto-verkstad kontrollera värmaren.</p>
+      </details>
+      <details>
+        <summary>Först varm luft, sedan stannar värmaren</summary>
+        <ol>
+          <li>Vid bränslelukt, rök eller ovanliga förbränningsljud: avbryt direkt, lämna fordonet och starta inte värmaren igen.</li>
+          <li>Om det är säkert, anteckna hur länge värmen varade. <strong>F02</strong> gäller avbrott i förbränningen under drift. <strong>F10</strong> gäller överhettning.</li>
+          <li>När värmaren har svalnat, titta om en väska eller matta skymmer ett luftintag eller utblås i bodelen. Öppna inte höljet.</li>
+        </ol>
+        <p><strong>Vid överhettning, lukt, rök eller återkommande stopp:</strong> Låt en verkstad undersöka värmaren innan den används igen.</p>
+      </details>
+      <div class="symptom-links">
+        <a href="#webasto">Felkoder för Webasto</a>
+        <a href="https://dealers.webasto.com/service/files_content.aspx?Files_FileId=13136#page=6">Air Top 2000 ST · driftstopp (PDF)</a>
+      </div>
+    </section>
+    <section class="policy-card" id="allmanna-rad">
       <h2>Varmvatten men ingen värme i bodelen</h2>
       <ol>
         <li><strong>Läs av båda temperaturerna.</strong> Jämför den temperatur panelen visar för rummet med den du har valt. Visar den 21 grader i rummet när du har ställt in 19 kan värmaren redan ha nått sitt mål.</li>
@@ -108,6 +235,7 @@
       <p>Kavor är en oberoende guide. Följ alltid bruksanvisningen för just din modell. Vid återkommande larm, avbryt startförsöken och kontakta verkstad.</p>
 
       <h3 id="alde">Alde Compact 3020 HE och 4000 D</h3>
+      <a class="symptom-back" href="#symtom-alde">Felsök Alde efter symtom</a>
       <h4>Gasol och el · Compact 3020 HE</h4>
       <p>På den här panelen visas felet i ord. Jämför med texten på skärmen.</p>
       <dl class="faults">
@@ -131,6 +259,7 @@
       <p><a class="manual" href="https://products.alde.se/storage/media/176111728868f884686e7f9/v-400002-rev-2387-operating-4000-d-europe-en-de-fr-sv.pdf#page=105">Alde 4000 D och D Plus – svensk bruksanvisning, avsnitt 10.4 (PDF, s. 105–106)</a></p>
 
       <h3 id="truma">Truma Combi med CP plus</h3>
+      <a class="symptom-back" href="#symtom-truma">Felsök Truma efter symtom</a>
       <p>Läs även bokstäverna före och efter siffrorna. Kontrollera i fordonsmanualen om du har gasol- eller dieselversionen.</p>
       <h4>Gasol och el · Combi / Combi E</h4>
       <dl class="faults">
@@ -149,6 +278,7 @@
       <p><a class="manual" href="https://www.truma.com/sv/download/cp-plus-bruksanvisning/?wpdmdl=68323#page=26">Truma CP plus – bruksanvisning, avsnitt 13.1–13.2 (PDF, s. 26–27)</a></p>
 
       <h3 id="webasto">Webasto Air Top 2000 ST</h3>
+      <a class="symptom-back" href="#symtom-webasto">Felsök Webasto efter symtom</a>
       <p>Kontrollera hela modellnamnet. Här gäller det <strong>ST</strong>, inte STC. Tidpunkten för stoppet hjälper dig att skilja mellan koderna.</p>
       <dl class="faults">
         <dt>F01</dt>

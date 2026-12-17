@@ -71,6 +71,38 @@ test('Kyl- och värmeguiderna länkar mellan modellhjälpen och felkoderna', () 
   }
 });
 
+test('Alla fem märken har öppningsbara symtom med tre steg, nästa åtgärd och manual', () => {
+  for (const brand of ['alde', 'truma', 'webasto', 'dometic', 'thetford']) {
+    const id = 'symtom-' + brand;
+    const file = read(hub).match(new RegExp('href="([^"]+\\.html)#' + id + '"'))?.[1];
+    assert.ok(pages.includes(file), brand);
+    const html = read(file);
+    assert.ok(html.includes('href="#' + id + '"'), brand);
+    const section = html.split('id="' + id + '"')[1].split('</section>')[0];
+    assert.ok(section.includes('href="#' + brand + '"'), brand);
+    assert.match(section, /href="https:\/\/[^"]+#page=\d+"/);
+    const symptoms = [...section.matchAll(/<details>([\s\S]*?)<\/details>/g)];
+    assert.ok(symptoms.length >= 3, brand);
+    const labels = new Set();
+    for (const [, body] of symptoms) {
+      const label = body.match(/<summary>(.+)<\/summary>/)?.[1];
+      assert.ok(label && !labels.has(label), brand);
+      labels.add(label);
+      assert.match(body, /<ol>[\s\S]+<\/ol>\s*<p>.+<\/p>/);
+      assert.equal(body.match(/<li>.+<\/li>/g)?.length, 3, label);
+    }
+  }
+});
+
+test('Länkar inom guiderna pekar på unika avsnitt', () => {
+  for (const file of [hub, ...pages]) {
+    for (const [, dest, id] of read(file).matchAll(/href="([\w-]+\.html)?#([\w-]+)"/g)) {
+      const html = read(dest || file);
+      assert.equal(html.split(' id="' + id + '"').length, 2, file + ' → #' + id);
+    }
+  }
+});
+
 test('Guider mäts först efter samtycke, med separata butiksklick', () => {
   for (const file of pages) {
     const calls = [];

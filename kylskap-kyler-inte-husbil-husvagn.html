@@ -20,7 +20,7 @@
   <link rel="stylesheet" href="style.css?v=20261215-2">
   <link rel="stylesheet" href="navigation.css?v=20261215-1">
   <link rel="stylesheet" href="appearance.css?v=20261215-2">
-  <link rel="stylesheet" href="guider.css?v=20261217-2">
+  <link rel="stylesheet" href="guider.css?v=20261217-3">
   <script src="appearance.js?v=20261215-2" defer></script>
   <link rel="stylesheet" href="analytics.css?v=20261213-1">
   <script src="analytics-config.js?v=20261213-1" defer></script>
@@ -70,15 +70,97 @@
     <h1>Kylskåpet kyler inte i husbilen eller husvagnen</h1>
     <p class="guide-intro">Blir kylen varm så fort ni parkerar? Ta reda på om det är ett absorptionskylskåp eller ett kompressorkylskåp. De kan båda ha en symbol för 12 V men fungera olika när motorn är avstängd.</p>
     <p class="guide-stop"><strong>Gaslukt, rök eller brandrisk?</strong> Avbryt felsökningen och lämna fordonet. Undvik strömbrytare vid gaslukt. Ring 112 från en säker plats vid akut fara.</p>
-    <nav class="code-links" aria-label="Modell och felkoder för kyl och frys">
-      <strong>Felkoder för kyl och frys</strong>
-      <a href="#typskylt">Hitta modellnumret</a>
+    <nav class="code-links" aria-label="Symtom, modell och felkoder">
+      <strong>Välj märke</strong>
       <span>
-        <a href="#dometic">Dometic</a>
-        <a href="#thetford">Thetford</a>
+        <a href="#symtom-dometic">Dometic</a>
+        <a href="#symtom-thetford">Thetford</a>
       </span>
+      <a href="#allmanna-rad">Allmänna råd</a>
+      <a href="#typskylt">Hitta modellnumret</a>
+      <a href="#felkod">Felkoder</a>
     </nav>
-    <section class="policy-card">
+    <section class="policy-card symptoms" id="symtom-dometic" aria-labelledby="titel-dometic">
+      <h2 id="titel-dometic">Dometic <span>RMD10.5T och RMD10.5XT</span></h2>
+      <p class="symptom-alert">Vid gaslukt eller rök: avbryt och lämna fordonet. Undvik strömbrytare vid gaslukt. Ring 112 från säker plats vid akut fara.</p>
+      <details>
+        <summary>Kylskåpet piper trots att dörren ser stängd ut</summary>
+        <ol>
+          <li>Läs av displayen. <strong>W10</strong> betyder att skåpet har registrerat en öppen dörr i mer än två minuter. Andra larm kan också ge ljud.</li>
+          <li>Se om en flaska i dörrfacket, en hylla eller en förpackning tar emot. Titta längs dörrlisten efter glipor.</li>
+          <li>Flytta det som är i vägen och stäng dörren försiktigt. Kontrollera om både varningen och ljudet försvinner.</li>
+        </ol>
+        <p><strong>Om W10 återkommer med stängd dörr:</strong> Be verkstaden kontrollera dörren och hur skåpet känner av den.</p>
+      </details>
+      <details>
+        <summary>Kylen blir varm trots att 230 V är anslutet</summary>
+        <ol>
+          <li>Jämför elindikeringen i fordonet med energisymbolen på kylskåpet. Att sladden sitter i säger inte vilket driftläge skåpet använder.</li>
+          <li>Vid <strong>W05</strong> saknas nätspänning eller så är den för låg. Om även fordonet saknar landström, fråga campingpersonalen om uttaget.</li>
+          <li>Vid <strong>E08</strong> uteblir kyleffekten i eldrift. Kontrollera om fordonet står plant och om även frysen har blivit varm.</li>
+        </ol>
+        <p><strong>Om felet består:</strong> Ange W05 eller E08 när du kontaktar verkstaden. Låt en fackperson kontrollera elanslutningen.</p>
+      </details>
+      <details>
+        <summary>Kylen är på men maten blir inte kall</summary>
+        <ol>
+          <li>Kontrollera hur länge skåpet varit igång. Om det är nystartat, följ nedkylningen med en kyltermometer innan du lägger in kylvaror.</li>
+          <li>Titta utifrån om luftgallren är fria. Kontrollera inifrån om dörren sluter tätt eller om det har bildats mycket is på kylflänsarna.</li>
+          <li>Se om varor ligger så tätt att luften inte kommer runt dem. Fördela om dem och jämför temperaturen igen med dörren stängd.</li>
+        </ol>
+        <p><strong>Om temperaturen inte sjunker:</strong> Förvara kylvarorna i en fungerande kyl och boka service. Ta inte bort galler eller paneler.</p>
+      </details>
+      <div class="symptom-links">
+        <a href="#dometic">Felkoder för Dometic</a>
+        <a href="https://documents.dometic.com/files/87032-dometic-rmd105-rmd105x-rmd105s-rmd105xs-rmd105t-rmd105xt.pdf#page=233">RMD10 · kylning och larm (PDF)</a>
+      </div>
+    </section>
+    <section class="policy-card symptoms" id="symtom-thetford" aria-labelledby="titel-thetford">
+      <h2 id="titel-thetford">Thetford <span>N4000-serien</span></h2>
+      <p class="symptom-alert">Vid gaslukt eller rök: avbryt och lämna fordonet. Undvik strömbrytare vid gaslukt. Ring 112 från säker plats vid akut fara.</p>
+      <details>
+        <summary>Kylningen försvinner när jag stänger av motorn</summary>
+        <ol>
+          <li>Kontrollera om panelen fortfarande visar <strong>12 V</strong>. På N4000 är det driftläget kopplat till att motorn går.</li>
+          <li>Visas <strong>7</strong>? Notera om koden kom först när motorn stannade. I en husvagn kommer signalen från dragbilen.</li>
+          <li>När du står på campingen med el, jämför fordonets 230 V-indikering med den källa kylen har valt. Vid manuell drift kan du välja 230 V på panelen om landström finns.</li>
+        </ol>
+        <p><strong>Om 7 visas även under färd:</strong> Be en verkstad kontrollera motorns driftsignal och matningen. Försök inte koppla förbi signalen.</p>
+      </details>
+      <details>
+        <summary>Panelen blinkar när jag väljer el eller automatik</summary>
+        <ol>
+          <li>Läs av siffran på LCD-panelen. Har du lampor i stället, fotografera vilka som blinkar och jämför med rätt panel i manualen.</li>
+          <li><strong>10</strong> gäller 230 V. Titta om fordonets panel visar att landström finns. Saknas den, be campingen kontrollera elstolpen.</li>
+          <li><strong>11</strong> betyder att ingen användbar energikälla hittas. Kontrollera om läget är automatiskt eller manuellt och om koden kom vid bytet från körning till uppställning.</li>
+        </ol>
+        <p><strong>Om ström finns men felet kvarstår:</strong> Visa kod eller blinkmönster för verkstaden. Öppna inte elanslutningen.</p>
+      </details>
+      <details>
+        <summary>Kylskåpet blir inte tillräckligt kallt</summary>
+        <ol>
+          <li>Kontrollera att fordonet står plant. Är skåpet nystartat? Thetford rekommenderar att N4000 får kyla i åtta timmar innan du lägger in mat.</li>
+          <li>Se vilken kylnivå panelen visar. Om den står lågt kan du välja ett högre kylläge. Kontrollera att dörren stängs helt.</li>
+          <li>Se om något täcker ventilationsöppningarna eller om kylflänsarna är täckta av is. Följ manualen vid behov av avfrostning.</li>
+        </ol>
+        <p><strong>Om skåpet fortfarande är varmt:</strong> Flytta kylvarorna till en fungerande kyl och kontakta service.</p>
+      </details>
+      <details>
+        <summary>Gasoldriften uteblir direkt efter parkering</summary>
+        <ol>
+          <li>Kontrollera när motorn stängdes av. N4000 har ett skydd som hindrar gasoldrift under de första 15 minuterna efter parkering.</li>
+          <li>Skilj en sådan paus från <strong>felkod 3</strong>, som betyder att skåpet inte kan använda gasol. Anteckna driftläge och tidpunkt.</li>
+          <li>Kringgå aldrig fördröjningen. Gasoldriften ska vara avstängd vid tankning. På campingen kan du se om skåpet har valt 230 V i stället.</li>
+        </ol>
+        <p><strong>Om kod 3 kvarstår:</strong> Låt en verkstad kontrollera gasoldriften. Rör inga gasolkopplingar.</p>
+      </details>
+      <div class="symptom-links">
+        <a href="#thetford">Felkoder för Thetford</a>
+        <a href="https://www.thetford.com/app/uploads/2024/09/UM_N4000_SV.pdf#page=12">N4000 · energival (PDF)</a>
+        <a href="https://www.thetford.com/app/uploads/2024/09/UM_N4000_SV.pdf#page=21">N4000 · felsökning (PDF)</a>
+      </div>
+    </section>
+    <section class="policy-card" id="allmanna-rad">
       <h2>Kylen fungerar under färd men inte på campingen</h2>
       <p>På ett <strong>absorptionskylskåp</strong> med flera energikällor kan kyleffekten på 12 V vara kopplad till att motorn går. Det gäller till exempel Thetford N4000. I en husvagn kan signalen komma från dragbilen. Att kylningen upphör när du parkerar behöver alltså inte betyda att skåpet är trasigt.</p>
       <p>Titta på displayen när du har stannat. Vilken energikälla visas nu? Om du har valt automatläge, kontrollera även vilken källa skåpet faktiskt har valt. Jämför med vad som finns tillgängligt på platsen.</p>
@@ -110,6 +192,7 @@
       <p>Kavor är en oberoende guide. Följ bruksanvisningen för ditt skåp och låt en verkstad undersöka återkommande fel. Öppna inte gasol- eller elanslutningar.</p>
 
       <h3 id="dometic">Dometic RMD10.5T och RMD10.5XT</h3>
+      <a class="symptom-back" href="#symtom-dometic">Felsök Dometic efter symtom</a>
       <p>De här modellerna visar bokstäver och siffror. Andra RMD-skåp kan visa symboler i stället.</p>
       <dl class="faults">
         <dt>W10 och en ljudsignal</dt>
@@ -124,6 +207,7 @@
       <p><a class="manual" href="https://documents.dometic.com/files/87032-dometic-rmd105-rmd105x-rmd105s-rmd105xs-rmd105t-rmd105xt.pdf#page=234">Dometic RMD10 – svensk bruksanvisning, avsnitt 7.1 (PDF, s. 234–235)</a></p>
 
       <h3 id="thetford">Thetford N4000</h3>
+      <a class="symptom-back" href="#symtom-thetford">Felsök Thetford efter symtom</a>
       <p>På LCD-panelen står siffran intill en skiftnyckel. Har du en LED-panel visar <a href="https://www.thetford.com/sv/valkommen-till-thetfords-support/n4000-serien/">Thetfords support</a> hur du läser av staplarna.</p>
       <dl class="faults">
         <dt>Felkod 7</dt>
