@@ -10,6 +10,7 @@
     '/12v-bodelsbatteri-husbil-husvagn.html',
     '/vattenpump-husbil-husvagn.html',
     '/kylskap-kyler-inte-husbil-husvagn.html',
+    '/kopguide-husbil-husvagn.html',
   ]);
   const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
   function readChoice(raw,now=Date.now()){

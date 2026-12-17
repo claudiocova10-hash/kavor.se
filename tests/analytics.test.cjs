@@ -10,6 +10,15 @@ function fixture(options={}){
 }
 const saved=choice=>JSON.stringify({version:1,choice,at:initial});
 
+test('Köpguiden följer samma statistikval som övriga publika guider',()=>{
+  const f=fixture({url:'https://kavor.se/kopguide-husbil-husvagn.html#checklista'});
+  f.controller.boot();
+  assert.equal(f.calls.length,0);
+  f.controller.decide('granted');
+  assert.equal(f.calls.filter(call=>call[0]==='config').length,1);
+  assert.doesNotMatch(JSON.stringify(f.calls),/#checklista/);
+});
+
 test('ingen Google-tagg eller mätning före samtycke, efter avslag eller vid ogiltigt samtycke',()=>{
   for(const raw of [null,'{trasig',saved('denied'),JSON.stringify({version:0,choice:'granted',at:initial})]){
     const f=fixture({raw});f.controller.boot();

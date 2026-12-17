@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Köpguiden – checklista för husbil och husvagn | Kavor</title>
+  <meta name="description" content="Använd Kavors interaktiva checklista när du köper husbil eller husvagn. Kontrollera fukt, el, gasol, vatten, servicehistorik och avtal vid visningen.">
+  <link rel="canonical" href="https://kavor.se/kopguide-husbil-husvagn.html">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Köpguiden – checklista för husbil och husvagn | Kavor">
+  <meta property="og:description" content="Använd Kavors interaktiva checklista när du köper husbil eller husvagn. Kontrollera fukt, el, gasol, vatten, servicehistorik och avtal vid visningen.">
+  <meta property="og:url" content="https://kavor.se/kopguide-husbil-husvagn.html">
+  <meta property="og:image" content="https://kavor.se/assets/social/kavor-app-store-lansering-2026.png">
+  <meta name="theme-color" content="#0f1317">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=20261215-2">
+  <link rel="stylesheet" href="navigation.css?v=20261217-1">
+  <link rel="stylesheet" href="appearance.css?v=20261215-2">
+  <link rel="stylesheet" href="guider.css?v=20261217-4">
+  <link rel="stylesheet" href="kopguide.css?v=20261217-1">
+  <script src="kopguide.js?v=20261217-1" defer></script>
+  <script src="appearance.js?v=20261215-2" defer></script>
+  <link rel="stylesheet" href="analytics.css?v=20261213-1">
+  <script src="analytics-config.js?v=20261213-1" defer></script>
+  <script src="analytics-core.js?v=20261217-2" defer></script>
+  <script src="analytics.js?v=20261213-1" defer></script>
+</head>
+<body>
+  <div class="scenery" aria-hidden="true">
+    <span class="sunset"></span>
+    <span class="marsh"></span>
+    <span class="moose"></span>
+    <span class="river"></span>
+  </div>
+  <header class="site-header">
+    <nav class="nav" aria-label="Huvudmeny">
+      <a class="brand" href="/" aria-label="Kavor startsida">
+        <img src="assets/logo-kavor-gold.png" alt="Kavor" width="1318" height="330">
+      </a>
+      <a href="/#sa-fungerar">Så fungerar det</a>
+      <a href="/#funktioner">Funktioner</a>
+      <a href="handhavandefel-husbil.html">Vanliga problem</a>
+      <a href="kopguide-husbil-husvagn.html" aria-current="page">Köpguiden</a>
+      <a href="/#om">Om Kavor</a>
+      <a href="account.html">Kavor-konto</a>
+      <a href="support.html">Support</a>
+      <a class="nav-status" href="/#lansering">Hämta appen</a>
+    </nav>
+  </header>
+  <div class="social-banner" lang="sv">
+    <div class="social-window">
+      <div class="social-track">
+        <p>Följ oss på
+          <a href="https://www.facebook.com/profile.php?id=61592559572999" target="_blank" rel="noopener noreferrer">Facebook</a>,
+          <a href="https://www.instagram.com/kavor.se/" target="_blank" rel="noopener noreferrer">Instagram</a> och
+          <a href="https://www.linkedin.com/company/kavor-app/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+    <button class="motion-toggle" type="button" aria-label="Pausa bildspel och rullande text" hidden></button>
+  </div>
+
+  <main class="page guide buyer">
+    <p class="eyebrow">Checklista inför köp</p>
+    <h1>Köpguiden för husbil och husvagn</h1>
+    <p class="guide-intro">Ta med listan till visningen. Bocka av det du har kontrollerat och lämna det du vill följa upp omarkerat.</p>
+    <section class="policy-card survey" aria-label="Din checklista" id="checklista">
+      <div class="survey-overview" hidden>
+        <fieldset class="vehicle-switch">
+          <legend>Vad ska du köpa?</legend>
+          <label>
+            <input type="radio" name="fordon" value="husbil" checked>
+            <svg viewBox="0 0 36 24" aria-hidden="true"><path d="M5 18H2V4h23v5h5l4 6v3h-4M11 18h13M25 9v5h8M7 8h7v4H7zM18 18V8h4v10"/><circle cx="8" cy="18" r="3"/><circle cx="27" cy="18" r="3"/></svg>
+            Husbil
+          </label>
+          <label>
+            <input type="radio" name="fordon" value="husvagn">
+            <svg viewBox="0 0 36 24" aria-hidden="true"><path d="M11 18H2V8a4 4 0 0 1 4-4h14q7 0 8 9v5H17m11 0h6M7 8h7v4H7zM19 18V8h5v10"/><circle cx="14" cy="18" r="3"/></svg>
+            Husvagn
+          </label>
+        </fieldset>
+        <div class="survey-line">
+          <output aria-live="polite"></output>
+          <button type="button" class="clear-list" disabled>Nollställ</button>
+        </div>
+        <progress aria-label="Avprickade kontroller" max="20" value="0"></progress>
+        <p class="storage-info">Dina kryss sparas separat för husbil och husvagn i den här webbläsaren.</p>
+        <div class="confirm-clear" hidden>
+          <p></p>
+          <button type="button" class="cancel">Avbryt</button>
+          <button type="button" class="confirm">Ja, nollställ</button>
+        </div>
+      </div>
+      <noscript><p>Du kan kryssa i listan utan JavaScript. Då visas båda fordonstyperna och kryssen sparas inte.</p></noscript>
+      <details class="buy-group" open>
+        <summary><span class="chapter" aria-hidden="true">01</span> Före visningen <span class="subtotal"></span></summary>
+        <label class="buy-item">
+          <input type="checkbox" value="saljare">
+          <span><strong>Kontrollera vem som säljer</strong> Jämför registreringsnumret med Transportstyrelsens uppgifter. Om säljaren inte är ägaren, fråga vad som ger personen rätt att sälja fordonet.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="skulder">
+          <span><strong>Kontrollera skulder och besiktning</strong> Gå igenom fordonsrelaterade skulder med säljaren. Kontrollera besiktningsdatum, körförbud och användningsförbud. Gör om kontrollen före betalning.</span>
+        </label>
+        <label class="buy-item" data-for="husbil">
+          <input type="checkbox" value="vikt-bil">
+          <span><strong>Räcker körkortet och lastvikten?</strong><span class="for-type"> · husbil</span> Kontrollera totalvikten mot din behörighet. Räkna på vad som blir kvar när passagerare, vatten, cyklar och extrautrustning är med.</span>
+        </label>
+        <label class="buy-item" data-for="husvagn">
+          <input type="checkbox" value="vikt-vagn">
+          <span><strong>Passar vagnen till din bil?</strong><span class="for-type"> · husvagn</span> Använd Släpvagnskalkylatorn med båda registreringsnumren och din körkortsbehörighet. Läs även eventuella begränsningar för last.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="service">
+          <span><strong>Be om servicehistoriken</strong> Be att få se servicebok, kvitton och eventuella garantivillkor. Fråga vad som har reparerats i bodelen och när.</span>
+        </label>
+      </details>
+      <details class="buy-group">
+        <summary><span class="chapter" aria-hidden="true">02</span> Fukt och kaross <span class="subtotal"></span></summary>
+        <label class="buy-item">
+          <input type="checkbox" value="protokoll">
+          <span><strong>Läs det senaste fuktprotokollet</strong> Kontrollera datum och var man mätt. Be om förklaring till avvikelser och dokumentation om något har åtgärdats.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="tak">
+          <span><strong>Titta runt takluckor och fönster</strong> Se inifrån efter fläckar, bubblor, svullna skivor och missfärgade skarvar. Fråga om tidigare läckage även om ytan är torr.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="golv">
+          <span><strong>Känn efter lukt och mjuka golv</strong> Öppna överskåp och sittbänkar med säljarens lov. Titta i hörn, vid entrén och under madrasser. Unken lukt eller svikt är skäl att undersöka vidare.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="utsida">
+          <span><strong>Gå ett varv runt fordonet</strong> Se från marken efter sprickor, bucklor och skadade tätningar vid luckor och hörn. Be om ett oberoende fukttest om något är oklart.</span>
+        </label>
+      </details>
+      <details class="buy-group">
+        <summary><span class="chapter" aria-hidden="true">03</span> El, gasol och värme <span class="subtotal"></span></summary>
+        <p class="guide-stop"><strong>Gaslukt eller rök?</strong> Avbryt visningen och lämna fordonet. Undvik strömbrytare vid gaslukt. Ring 112 från säker plats vid akut fara.</p>
+        <label class="buy-item">
+          <input type="checkbox" value="batteri">
+          <span><strong>Be om en visning på batteridrift</strong> Be säljaren visa bodelsbatteriets nivå och att 12 V-belysning och panel fungerar utan landström. Notera varningar.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="landstrom">
+          <span><strong>Kontrollera laddning på landström</strong> Be säljaren visa hur panelen anger både 230 V och laddning. Använd inte skadade kablar och öppna inga elanslutningar.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="gasol">
+          <span><strong>Fråga efter gasolprotokollet</strong> Se när gasolsystemet senast kontrollerades och om anmärkningar har åtgärdats. Bilprovningen rekommenderar årlig kontroll. Gör inga ingrepp själv.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="varme">
+          <span><strong>Skilj på värme och varmvatten</strong> Be säljaren visa att rumsvärmen kommer igång och att det blir varmt i bodelen. Varmt kranvatten räcker inte som prov på rumsvärmen.</span>
+        </label>
+      </details>
+      <details class="buy-group">
+        <summary><span class="chapter" aria-hidden="true">04</span> Vatten, toalett och kyl <span class="subtotal"></span></summary>
+        <label class="buy-item">
+          <input type="checkbox" value="kranar">
+          <span><strong>Jämför kök, handfat och dusch</strong> Finns det färskvatten i systemet? Be säljaren visa flödet på kallt och varmt. Om systemet är vintertömt, avtala om ett senare prov i stället.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="pump">
+          <span><strong>Lyssna när kranarna stängs</strong> Notera om pumpen fortsätter gå eller startar om utan att någon tar vatten. Titta efter dropp under diskhon och vid synliga slangar.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="avlopp">
+          <span><strong>Kontrollera avlopp och toalett</strong> Be säljaren visa spolning och hur tankarna töms. Titta efter tecken på läckage vid duschkaret och i kassettutrymmet.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="kyl">
+          <span><strong>Kontrollera kylskåpets temperatur</strong> Be säljaren starta kylen i god tid. Läs av en termometer, kontrollera dörrlisten och notera vilken energikälla som används.</span>
+        </label>
+      </details>
+      <details class="buy-group">
+        <summary><span class="chapter" aria-hidden="true">05</span> Fordon och avtal <span class="subtotal"></span></summary>
+        <label class="buy-item" data-for="husbil">
+          <input type="checkbox" value="prov-bil">
+          <span><strong>Provkör husbilen</strong><span class="for-type"> · husbil</span> När fordonet får köras och du har rätt behörighet: notera varningslampor, missljud och hur styrning och bromsar känns. Låt en verkstad bedöma avvikelser.</span>
+        </label>
+        <label class="buy-item" data-for="husvagn">
+          <input type="checkbox" value="prov-vagn">
+          <span><strong>Granska koppling och bromsar</strong><span class="for-type"> · husvagn</span> Be säljaren visa kulkoppling, säkerhetsvajer, stödhjul och belysning. Fråga efter dokumenterad bromsservice. Låt verkstad bedöma oklarheter före färd.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="dack">
+          <span><strong>Titta på däcken</strong> Leta efter sprickor, bulor och ojämnt slitage. Fråga hur gamla däcken är och om sommar- och vinterhjul ingår.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="underlag">
+          <span><strong>Dokumentera det som återstår</strong> Fotografera avvikelser med säljarens lov. Spara annonsen och anteckna datum, plats, symtom och vad ni inte kunde prova.</span>
+        </label>
+        <label class="buy-item">
+          <input type="checkbox" value="avtal">
+          <span><strong>Läs avtalet innan du skriver på</strong> Kontrollera pris, utrustning, nycklar och leveransdag. Skriv in kända fel och vem som ska åtgärda vad, när och till vilken kostnad. Spara en egen kopia.</span>
+        </label>
+      </details>
+      <div class="survey-actions">
+        <a href="#checklista">Till översikten ↑</a>
+        <button type="button" class="print-list" hidden>Skriv ut / spara PDF</button>
+      </div>
+    </section>
+    <section class="policy-card buyer-facts">
+      <h2>Om du upptäcker ett fel</h2>
+      <p>Skriv vad du faktiskt såg. Exempel: ”Vid visningen rann vatten ut under diskbänken när kökskranen öppnades.” Notera datum och spara bilderna tillsammans med annonsen och säljarens svar.</p>
+      <p>En avprickad lista är inget godkännande av fordonet. Be en oberoende fackperson bedöma misstänkta skador och kostnader före köp.</p>
+      <p>Vill du förstå ett symtom? Se <a href="handhavandefel-husbil.html">Kavors felsökning av vanliga problem</a>.</p>
+      <h2>Kontroller och köpråd</h2>
+      <ul>
+        <li>Transportstyrelsen: <a href="https://www.transportstyrelsen.se/sv/vagtrafik/fordon/aga-kopa-eller-salja-fordon/agarbyte/jag-ska-kopa-fordon/">kontrollera fordon och skulder</a> samt <a href="https://www.transportstyrelsen.se/om-slapvagnskalkylatorn/">Släpvagnskalkylatorn</a>.</li>
+        <li>Bilprovningen: <a href="https://www.bilprovningen.se/tjanster/extratjanster/gasolkontroll">gasolkontroll</a>. Elsäkerhetsverket: <a href="https://www.elsakerhetsverket.se/privatpersoner/du-ar-ansvarig-for-elen/saker-el-pa-semestern/">elsäkerhet på campingen</a>.</li>
+        <li>Konsumentverket: <a href="https://www.konsumentverket.se/varor-och-tjanster/kopa-bil-av-privatperson">köpa av privatperson</a> eller <a href="https://www.konsumentverket.se/varor-och-tjanster/kopa-bil-av-bilhandlare/">köpa av bilhandlare</a>.</li>
+      </ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Kavor. Hjälpen innan verkstaden.<br>
+        Bakgrundsfoto: <a href="https://www.instagram.com/photoeditc.c/" target="_blank" rel="noopener noreferrer">@photoeditc.c</a>
+      </p>
+      <nav aria-label="Sidfot">
+        <a href="/">Startsida</a>
+        <a href="privacy.html">Integritetspolicy</a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>

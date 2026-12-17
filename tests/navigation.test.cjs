@@ -9,6 +9,7 @@ const pages = ['index.html', 'handhavandefel-husbil.html', 'account.html', 'supp
   '12v-bodelsbatteri-husbil-husvagn.html',
   'vattenpump-husbil-husvagn.html',
   'kylskap-kyler-inte-husbil-husvagn.html',
+  'kopguide-husbil-husvagn.html',
 ];
 const home = read('index.html');
 
@@ -19,9 +20,11 @@ function menu(html, file) {
     ([, href, label]) => [label, new URL(href, 'https://kavor.se/' + file).href]);
 }
 
-test('Alla publika sidor har samma sju menyval och fungerande länkar till startsidans avsnitt', () => {
+test('Alla publika sidor har samma åtta menyval inklusive Köpguiden', () => {
   const expected = menu(home, '');
-  assert.equal(expected.length, 7);
+  assert.equal(expected.length, 8);
+  assert.deepEqual(expected.filter(([label]) => label === 'Köpguiden'),
+    [['Köpguiden', 'https://kavor.se/kopguide-husbil-husvagn.html']]);
   for (const [, href] of expected) {
     const { hash, pathname } = new URL(href);
     if (hash) {

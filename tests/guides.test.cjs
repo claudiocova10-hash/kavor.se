@@ -113,6 +113,27 @@ test('Länkar inom guiderna pekar på unika avsnitt', () => {
   }
 });
 
+test('Köpguiden har fem avsnitt med fyra kontroller per fordonstyp och stabila id:n', () => {
+  const file = 'kopguide-husbil-husvagn.html';
+  const html = read(file);
+  assert.ok(locations.includes('https://kavor.se/' + file));
+  assert.ok(html.includes('href="' + file + '" aria-current="page">Köpguiden'));
+  const groups = [...html.matchAll(/<details class="buy-group"[^>]*>([\s\S]*?)<\/details>/g)];
+  assert.equal(groups.length, 5);
+  const ids = new Set();
+  for (const [, body] of groups) {
+    const items = [...body.matchAll(/<label class="buy-item"(?: data-for="(\w+)")?>\s*<input type="checkbox" value="([^"]+)">/g)];
+    for (const [, type, id] of items) {
+      assert.ok(!type || ['husbil', 'husvagn'].includes(type));
+      assert.ok(!ids.has(id), id);
+      ids.add(id);
+    }
+    for (const kind of ['husbil', 'husvagn']) {
+      assert.equal(items.filter(([, type]) => !type || type === kind).length, 4);
+    }
+  }
+});
+
 test('Guider mäts först efter samtycke, med separata butiksklick', () => {
   for (const file of pages) {
     const calls = [];

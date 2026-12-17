@@ -1,0 +1,186 @@
+.buyer [hidden] { display: none; }
+.buyer .survey, .buyer .buyer-facts { padding: clamp(16px, 4vw, 36px); }
+.buyer h1, .buyer summary, .buyer label { hyphens: none; }
+.buyer h1 { max-width: 20ch; }
+.survey { --panel-light: #d4a55625; }
+.survey button {
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid #dfab5b80;
+  border-radius: 12px;
+  background: #10181f;
+  color: var(--gold-light);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+.survey button:disabled { opacity: .6; cursor: default; }
+.survey :is(button:enabled:hover, summary:hover) { color: white; }
+.survey :is(summary, button, input):focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 3px;
+}
+.vehicle-switch {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  min-width: 0;
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+.vehicle-switch legend { padding: 0 0 12px; font-size: 1.15rem; font-weight: 750; }
+.vehicle-switch label {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 52px;
+  background: #111820;
+  border: 1px solid #ffffff47;
+  border-radius: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+.vehicle-switch svg {
+  width: 32px;
+  fill: none;
+  stroke: currentColor;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  stroke-width: 1.7;
+}
+.vehicle-switch label:has(:checked) {
+  color: #141a1e;
+  background: linear-gradient(120deg, #f8dca0, #d6a858);
+  box-shadow: inset 0 1px 0 #fff6, 0 4px 10px #0005;
+}
+@supports selector(label:has(input)) {
+  .vehicle-switch input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+  .vehicle-switch label:has(:focus-visible) { outline: 3px solid white; outline-offset: 3px; }
+}
+.survey-line, .survey-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 10px;
+  margin-top: 12px;
+}
+.survey output { font-weight: 750; font-variant-numeric: tabular-nums; }
+.survey .clear-list { padding: 0 2px; background: none; border: 0; text-decoration: underline; }
+.survey progress {
+  display: block;
+  width: 100%;
+  height: 8px;
+  appearance: none;
+  border: none;
+  border-radius: 12px;
+  background: #080e15;
+  overflow: hidden;
+  color: var(--gold-light);
+}
+.survey progress::-webkit-progress-bar { background-color: #080e15; }
+.survey progress::-webkit-progress-value { background: var(--gold-light); }
+.survey progress::-moz-progress-bar { background: var(--gold-light); }
+.survey .storage-info { margin: 10px 0 18px; font-size: .9rem; }
+.confirm-clear { background: #10181f; padding: 16px; border-radius: 16px; margin-bottom: 16px; }
+.confirm-clear .confirm { margin-left: 6px; border-color: var(--danger); color: #ffc799; }
+.buy-group { border-top: 1px solid #ffffff30; }
+.buy-group summary {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 2vw, 16px);
+  min-height: 68px;
+  padding: 14px 0;
+  font-size: clamp(1.02rem, 3vw, 1.24rem);
+  font-weight: 720;
+  line-height: 1.3;
+  cursor: pointer;
+  list-style: none;
+}
+.buy-group summary::-webkit-details-marker { display: none; }
+.buy-group summary::after {
+  content: "";
+  flex: none;
+  width: 9px;
+  height: 9px;
+  margin: 0 6px 5px 0;
+  border: solid var(--gold-light);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+.buy-group[open] summary::after { margin-bottom: -5px; transform: rotate(225deg); }
+.chapter, .subtotal { font-size: .9rem; font-variant-numeric: tabular-nums; }
+.chapter {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  color: var(--gold-light);
+  background: #dfab5b16;
+  border-radius: 10px;
+}
+.subtotal { margin-left: auto; color: var(--muted); white-space: nowrap; }
+.complete .chapter { background: var(--gold-light); color: #121a21; }
+.complete .subtotal { color: var(--gold-light); }
+.buy-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  padding: 16px 0;
+  border-top: 1px solid #ffffff15;
+  color: var(--muted);
+  cursor: pointer;
+  line-height: 1.5;
+}
+.buy-item input {
+  flex: none;
+  width: 24px;
+  height: 24px;
+  margin: 1px 0 0;
+  accent-color: var(--gold-light);
+  cursor: pointer;
+}
+.buy-item strong { display: block; margin-bottom: 3px; font-size: 1.04rem; }
+.buy-item input:checked + span strong { text-decoration: line-through; text-decoration-thickness: 1px; }
+.survey-overview:not([hidden]) ~ .buy-group .for-type { display: none; }
+.survey-actions { margin-top: 0; padding-top: 18px; border-top: 1px solid #ffffff30; }
+.survey-actions a { display: flex; align-items: center; min-height: 44px; }
+.buyer-facts ul { margin-bottom: 0; }
+@media (max-width: 380px) {
+  .survey-line { font-size: .9rem; }
+  .vehicle-switch label { gap: 5px; font-size: .92rem; }
+  .vehicle-switch svg { width: 25px; }
+  .buy-item { gap: 10px; }
+  .chapter { width: 26px; height: 30px; }
+}
+@media print {
+  :root { color-scheme: light; }
+  .scenery, .site-header, .social-banner, .site-footer, .survey-actions,
+  .kavor-cookie-banner, .kavor-cookie-preferences, .survey button, .storage-info,
+  .survey progress, .confirm-clear, .vehicle-switch legend, .vehicle-switch svg,
+  .vehicle-switch label:not(:has(:checked)), .guide-intro, .eyebrow, .buyer-facts ul,
+  .buyer-facts h2:last-of-type, .buy-group summary::after { display: none !important; }
+  body, .buyer * {
+    background: white !important;
+    color: black !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    border-color: #ccc;
+    font-size: 10pt;
+  }
+  .buyer { width: auto; margin: 0; padding: 0; }
+  .buyer h1 { font-size: 18pt; margin-bottom: 6pt; max-width: none; }
+  .buyer .policy-card { padding: 0; border: 0; }
+  .vehicle-switch { display: block; float: left; margin-right: 1em; }
+  .vehicle-switch label { display: inline; border: 0; }
+  .survey-line { margin: 0 0 4pt; }
+  .buy-group summary { font-size: 12pt; min-height: auto; padding: 4pt 0; break-after: avoid; }
+  .chapter { height: auto; width: auto; }
+  .buy-item { padding: 4pt 0; gap: 7pt; break-inside: avoid; }
+  .buy-item strong { display: inline; font-size: inherit; }
+  .buy-item input { width: 12pt; height: 12pt; accent-color: black; }
+}

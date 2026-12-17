@@ -65,14 +65,14 @@ body:has(#lansering:target) .nav a[href="#lansering"] {
   text-underline-offset: 0.22em;
 }
 
-@media (max-width: 68rem) {
+@media (max-width: 73rem) {
   html {
-    --menu-offset: 6.5rem;
+    --menu-offset: 7rem;
   }
 
   .nav {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(7, minmax(0, 1fr));
     gap: 0 4px;
     padding: 8px 0 4px;
     font-size: 0.88rem;
@@ -88,14 +88,14 @@ body:has(#lansering:target) .nav a[href="#lansering"] {
   }
 
   .nav .nav-status {
-    grid-area: 1 / 4 / 2 / 7;
+    grid-area: 1 / 5 / 2 / -1;
     justify-self: end;
   }
 }
 
-@media (max-width: 46rem) {
+@media (max-width: 48rem) {
   html {
-    --menu-offset: 8.75rem;
+    --menu-offset: 9.75rem;
   }
 
   .site-header {
@@ -103,14 +103,21 @@ body:has(#lansering:target) .nav a[href="#lansering"] {
   }
 
   .nav {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
     font-size: clamp(0.8rem, 3.45vw, 0.9rem);
   }
 
   .nav a {
-    grid-column: span 2;
+    grid-column: span 3;
+    min-height: 2.75rem;
+  }
+
+  .nav a:nth-last-child(-n+4):not(.nav-status) {
+    grid-column: span 4;
   }
 
   .nav .brand {
+    grid-column: 1 / 7;
     margin-left: 6px;
   }
 
@@ -119,6 +126,7 @@ body:has(#lansering:target) .nav a[href="#lansering"] {
   }
 
   .nav .nav-status {
+    grid-column: 7 / -1;
     margin-right: 6px;
     padding-inline: 0.8rem;
   }
