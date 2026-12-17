@@ -35,6 +35,28 @@ test('Guiderna har egna adresser, söktexter och länkar utan JavaScript', () =>
   assert.equal(descriptions.size, pages.length + 1);
 });
 
+test('Varje märkeslänk går till rätt modell, förklaring och tillverkarens manual', () => {
+  const brands = {
+    alde: ['3020 HE', 'products.alde.se', [27, 105]],
+    truma: ['CP plus', 'www.truma.com', [26]],
+    webasto: ['Air Top 2000 ST', 'dealers.webasto.com', [7]],
+    dometic: ['RMD10.5T', 'documents.dometic.com', [234]],
+    thetford: ['N4000', 'www.thetford.com', [21]],
+  };
+  for (const [brand, [model, host, pdfPages]] of Object.entries(brands)) {
+    const file = read(hub).match(new RegExp('href="([^"]+\\.html)#' + brand + '"'))?.[1];
+    assert.ok(pages.includes(file), brand);
+    const html = read(file);
+    assert.ok(html.includes('href="#' + brand + '"'));
+    const block = html.split('<h3 id="' + brand + '">')[1].split(/<h3|<\/section>/)[0];
+    assert.ok(block.split('</h3>')[0].includes(model), model);
+    assert.match(block, /<dt[^>]*>[^<]+<\/dt>\s*<dd>[^<]+<\/dd>/);
+    const manuals = Array.from(block.matchAll(/<a class="manual" href="([^"]+)"/g), m => new URL(m[1]));
+    assert.deepEqual(manuals.map(url => url.hash), pdfPages.map(n => '#page=' + n));
+    for (const url of manuals) assert.equal(url.origin, 'https://' + host);
+  }
+});
+
 test('Guider mäts först efter samtycke, med separata butiksklick', () => {
   for (const file of pages) {
     const calls = [];
