@@ -4,7 +4,13 @@
 })(typeof window==='undefined'?globalThis:window,function(){
   'use strict';
   const consentKey='kavor_analytics_consent_v1',consentAge=180*86400000;
-  const pages=new Set(['/','/index.html','/support.html','/privacy.html','/handhavandefel-husbil.html']);
+  const pages=new Set([
+    '/','/index.html','/support.html','/privacy.html','/handhavandefel-husbil.html',
+    '/varmen-fungerar-inte-husbil-husvagn.html',
+    '/12v-bodelsbatteri-husbil-husvagn.html',
+    '/vattenpump-husbil-husvagn.html',
+    '/kylskap-kyler-inte-husbil-husvagn.html',
+  ]);
   const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
   function readChoice(raw,now=Date.now()){
     try{

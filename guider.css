@@ -1,0 +1,135 @@
+.systems-grid .system-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-link {
+  display: inline-block;
+  margin-top: auto;
+  padding-block: .5rem;
+  color: var(--gold-light);
+  font-weight: 750;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .24em;
+}
+
+.guide-link::after {
+  content: " →";
+  white-space: nowrap;
+}
+
+.guide-grid a:hover .guide-link, .guide-link:hover {
+  color: white;
+}
+
+.guide a:focus-visible, .guide-link:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 4px;
+}
+
+.guide {
+  padding-top: clamp(24px, 5vw, 56px);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+}
+
+.guide h1 {
+  font-size: clamp(2.05rem, 6vw, 4rem);
+  line-height: 1.04;
+  letter-spacing: -.05em;
+  margin-bottom: 20px;
+}
+
+.guide-intro {
+  font-size: clamp(1.05rem, 2.3vw, 1.2rem);
+  max-width: 62ch;
+  text-wrap: pretty;
+}
+
+.guide-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+  gap: 18px;
+  margin-block: 32px;
+}
+
+.guide-grid a {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  column-gap: 16px;
+  padding: clamp(16px, 3vw, 24px);
+  text-decoration: none;
+  color: var(--muted);
+}
+
+.guide-grid .system-icon {
+  margin-bottom: 0;
+  height: 42px;
+  width: 42px;
+}
+
+.guide-grid .guide-link {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.4;
+}
+
+.guide-grid a > :last-child {
+  grid-column: 1 / -1;
+  margin-top: 12px;
+}
+
+.guide .guide-stop {
+  margin: 24px 0;
+  background: #17191cf2;
+  border-left: 4px solid var(--danger);
+  border-radius: 0 14px 14px 0;
+  padding: 14px 20px;
+}
+
+.guide-stop strong, .guide strong {
+  color: #fff1d2;
+}
+
+.guide .policy-card h2 {
+  line-height: 1.22;
+}
+
+.guide .policy-card + .policy-card {
+  margin-top: 28px;
+}
+
+.guide li + li { margin-top: 8px; }
+.guide :is(ul, ol) { padding-left: 1.3rem; }
+.guide li::marker { color: var(--gold-light); font-weight: bold; }
+
+.guide-buttons, .guide-path {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.guide-path {
+  text-shadow: 0 2px 6px #000;
+  margin-bottom: 24px;
+  font-size: .92rem;
+  font-weight: 650;
+  gap: .4rem;
+}
+
+.guide-path a { color: var(--gold-light); }
+.guide-path a::after {
+  content: "›";
+  display: inline-block;
+  margin-left: .4rem;
+  color: var(--muted);
+}
+
+.guide-buttons a {
+  text-align: center;
+  padding-inline: 16px;
+  line-height: 1.3;
+}

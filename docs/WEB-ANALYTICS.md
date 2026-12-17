@@ -22,9 +22,9 @@ Installerad på GitHub Pages den 13 december 2026. Riktiga testbesök och ett kl
 
 ## Funktion
 
-Google-taggen laddas först efter aktivt samtycke (basic consent mode). Avslag och godkännande har likvärdiga knappar. Cookieinställningar finns längst ned på alla sex publika sidor. Valet sparas lokalt i högst 180 dagar och statistikcookies sätts till 90 dagar utan förlängning. Återkallande stänger av GA, tar bort GA-cookies och laddar om sidan.
+Google-taggen laddas först efter aktivt samtycke (basic consent mode). Avslag och godkännande har likvärdiga knappar. Cookieinställningar finns längst ned på alla publika sidor. Valet sparas lokalt i högst 180 dagar och statistikcookies sätts till 90 dagar utan förlängning. Återkallande stänger av GA, tar bort GA-cookies och laddar om sidan.
 
-Mätning sker på startsidan, support, guiden och integritetssidan. Konto- och aktiveringssidorna har enbart valhantering och laddar aldrig Google-taggen. Admin mäts inte. Sid-URL:er skickas utan query/fragment och hänvisande källa bara som origin. Endast Kavors två fasta butiksadresser skickas i klickhändelser. Inga formulärfält läses.
+Mätning sker på startsidan, support, guideöversikten, de fyra felsökningsguiderna och integritetssidan. Konto- och aktiveringssidorna har enbart valhantering och laddar aldrig Google-taggen. Admin mäts inte. Sid-URL:er skickas utan query/fragment och hänvisande källa bara som origin. Endast Kavors två fasta butiksadresser skickas i klickhändelser. Inga formulärfält läses.
 
 ## Verifierat hittills
 

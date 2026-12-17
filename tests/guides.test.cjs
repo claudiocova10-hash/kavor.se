@@ -1,0 +1,55 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { readFileSync } = require('node:fs');
+const { join } = require('node:path');
+const core = require('../analytics-core.js');
+
+const read = file => readFileSync(join(__dirname, '..', file), 'utf8');
+const hub = 'handhavandefel-husbil.html';
+const pages = Array.from(read(hub).matchAll(/<a class="system-card" href="([^"]+)"/g), m => m[1]);
+const locations = Array.from(read('sitemap.xml').matchAll(/<loc>(.*?)<\/loc>/g), m => m[1]);
+
+test('Guiderna har egna adresser, söktexter och länkar utan JavaScript', () => {
+  assert.equal(new Set(pages).size, 4);
+  assert.equal(new Set(locations).size, locations.length);
+  const titles = new Set(), descriptions = new Set();
+  for (const file of [hub, ...pages]) {
+    const url = 'https://kavor.se/' + file;
+    const html = read(file);
+    assert.ok(locations.includes(url));
+    assert.ok(read('index.html').includes('href="' + file + '"'));
+    assert.equal(html.match(/<h1>/g)?.length, 1);
+    assert.doesNotMatch(html, /noindex/);
+    assert.equal(html.match(/rel="canonical" href="([^"]+)"/)?.[1], url);
+    assert.equal(html.match(/property="og:url" content="([^"]+)"/)?.[1], url);
+    titles.add(html.match(/<title>(.+)<\/title>/)[1]);
+    descriptions.add(html.match(/name="description" content="([^"]+)"/)[1]);
+    if (file === hub) continue;
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">(.+)<\/script>/)[1]);
+    assert.equal(schema['@type'], 'BreadcrumbList');
+    assert.deepEqual(schema.itemListElement.map(item => item.item),
+      ['https://kavor.se/', 'https://kavor.se/' + hub, url]);
+    for (const item of schema.itemListElement) assert.ok(html.includes('>' + item.name + '<'));
+  }
+  assert.equal(titles.size, pages.length + 1);
+  assert.equal(descriptions.size, pages.length + 1);
+});
+
+test('Guider mäts först efter samtycke, med separata butiksklick', () => {
+  for (const file of pages) {
+    const calls = [];
+    const controller = core.create({
+      url: 'https://kavor.se/' + file, id: 'G-ABC1234567', read: () => null,
+      send: (...args) => calls.push(args), enableTag() {}, disableTag() {},
+      clearCookies() {}, loadTag() {}, save() {}
+    });
+    controller.boot();
+    assert.equal(calls.length, 0);
+    controller.decide('granted');
+    for (const [, href] of read(file).matchAll(/href="([^"]+)" data-analytics-position="guide"/g)) {
+      controller.trackStore(href, 'guide');
+    }
+    assert.deepEqual(calls.filter(c => c[0] === 'event').map(c => c[1]),
+      ['app_store_click', 'play_store_click']);
+  }
+});

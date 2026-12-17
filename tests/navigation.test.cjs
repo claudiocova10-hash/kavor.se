@@ -4,7 +4,12 @@ const { readFileSync } = require('node:fs');
 const { join } = require('node:path');
 
 const read = file => readFileSync(join(__dirname, '..', file), 'utf8');
-const pages = ['index.html', 'handhavandefel-husbil.html', 'account.html', 'support.html', 'activate.html', 'privacy.html'];
+const pages = ['index.html', 'handhavandefel-husbil.html', 'account.html', 'support.html', 'activate.html', 'privacy.html',
+  'varmen-fungerar-inte-husbil-husvagn.html',
+  '12v-bodelsbatteri-husbil-husvagn.html',
+  'vattenpump-husbil-husvagn.html',
+  'kylskap-kyler-inte-husbil-husvagn.html',
+];
 const home = read('index.html');
 
 function menu(html, file) {
