@@ -11,7 +11,6 @@
   <meta property="og:description" content="Kavor finns nu för iPhone och Android. Felsök steg för steg och lär dig hur husbilens system hänger ihop.">
   <meta property="og:url" content="https://kavor.se/">
   <meta property="og:image" content="https://kavor.se/assets/social/kavor-app-store-lansering-2026.png">
-  <link rel="canonical" href="https://kavor.se/">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kavor – Felsök smart. Kör tryggt.">
   <meta name="twitter:description" content="Kavor finns nu för iPhone och Android. Felsök och lär dig hur husbilens system fungerar.">
@@ -22,16 +21,21 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="preload" as="image" href="assets/images/hero-slides/road-desktop.jpg" media="(min-width: 701px)">
   <link rel="preload" as="image" href="assets/images/hero-slides/road-mobile.jpg" media="(max-width: 700px)">
-  <link rel="stylesheet" href="style.css?v=20261215-2">
-  <link rel="stylesheet" href="navigation.css?v=20261217-1">
+  <link rel="stylesheet" href="style.css?v=20261218-1">
+  <link rel="stylesheet" href="navigation.css?v=20261218-1">
   <link rel="stylesheet" href="appearance.css?v=20261215-2">
   <link rel="stylesheet" href="guider.css?v=20261217-1">
   <script src="appearance.js?v=20261215-2" defer></script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Kavor", "url": "https://kavor.se/", "applicationCategory": "UtilitiesApplication", "operatingSystem": "iOS, Android", "inLanguage": ["sv", "en", "es"], "description": "Stegvis felsökning av värme, el, vatten och kylskåp i husbil och husvagn, med checklistor, fordonsprofil och rapporter.", "sameAs": ["https://apps.apple.com/se/app/kavor/id6796431004", "https://play.google.com/store/apps/details?id=se.kavor.app"]}</script>
   <link rel="stylesheet" href="analytics.css?v=20261213-1">
   <script src="analytics-config.js?v=20261213-1" defer></script>
-  <script src="analytics-core.js?v=20261217-1" defer></script>
+  <script src="analytics-core.js?v=20261218-2" defer></script>
   <script src="analytics.js?v=20261213-1" defer></script>
+  <link rel="canonical" href="https://kavor.se/">
+  <link rel="alternate" hreflang="sv" href="https://kavor.se/">
+  <link rel="alternate" hreflang="en" href="https://kavor.se/en/">
+  <link rel="alternate" hreflang="x-default" href="https://kavor.se/">
+  <link rel="stylesheet" href="/language.css">
 </head>
 <body>
   <div class="scenery" aria-hidden="true">
@@ -47,12 +51,19 @@
       </a>
       <a href="#sa-fungerar">Så fungerar det</a>
       <a href="#funktioner">Funktioner</a>
-      <a href="handhavandefel-husbil.html">Vanliga problem</a>
+      <a href="#lar-och-forsta">Lär &amp; förstå</a>
+      <a href="handhavandefel-husbil.html">Felsökning</a>
       <a href="kopguide-husbil-husvagn.html">Köpguiden</a>
       <a href="#om">Om Kavor</a>
       <a href="account.html">Kavor-konto</a>
       <a href="support.html">Support</a>
-      <a class="nav-status" href="#lansering">Hämta appen</a>
+      <div class="nav-tools">
+        <div class="lang-pick" role="group" aria-label="Språk">
+          <a lang="sv" hreflang="sv" href="/" aria-label="Svenska" aria-current="true"><span class="lang-long">Svenska</span><span class="lang-short" aria-hidden="true">SV</span></a>
+          <a lang="en" hreflang="en" href="/en/" aria-label="English"><span class="lang-long">English</span><span class="lang-short" aria-hidden="true">EN</span></a>
+        </div>
+        <a class="nav-status" href="#lansering">Hämta appen</a>
+      </div>
     </nav>
   </header>
   <div class="social-banner" lang="sv">
@@ -114,7 +125,6 @@
           <h3>El</h3>
           <p>12 V, 230 V, bodelsbatteri, laddning och säkra grundkontroller.</p>
           <a class="guide-link" href="12v-bodelsbatteri-husbil-husvagn.html">12 V fungerar inte</a>
-          <a class="guide-link" href="12v-bodelsbatteri-husbil-husvagn.html#batteriguide">Jämför bodelsbatterier</a>
         </article>
         <article class="system-card">
           <span class="system-icon water" aria-hidden="true">●</span>
@@ -133,45 +143,40 @@
 
     <section class="section">
       <div class="section-heading">
-        <p class="eyebrow">Vanliga problem</p>
+        <p class="eyebrow">Felsökning</p>
         <h2>Felsök husbil och husvagn</h2>
         <p>Har både vattenpumpen och belysningen slutat fungera? Då är det värt att börja med bodelens el. Om bara en kran är torr finns det andra saker att titta på först.</p>
         <a class="button secondary" href="handhavandefel-husbil.html">Se alla felsökningsguider</a>
       </div>
     </section>
 
-    <section id="lar-och-forsta" class="section learning-section">
+    <section id="lar-och-forsta" class="section learning-section" aria-labelledby="learn-title">
       <div class="section-heading">
         <p class="eyebrow">Lär &amp; förstå</p>
-        <h2>Se hur systemen hänger ihop</h2>
-        <p>Utforska interaktiva översikter av husbilens vatten-, el- och solcellssystem. Tryck på komponenterna, läs vad de gör och följ kopplingarna steg för steg.</p>
+        <h2 id="learn-title">Hur långt räcker elen när du fricampar?</h2>
+        <p>Prova med ditt batteri och dina solpaneler direkt här på webben.</p>
       </div>
       <div class="learning-grid">
-        <article class="learning-card water-learning">
-          <span class="learning-icon" aria-hidden="true">💧</span>
-          <h3>Vattensystem</h3>
-          <p>Följ färskvatten, pump, varmvatten, tappställen och gråvatten genom fordonet.</p>
-          <span class="learning-tag">Interaktiv guide</span>
-        </article>
-        <article class="learning-card power-learning">
-          <span class="learning-icon" aria-hidden="true">⚡</span>
-          <h3>Elsystem</h3>
-          <p>Förstå batterier, elektroblock, laddare, generator, 12 V och 230 V.</p>
-          <span class="learning-tag">Interaktiv guide</span>
-        </article>
+        <a class="learning-card power-learning" href="batteriguide-husbil-husvagn.html">
+          <span class="learning-icon" aria-hidden="true">🔋</span>
+          <h3>Bodelsbatteriet</h3>
+          <p>Jämför användbara Ah, livslängd och skötsel för fyra batterityper.</p>
+          <span class="guide-link">Öppna batteriguiden</span>
+        </a>
         <a class="learning-card solar-learning" href="solceller-husbil-husvagn.html">
           <span class="learning-icon" aria-hidden="true">☀️</span>
           <h3>Solceller</h3>
-          <p>Räkna på laddningen från dina solpaneler månad för månad på 47 orter i 17 länder.</p>
-          <span class="learning-tag">Öppna solcellsguiden →</span>
+          <p>Räkna på laddningen månad för månad. Jämför en vanlig panel med ShadowFlux i delskugga.</p>
+          <span class="guide-link">Öppna solcellsguiden</span>
         </a>
       </div>
+      <p class="learn-app">I <a href="#lansering">Kavor-appen</a> kan du också följa hur vatten, el och solceller hänger ihop, från färskvattentank till kran och från solpanel till batteri.</p>
     </section>
 
     <section id="sa-fungerar" class="section steps-section">
       <div class="section-heading">
         <p class="eyebrow">Så fungerar Kavor</p>
-        <h2>Så hjälper Kavor dig steg för steg</h2>
+        <h2>Så hjälper Kavor-appen dig steg för steg</h2>
       </div>
       <div class="steps-grid">
         <article class="step-card">
@@ -240,5 +245,6 @@
     </div>
   </footer>
   <script src="account-config.js"></script>
+  <script defer src="/language.js"></script>
 </body>
 </html>

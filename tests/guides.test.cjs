@@ -135,7 +135,7 @@ test('Köpguiden har fem avsnitt med fyra kontroller per fordonstyp och stabila 
 });
 
 test('Guider mäts först efter samtycke, med separata butiksklick', () => {
-  for (const file of pages) {
+  for (const file of [...pages, 'batteriguide-husbil-husvagn.html', 'solceller-husbil-husvagn.html']) {
     const calls = [];
     const controller = core.create({
       url: 'https://kavor.se/' + file, id: 'G-ABC1234567', read: () => null,

@@ -270,11 +270,16 @@ h3 {
 
 .learning-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 18px;
 }
 
 .learning-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  color: var(--text);
+  text-decoration: none;
   min-width: 0;
   padding: 30px;
   border-radius: 28px;
@@ -293,19 +298,22 @@ h3 {
 }
 
 .learning-card p {
-  min-height: 5.2em;
   color: var(--muted);
 }
 
-.learning-tag {
-  display: inline-flex;
-  padding: 6px 10px;
-  border: 1px solid rgba(212, 165, 86, 0.36);
-  border-radius: 999px;
-  color: var(--gold-light);
-  font-size: 0.78rem;
-  font-weight: 800;
+.learning-card:focus-visible {
+  outline: 3px solid var(--gold-light);
+  outline-offset: 4px;
 }
+
+.learn-app {
+  margin: 28px auto 0;
+  max-width: 62ch;
+  color: var(--muted);
+  text-align: center;
+}
+
+.learn-app a { color: var(--gold-light); }
 
 .steps-section {
   width: 100%;
@@ -533,10 +541,6 @@ h3 {
   .systems-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
-
-  .learning-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
 }
 
 @media (max-width: 700px) {
@@ -590,8 +594,28 @@ h3 {
     grid-template-columns: 1fr;
   }
 
-  .learning-card p {
-    min-height: 0;
+  .learning-section { padding-top: 24px; }
+  .learning-section .section-heading { margin-bottom: 20px; }
+
+  .learning-card {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 12px;
+    padding: 18px;
+  }
+
+  .learning-icon {
+    width: 40px;
+    height: 40px;
+    margin-bottom: 10px;
+    border-radius: 12px;
+    font-size: 1.45rem;
+  }
+
+  .learning-card p, .learning-card .guide-link {
+    grid-column: 1 / -1;
+    margin-bottom: 0;
   }
 
   .story-section {

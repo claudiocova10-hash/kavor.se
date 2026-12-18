@@ -20,7 +20,7 @@ html {
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2vw, 28px);
+  gap: clamp(12px, 1.25vw, 18px);
   font: 700 0.92rem/1.25 Inter, system-ui, sans-serif;
 }
 
@@ -58,6 +58,7 @@ html {
 .nav a[aria-current],
 body:has(#sa-fungerar:target) .nav a[href="#sa-fungerar"],
 body:has(#funktioner:target) .nav a[href="#funktioner"],
+body:has(#lar-och-forsta:target) .nav a[href="#lar-och-forsta"],
 body:has(#om:target) .nav a[href="#om"],
 body:has(#lansering:target) .nav a[href="#lansering"] {
   color: #f0cf88;
@@ -72,7 +73,7 @@ body:has(#lansering:target) .nav a[href="#lansering"] {
 
   .nav {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     gap: 0 4px;
     padding: 8px 0 4px;
     font-size: 0.88rem;
@@ -84,7 +85,7 @@ body:has(#lansering:target) .nav a[href="#lansering"] {
   }
 
   .nav .brand {
-    grid-area: 1 / 1 / 2 / 4;
+    grid-area: 1 / 1 / 2 / 5;
   }
 
   .nav .nav-status {
@@ -103,21 +104,16 @@ body:has(#lansering:target) .nav a[href="#lansering"] {
   }
 
   .nav {
-    grid-template-columns: repeat(12, minmax(0, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     font-size: clamp(0.8rem, 3.45vw, 0.9rem);
   }
 
   .nav a {
-    grid-column: span 3;
     min-height: 2.75rem;
   }
 
-  .nav a:nth-last-child(-n+4):not(.nav-status) {
-    grid-column: span 4;
-  }
-
   .nav .brand {
-    grid-column: 1 / 7;
+    grid-column: 1 / 3;
     margin-left: 6px;
   }
 
@@ -126,8 +122,15 @@ body:has(#lansering:target) .nav a[href="#lansering"] {
   }
 
   .nav .nav-status {
-    grid-column: 7 / -1;
+    grid-column: 3 / -1;
     margin-right: 6px;
     padding-inline: 0.8rem;
+  }
+}
+
+@media (max-width: 23rem) {
+  .nav {
+    column-gap: 0;
+    grid-template-columns: minmax(0, 1.06fr) minmax(0, .93fr) minmax(0, 1.07fr) minmax(0, .94fr);
   }
 }

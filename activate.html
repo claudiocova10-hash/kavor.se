@@ -7,17 +7,21 @@
   <meta name="robots" content="noindex">
   <title>Aktivera Kavor</title>
   <meta name="description" content="Skapa ett Kavor-konto och aktivera din företagslicens.">
-  <link rel="canonical" href="https://kavor.se/activate.html">
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="stylesheet" href="account.css?v=20261215-2">
-  <link rel="stylesheet" href="navigation.css?v=20261217-1">
+  <link rel="stylesheet" href="navigation.css?v=20261218-1">
   <link rel="stylesheet" href="appearance.css?v=20261215-2">
   <script src="appearance.js?v=20261215-2" defer></script>
   <link rel="stylesheet" href="analytics.css?v=20261213-1">
   <script src="analytics-config.js?v=20261213-1" defer></script>
-  <script src="analytics-core.js?v=20261213-2" defer></script>
+  <script src="analytics-core.js?v=20261218-2" defer></script>
   <script src="analytics.js?v=20261213-1" defer></script>
+  <link rel="canonical" href="https://kavor.se/activate.html">
+  <link rel="alternate" hreflang="sv" href="https://kavor.se/activate.html">
+  <link rel="alternate" hreflang="en" href="https://kavor.se/en/activate.html">
+  <link rel="alternate" hreflang="x-default" href="https://kavor.se/activate.html">
+  <link rel="stylesheet" href="/language.css">
 </head>
 <body data-page="activate">
   <div class="scenery" aria-hidden="true">
@@ -33,12 +37,19 @@
       </a>
       <a href="/#sa-fungerar">Så fungerar det</a>
       <a href="/#funktioner">Funktioner</a>
-      <a href="handhavandefel-husbil.html">Vanliga problem</a>
+      <a href="/#lar-och-forsta">Lär &amp; förstå</a>
+      <a href="handhavandefel-husbil.html">Felsökning</a>
       <a href="kopguide-husbil-husvagn.html">Köpguiden</a>
       <a href="/#om">Om Kavor</a>
       <a href="account.html">Kavor-konto</a>
       <a href="support.html">Support</a>
-      <a class="nav-status" href="/#lansering">Hämta appen</a>
+      <div class="nav-tools">
+        <div class="lang-pick" role="group" aria-label="Språk">
+          <a lang="sv" hreflang="sv" href="/activate.html" aria-label="Svenska" aria-current="true"><span class="lang-long">Svenska</span><span class="lang-short" aria-hidden="true">SV</span></a>
+          <a lang="en" hreflang="en" href="/en/activate.html" aria-label="English"><span class="lang-long">English</span><span class="lang-short" aria-hidden="true">EN</span></a>
+        </div>
+        <a class="nav-status" href="/#lansering">Hämta appen</a>
+      </div>
     </nav>
   </header>
   <div class="social-banner" lang="sv">
@@ -55,6 +66,7 @@
   </div>
   <main class="account-shell">
     <header class="account-header">
+      <label for="languageSelect">Formulärspråk</label>
       <select id="languageSelect" class="language-select" aria-label="Språk">
         <option value="sv">Svenska</option><option value="en">English</option><option value="es">Español</option>
       </select>
@@ -133,6 +145,7 @@
   </main>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="account-config.js"></script>
-  <script src="account.js?v=20261007-2"></script>
+  <script src="account.js?v=20261218-2"></script>
+  <script defer src="/language.js"></script>
 </body>
 </html>

@@ -8,10 +8,13 @@
     '/','/index.html','/support.html','/privacy.html','/handhavandefel-husbil.html',
     '/varmen-fungerar-inte-husbil-husvagn.html',
     '/12v-bodelsbatteri-husbil-husvagn.html',
+    '/batteriguide-husbil-husvagn.html',
+    '/solceller-husbil-husvagn.html',
     '/vattenpump-husbil-husvagn.html',
     '/kylskap-kyler-inte-husbil-husvagn.html',
     '/kopguide-husbil-husvagn.html',
   ]);
+  for (const page of [...pages]) pages.add('/en'+page);
   const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
   function readChoice(raw,now=Date.now()){
     try{

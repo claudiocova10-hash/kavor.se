@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="color-scheme" content="dark">
+  <meta name="robots" content="noindex">
+  <title>Activate Kavor</title>
+  <meta name="description" content="Create a Kavor account and activate your business licence.">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="/account.css?v=20261215-2">
+  <link rel="stylesheet" href="/navigation.css?v=20261218-1">
+  <link rel="stylesheet" href="/appearance.css?v=20261215-2">
+  <script src="appearance.js?v=20261215-2" defer></script>
+  <link rel="stylesheet" href="/analytics.css?v=20261213-1">
+  <script src="/analytics-config.js?v=20261213-1" defer></script>
+  <script src="/analytics-core.js?v=20261218-2" defer></script>
+  <script src="/analytics.js?v=20261213-1" defer></script>
+  <link rel="canonical" href="https://kavor.se/en/activate.html">
+  <link rel="alternate" hreflang="sv" href="https://kavor.se/activate.html">
+  <link rel="alternate" hreflang="en" href="https://kavor.se/en/activate.html">
+  <link rel="alternate" hreflang="x-default" href="https://kavor.se/activate.html">
+  <link rel="stylesheet" href="/language.css">
+</head>
+<body data-page="activate">
+  <div class="scenery" aria-hidden="true">
+    <span class="sunset"></span>
+    <span class="marsh"></span>
+    <span class="moose"></span>
+    <span class="river"></span>
+  </div>
+  <header class="site-header">
+    <nav class="nav" aria-label="Main menu" lang="en">
+      <a class="brand" href="/en/" aria-label="Kavor home">
+        <img src="/assets/logo-kavor-gold.png" alt="Kavor" width="1318" height="330">
+      </a>
+      <a href="/en/#sa-fungerar">How it works</a>
+      <a href="/en/#funktioner">Features</a>
+      <a href="/en/#lar-och-forsta">Learn &amp; understand</a>
+      <a href="handhavandefel-husbil.html"><span class="fault-long">Troubleshooting</span><span class="fault-short">Fault finder</span></a>
+      <a href="kopguide-husbil-husvagn.html">Buying guide</a>
+      <a href="/en/#om">About Kavor</a>
+      <a href="account.html">Kavor account</a>
+      <a href="support.html">Support</a>
+      <div class="nav-tools">
+        <div class="lang-pick" role="group" aria-label="Language">
+          <a lang="sv" hreflang="sv" href="/activate.html" aria-label="Svenska"><span class="lang-long">Svenska</span><span class="lang-short" aria-hidden="true">SV</span></a>
+          <a lang="en" hreflang="en" href="/en/activate.html" aria-label="English" aria-current="true"><span class="lang-long">English</span><span class="lang-short" aria-hidden="true">EN</span></a>
+        </div>
+        <a class="nav-status" href="/en/#lansering">Get the app</a>
+      </div>
+    </nav>
+  </header>
+  <div class="social-banner" lang="en">
+    <div class="social-window">
+      <div class="social-track">
+        <p>Follow us on
+          <a href="https://www.facebook.com/profile.php?id=61592559572999" target="_blank" rel="noopener noreferrer">Facebook</a>,
+          <a href="https://www.instagram.com/kavor.se/" target="_blank" rel="noopener noreferrer">Instagram</a> and
+          <a href="https://www.linkedin.com/company/kavor-app/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+    <button class="motion-toggle" type="button" aria-label="Pause slideshow and scrolling text" hidden></button>
+  </div>
+  <main class="account-shell">
+    <header class="account-header">
+      <label for="languageSelect">Form language</label>
+      <select id="languageSelect" class="language-select" aria-label="Language">
+        <option value="sv">Svenska</option><option value="en" selected>English</option><option value="es">Español</option>
+      </select>
+    </header>
+
+    <section class="account-card">
+      <p class="eyebrow" data-i18n="Företagslicens">Business licence</p>
+      <h1 data-i18n="Aktivera licens">Activate licence</h1>
+      <p class="lead" data-i18n="Skapa eller logga in på ditt Kavor-konto och lös sedan in företagets kod.">Create or sign in to your Kavor account, then redeem the company code.</p>
+
+      <div id="configurationNotice" class="notice" hidden>
+        <strong data-i18n="Tjänsten är inte färdigkonfigurerad ännu.">The service has not been configured yet.</strong>
+      </div>
+
+      <div id="loggedOut">
+        <section id="loginPanel">
+          <h2 data-i18n="Logga in på kontot">Sign in to account</h2>
+          <form id="loginForm" class="form-grid">
+            <label><span data-i18n="E-post">Email</span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span data-i18n="Lösenord">Password</span><input name="password" type="password" autocomplete="current-password" minlength="8" required></label>
+            <button class="button" type="submit" data-i18n="Logga in">Sign in</button>
+          </form>
+          <p class="auth-switch"><span data-i18n="Behöver du skapa ett konto?">Need to create an account?</span> <button id="showRegister" class="button link" type="button" data-i18n="Skapa konto">Create account</button></p>
+          <button id="showRecovery" class="button link" type="button" data-i18n="Glömt lösenordet?">Forgot your password?</button>
+          <p id="authMessage" class="form-message" aria-live="polite"></p>
+        </section>
+
+        <section id="registerPanel" hidden>
+          <h2 data-i18n="Skapa konto">Create account</h2>
+          <form id="registerForm" class="form-grid">
+            <label><span data-i18n="E-post">Email</span><input name="email" type="email" autocomplete="email" required></label>
+            <label><span data-i18n="Lösenord">Password</span><input name="password" type="password" autocomplete="new-password" minlength="8" data-i18n-placeholder="Minst 8 tecken" placeholder="At least 8 characters" required></label>
+            <button class="button" type="submit" data-i18n="Skapa kontot">Create account</button>
+          </form>
+          <p class="auth-switch"><span data-i18n="Har du redan ett konto?">Already have an account?</span> <button id="showLogin" class="button link" type="button" data-i18n="Logga in">Sign in</button></p>
+          <p id="registerMessage" class="form-message" aria-live="polite"></p>
+        </section>
+
+        <section id="recoveryPanel" hidden>
+          <h2 data-i18n="Glömt lösenordet?">Forgot your password?</h2>
+          <form id="recoveryForm" class="form-grid">
+            <label><span data-i18n="E-post">Email</span><input name="email" type="email" autocomplete="email" required></label>
+            <button class="button" type="submit" data-i18n="Skicka återställningslänk">Send reset link</button>
+          </form>
+          <button id="cancelRecovery" class="button link" type="button" data-i18n="Logga in">Sign in</button>
+          <p id="recoveryMessage" class="form-message" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div id="loggedIn" hidden>
+        <div class="signed-in">
+          <p><span data-i18n="Du är inloggad som">You are signed in as</span> <strong id="signedInEmail"></strong></p>
+          <button id="signOut" class="button secondary" type="button" data-i18n="Logga ut">Sign out</button>
+        </div>
+        <div id="entitlementStatus" class="status-box" aria-live="polite"></div>
+
+        <section id="activationSection">
+          <div class="divider"></div>
+          <h2 data-i18n="Aktivera licens">Activate licence</h2>
+          <p class="muted" data-i18n="Koden finns på kortet eller i meddelandet från företaget som gav dig Kavor.">The code is on the card or in the message from the company that gave you Kavor.</p>
+          <form id="activationForm" class="form-grid">
+            <label><span data-i18n="Aktiveringskod">Activation code</span><input class="code-input" name="code" type="text" autocomplete="one-time-code" autocapitalize="characters" spellcheck="false" placeholder="KAVOR-XXXX-XXXX-XXXX" required></label>
+            <button class="button" type="submit" data-i18n="Aktivera koden">Activate code</button>
+          </form>
+          <p id="activationMessage" class="form-message" aria-live="polite"></p>
+        </section>
+      </div>
+
+      <div class="security-note"><span aria-hidden="true">●</span><p data-i18n="Samma konto fungerar på både iPhone och Android. Ingen betalning eller automatisk förnyelse startas.">The same account works on both iPhone and Android. No payment or automatic renewal is started.</p></div>
+    </section>
+
+    <footer class="account-footer">
+      <a href="/en/" data-i18n="Till Kavor.se">Go to Kavor.se</a> · <a href="privacy.html" data-i18n="Integritetspolicy">Privacy policy</a><br>
+      <span lang="en">Background photography: <a href="https://www.instagram.com/photoeditc.c/" target="_blank" rel="noopener noreferrer">@photoeditc.c</a></span>
+    </footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="/account-config.js"></script>
+  <script src="/account.js?v=20261218-2"></script>
+  <script defer src="/language.js"></script>
+</body>
+</html>

@@ -60,7 +60,10 @@
       'Kavor lagrar bara de kontouppgifter som behövs för att hantera licensen.':'Kavor solo almacena los datos de cuenta necesarios para gestionar la licencia.'
     }
   };
-  let language=localStorage.getItem('kavorAccountLanguage')||'sv';
+  let language=document.documentElement.lang==='en'?'en':'sv';
+  try {
+    if(localStorage.getItem('kavorAccountLanguage')==='es') language='es';
+  } catch { /* Form language still works without storage. */ }
   const pendingCodeKey='kavorPendingActivationCode.v1';
   let client=null;
 
@@ -73,8 +76,8 @@
 
   function applyLanguage(next){
     language=['sv','en','es'].includes(next)?next:'sv';
-    localStorage.setItem('kavorAccountLanguage',language);
-    document.documentElement.lang=language;
+    try {localStorage.setItem('kavorAccountLanguage',language)} catch {}
+    document.querySelector('.account-card')?.setAttribute('lang',language);
     document.querySelectorAll('[data-i18n]').forEach(node=>{node.textContent=translate(node.dataset.i18n)});
     document.querySelectorAll('[data-i18n-placeholder]').forEach(node=>{node.placeholder=translate(node.dataset.i18nPlaceholder)});
     if(byId('languageSelect'))byId('languageSelect').value=language;
