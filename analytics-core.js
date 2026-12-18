@@ -14,7 +14,10 @@
     '/kylskap-kyler-inte-husbil-husvagn.html',
     '/kopguide-husbil-husvagn.html',
   ]);
-  for (const page of [...pages]) pages.add('/en'+page);
+  for (const page of [...pages]) {
+    pages.add('/en'+page);
+    pages.add('/es'+page);
+  }
   const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
   function readChoice(raw,now=Date.now()){
     try{

@@ -7,8 +7,9 @@
   const months = [...document.querySelectorAll('input[name="sun-month"]')];
   const pref = 'kavor.web.language', transfer = 'kavor.web.switch';
   const safe = read => {try {return read()} catch {return null}};
-  if (location.pathname === '/' && !location.search && !location.hash && safe(() => localStorage.getItem(pref)) === 'en') {
-    location.replace('/en/');
+  const preferred = safe(() => localStorage.getItem(pref));
+  if (location.pathname === '/' && !location.search && !location.hash && ['en','es'].includes(preferred)) {
+    location.replace('/' + preferred + '/');
     return;
   }
   const state = safe(() => JSON.parse(sessionStorage.getItem(transfer)));
@@ -34,15 +35,15 @@
   }
   for (const link of pick.querySelectorAll('a')) link.addEventListener('click', event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    safe(() => localStorage.setItem(pref,link.lang));
     if (language === link.lang) {event.preventDefault();return}
     if (location.pathname.endsWith('/account.html') && new URLSearchParams(location.search).get('mode') === 'recovery') {
       link.search = '?mode=recovery';
     }
     const anchor = location.hash;
     if (/^#[\w-]+$/.test(anchor) && get(anchor.slice(1))) {
-      link.hash = /^#(sv|en)$/.test(anchor) ? '#' + link.lang : anchor;
+      link.hash = /^#(sv|en|es)$/.test(anchor) ? '#' + link.lang : anchor;
     }
-    safe(() => localStorage.setItem(pref,link.lang));
     if (get('languageSelect')) safe(() => localStorage.setItem('kavorAccountLanguage',link.lang));
     const section = [...document.querySelectorAll('main [id],main[id]')].filter(el => {
       const r = el.getBoundingClientRect();

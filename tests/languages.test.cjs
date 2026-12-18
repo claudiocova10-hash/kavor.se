@@ -7,10 +7,10 @@ const root = path.join(__dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const pages = fs.readdirSync(path.join(root, 'en')).filter(f => f.endsWith('.html'));
 const base = 'https://kavor.se';
-const routes = [['sv','/'],['en','/en/']];
+const routes = [['sv','/'],['en','/en/'],['es','/es/']];
 const sitemap = read('sitemap.xml');
 
-test('All 13 public pages link to the same page in both languages', () => {
+test('All 13 public pages link to the same page in all three languages', () => {
   assert.equal(pages.length, 13);
   for (const f of pages) for (const [lang, prefix] of routes) {
     const slug = f === 'index.html' ? '' : f;
@@ -52,17 +52,19 @@ test('Local resources, links and fragments resolve without crossing languages', 
     for (const [,attrs,href] of html.matchAll(/<a\s+([^>]*?)href="([^"]+)"/g)) {
       if (attrs.includes('hreflang=')) continue;
       const link = new URL(href,url);
-      if (link.origin===base) assert.equal(link.pathname.startsWith('/en/'),lang==='en',url+' → '+href);
+      if (link.origin===base) assert.equal((/^\/(en|es)\//.exec(link.pathname)?.[1] || 'sv'),lang,url+' → '+href);
     }
   }
 });
 
 test('Translations do not change locations, solar data or calculation results', () => {
-  const sv = require('../solceller.js'), en = require('../en/solceller.js');
-  assert.deepEqual(sv.sitesByCountry,en.sitesByCountry);
-  assert.deepEqual(sv.sunlight,en.sunlight);
-  for (const values of Object.values(sv.sunlight)) for (const hours of values) {
-    const settings = {watts:240,volts:14,loss:20,shade:10,hours};
-    assert.deepEqual(sv.estimate(settings), en.estimate(settings));
+  const sv = require('../solceller.js');
+  for (const other of [require('../en/solceller.js'),require('../es/solceller.js')]) {
+    assert.deepEqual(sv.sitesByCountry,other.sitesByCountry);
+    assert.deepEqual(sv.sunlight,other.sunlight);
+    for (const values of Object.values(sv.sunlight)) for (const hours of values) {
+      const settings = {watts:240,volts:14,loss:20,shade:10,hours};
+      assert.deepEqual(sv.estimate(settings), other.estimate(settings));
+    }
   }
 });

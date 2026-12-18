@@ -60,9 +60,9 @@
       'Kavor lagrar bara de kontouppgifter som behövs för att hantera licensen.':'Kavor solo almacena los datos de cuenta necesarios para gestionar la licencia.'
     }
   };
-  let language=document.documentElement.lang==='en'?'en':'sv';
+  let language=document.documentElement.lang;
   try {
-    if(localStorage.getItem('kavorAccountLanguage')==='es') language='es';
+    if(!localStorage.getItem('kavor.web.language') && language==='sv' && localStorage.getItem('kavorAccountLanguage')==='es') language='es';
   } catch { /* Form language still works without storage. */ }
   const pendingCodeKey='kavorPendingActivationCode.v1';
   let client=null;
