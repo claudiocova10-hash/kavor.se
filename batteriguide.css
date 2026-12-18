@@ -1,0 +1,80 @@
+.battery-guide {
+  --usable: var(--gold-light);
+  --reserve: #7499b0;
+  --used: #39434c;
+  overflow-wrap: anywhere;
+}
+.battery-guide [hidden] { display: none; }
+.battery-guide h3 { margin: 2rem 0 .6rem; font-size: 1.25rem; }
+.battery-compare {
+  background: #10181ff2;
+  border: 1px solid #dfab5b66;
+  border-radius: 18px;
+  padding: clamp(14px, 3vw, 26px);
+  margin: 1.25rem 0;
+}
+.battery-inputs, .battery-results { display: grid; gap: 1.2rem; }
+.battery-inputs { grid-template-columns: minmax(8rem, 1fr) 2fr; margin-bottom: 1.25rem; }
+.battery-inputs label { font-weight: 650; min-width: 0; }
+.battery-inputs input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  margin: 4px 0 0;
+  font: inherit;
+  color: var(--text);
+  accent-color: var(--usable);
+}
+#battery-ah { border: 1px solid #748394; border-radius: 10px; padding: 8px 12px; background: var(--surface); }
+#battery-percent { float: right; color: var(--usable); }
+#battery-error { color: #ffba97; margin: 0; }
+.battery-row {
+  --stored: 100%;
+  --protected: 50%;
+  display: grid;
+  align-items: baseline;
+  grid-template-columns: 1fr auto;
+  gap: 4px 12px;
+}
+.battery-row[data-reserve="20"] { --protected: 20%; }
+.battery-row h3 { margin: 0; font-size: 1rem; text-wrap: initial; }
+.battery-row strong { color: var(--usable); font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.battery-meter {
+  grid-column: 1 / -1;
+  height: 18px;
+  border-radius: 6px;
+  background: linear-gradient(to right, var(--reserve) 0 var(--protected),
+    var(--usable) var(--protected) var(--stored), var(--used) var(--stored) 100%);
+}
+.battery-row span, .battery-key { font-size: .925rem; color: var(--muted); }
+.battery-key { display: flex; gap: 4px 1.1rem; flex-wrap: wrap; margin: 1rem 0 0; }
+.battery-key span::before {
+  content: "";
+  display: inline-block;
+  margin-right: .4rem;
+  width: .75rem;
+  height: .75rem;
+  border-radius: 3px;
+  background: var(--usable);
+}
+.battery-key span:nth-child(2)::before { background: var(--reserve); }
+.battery-key span:last-child::before { background: var(--used); border: 1px solid #8392a0; }
+.battery-guide table { width: 100%; table-layout: fixed; border-collapse: collapse; margin: 1.4rem 0; font-variant-numeric: tabular-nums; }
+.battery-guide caption { text-align: left; color: var(--gold-light); font-weight: 700; padding-bottom: .6rem; }
+.battery-guide :is(th,td) { text-align: right; border-bottom: 1px solid #ffffff30; padding: .8rem 4px; }
+.battery-guide th:first-child { text-align: left; width: 36%; }
+.battery-guide th span { display: block; font-size: .9rem; font-weight: 450; color: var(--muted); }
+.battery-guide details { border-top: 1px solid #ffffff30; }
+.battery-guide summary { padding: .95rem 0; color: var(--gold-light); cursor: pointer; font-weight: 700; }
+.battery-guide details a { display: inline-block; padding-bottom: 1rem; }
+.battery-guide :is(input,summary):focus-visible { outline: 3px solid var(--gold-light); outline-offset: 3px; }
+@media (max-width: 32rem) {
+  .guide .battery-guide { padding: 20px 14px; }
+  .battery-inputs { grid-template-columns: 1fr; gap: .75rem; }
+  .battery-guide thead th { font-size: .9rem; }
+  .battery-guide th:first-child { width: 32%; }
+  .battery-guide :is(th,td) { padding-inline: 2px; }
+  .battery-row span { grid-column: 1 / -1; }
+  .battery-row strong { font-size: 1.1rem; }
+}

@@ -4,12 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>12 V fungerar inte i husbil eller husvagn | Kavor</title>
-  <meta name="description" content="Felsök 12 V och bodelsbatteriet i husbil eller husvagn steg för steg. Välj symtom för strömavbrott, batterilarm, solceller eller utebliven laddning.">
+  <meta name="description" content="Felsök 12 V i husbil och husvagn. Jämför AGM, gel, våtbatteri och LiFePO₄: användbara Ah, laddcykler, urladdningsdjup och skötsel.">
   <link rel="canonical" href="https://kavor.se/12v-bodelsbatteri-husbil-husvagn.html">
   <meta property="og:type" content="article">
   <meta property="og:locale" content="sv_SE">
   <meta property="og:title" content="12 V fungerar inte i husbil eller husvagn | Kavor">
-  <meta property="og:description" content="Felsök 12 V och bodelsbatteriet i husbil eller husvagn steg för steg. Välj symtom för strömavbrott, batterilarm, solceller eller utebliven laddning.">
+  <meta property="og:description" content="Felsök 12 V i husbil och husvagn. Jämför AGM, gel, våtbatteri och LiFePO₄: användbara Ah, laddcykler, urladdningsdjup och skötsel.">
   <meta property="og:url" content="https://kavor.se/12v-bodelsbatteri-husbil-husvagn.html">
   <meta property="og:image" content="https://kavor.se/assets/social/kavor-app-store-lansering-2026.png">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kavor","item":"https://kavor.se/"},{"@type":"ListItem","position":2,"name":"Vanliga problem","item":"https://kavor.se/handhavandefel-husbil.html"},{"@type":"ListItem","position":3,"name":"12 V fungerar inte","item":"https://kavor.se/12v-bodelsbatteri-husbil-husvagn.html"}]}</script>
@@ -21,6 +21,8 @@
   <link rel="stylesheet" href="navigation.css?v=20261217-1">
   <link rel="stylesheet" href="appearance.css?v=20261215-2">
   <link rel="stylesheet" href="guider.css?v=20261217-4">
+  <link rel="stylesheet" href="batteriguide.css?v=1">
+  <script src="batteriguide.js?v=1" defer></script>
   <script src="appearance.js?v=20261215-2" defer></script>
   <link rel="stylesheet" href="analytics.css?v=20261213-1">
   <script src="analytics-config.js?v=20261213-1" defer></script>
@@ -74,6 +76,7 @@
       <a href="#symtom-12v">12 V i bodelen</a>
       <a href="#symtom-bodelsbatteri">Bodelsbatteriet</a>
       <a href="#avlasning">Läs av panelen</a>
+      <a href="#batteriguide">Batterityper och skötsel</a>
     </nav>
     <p class="guide-stop"><strong>Gaslukt, rök eller brandrisk?</strong> Avbryt felsökningen och lämna fordonet. Undvik strömbrytare vid gaslukt. Ring 112 från en säker plats vid akut fara.</p>
     <section class="policy-card symptoms" id="symtom-12v" aria-labelledby="titel-12v">
@@ -183,6 +186,80 @@
       <p><strong>Procent, volt eller ampere?</strong> Procent visar uppskattad laddningsnivå, volt (V) visar spänning och ampere (A) visar ström just nu. Titta i manualen om siffran gäller laddaren, en enskild förbrukare eller batteriet som helhet. Ett enda spänningsvärde säger inte om batteriet behöver bytas.</p>
       <p>Kontrollera alltid anvisningarna för din batterityp. Avbryt om batteriet blir onormalt varmt, luktar konstigt eller om skydd löser ut. Gör inga ingrepp i kablar, batterier eller 230 V-installationer.</p>
       <p>Läs mer: <a href="https://www.kabe.se/se/instruktionsbocker/">KABEs instruktionsböcker per årsmodell</a> och <a href="https://elsakerhetsverket.se/privatpersoner/du-ar-ansvarig-for-elen/saker-el-pa-semestern/">Elsäkerhetsverkets råd på campingen</a>.</p>
+    </section>
+    <section class="policy-card battery-guide" id="batteriguide" aria-labelledby="battery-title">
+      <h2 id="battery-title">Hur mycket av bodelsbatteriet kan du använda?</h2>
+      <p>Två batterier märkta 100 Ah kan ge olika mycket att använda på en ställplats utan el. Det beror bland annat på hur mycket laddning du vill lämna kvar som reserv.</p>
+      <div class="battery-compare">
+        <div class="battery-inputs" hidden>
+          <label for="battery-ah">Kapacitet (Ah)
+            <input id="battery-ah" type="text" inputmode="decimal" maxlength="7" value="100" aria-describedby="battery-error" autocomplete="off">
+          </label>
+          <label for="battery-level">Laddning nu <span id="battery-percent">100 %</span>
+            <input id="battery-level" type="range" min="0" max="100" value="100" step="1">
+          </label>
+        </div>
+        <p id="battery-error" role="alert" hidden>Ange kapaciteten i Ah, mellan 1 och 10 000.</p>
+        <noscript>Exempel med ett fulladdat batteri på 100 Ah.</noscript>
+        <div class="battery-results" aria-live="polite" aria-atomic="true">
+          <div class="battery-row" data-reserve="50">
+            <h3>Våtbatteri, AGM och gel</h3>
+            <strong>50 Ah</strong>
+            <div class="battery-meter" aria-hidden="true"></div>
+            <span>50 % i reserv</span>
+          </div>
+          <div class="battery-row" data-reserve="20">
+            <h3>Litium (LiFePO₄)</h3>
+            <strong>80 Ah</strong>
+            <div class="battery-meter" aria-hidden="true"></div>
+            <span>20 % i reserv</span>
+          </div>
+        </div>
+        <p class="battery-key"><span>Att använda</span><span>Reserv</span><span>Redan använt</span></p>
+      </div>
+      <p><strong>Så räknar du:</strong> Om ett batteri på 100 Ah visar 70 % och du vill spara 50 %, har du 20 procentenheter att använda. Det motsvarar ungefär 20 Ah. Vid eller under reservnivån visar räknaren 0 Ah.</p>
+      <p>Vi utgår från <a href="https://www.victronenergy.com/knowledge-articles/2026/9/12/rv-battery-bank-size">Victrons exempel för husbilar</a>. Reserverna är planeringsvärden, inte gränser för alla batterier. Följ din manual. Kyla, ålder och hög ström kan minska den verkliga kapaciteten.</p>
+
+      <h3>Hur många laddcykler håller batteriet?</h3>
+      <p>Här är en cykel en urladdning från fullt till den angivna nivån och sedan en uppladdning. Använder du 80 % är <strong>20 % kvar</strong>. Det kallas 80 % urladdningsdjup (DoD).</p>
+      <table>
+        <caption>Antal cykler enligt Victron, per batteriserie</caption>
+        <thead>
+          <tr><th scope="col">Batteri</th><th scope="col">50 % använt<span>50 % kvar</span></th><th scope="col">80 % använt<span>20 % kvar</span></th></tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">AGM<span>Deep Cycle</span></th><td>600</td><td>400</td></tr>
+          <tr><th scope="row">Gel<span>Deep Cycle</span></th><td>750</td><td>500</td></tr>
+          <tr><th scope="row">LiFePO₄<span>Lithium NG 12,8 V</span></th><td>5 000</td><td>2 500</td></tr>
+        </tbody>
+      </table>
+      <p>Jämför framför allt kolumnerna på samma rad. Djupare urladdning ger mer per tillfälle men färre cykler för de här modellerna. Testvärdena är inte en garanti i år eller en rekommendation att tömma ett blybatteri till 20 %. För öppna våtbatterier behöver du kontrollera cykeltalet för just din modell.</p>
+      <p><strong>80 % kapacitet är inte samma sak som 80 % laddning.</strong> För Lithium NG anger Victron cyklerna med minst 80 % av ursprunglig kapacitet kvar. Ett slitet 100 Ah-batteri som nu rymmer 80 Ah kan alltså fortfarande visa 100 % när det är fullt.</p>
+      <p>Se datablad för <a href="https://www.victronenergy.com/upload/documents/Brochure_Off-Grid-backup-and-island-systems_2025_EN_Web.pdf#page=111">AGM och gel (PDF, s. 111)</a> och <a href="https://www.victronenergy.com/media/pg/Lithium_NG_battery_12%2C8_V/en/technical-data.html">Lithium NG</a>.</p>
+
+      <h3>Så sköter du ditt batteri</h3>
+      <p>Läs beteckningen på batteriet eller i fordonets dokumentation. Våtbatteri, AGM och gel är alla blybatterier, men de sköts inte på samma sätt.</p>
+      <details>
+        <summary>Öppet våtbatteri – vätskenivå och vinterförvaring</summary>
+        <p>Kontrollera i manualen om batteriet har påfyllningsbara celler. Då behöver vätskenivån följas enligt tillverkarens intervall. Låt en verkstad hjälpa dig om du är osäker. Ladda fullt före förvaring och följ laddningen under vintern.</p>
+        <a href="https://www.trojanbattery.com/resources/white-papers-and-articles/how-to-maintain-your-flooded-lead-acid-battery">Trojans skötselråd för öppna blybatterier</a>
+      </details>
+      <details>
+        <summary>AGM – ladda upp efter användning</summary>
+        <p>AGM binder vätskan i glasfibermattor. Öppna inte batteriet och fyll inte på vatten. Ladda upp efter användning med en laddare som passar modellen. Lämna det inte urladdat mellan resorna.</p>
+        <a href="https://www.trojanbattery.com/trojan-aes-batteries/aes-agm-standard-agm-battery-maintenance">Trojans underhållsråd för AGM</a>
+      </details>
+      <details>
+        <summary>Gel – kontrollera laddprofilen</summary>
+        <p>I ett gelbatteri är vätskan bunden i gel. Fyll inte på vatten. Kontrollera att laddarens program stämmer med batteriets anvisningar. En för hög laddspänning kan skada batteriet, även om både batteriet och laddaren är märkta 12 V.</p>
+        <a href="https://www.victronenergy.com/knowledge-articles/2026/10/9/lead-acid-battery-charging">Victron om laddning av blybatterier</a>
+      </details>
+      <details>
+        <summary>LiFePO₄ – tänk på temperaturen</summary>
+        <p>Ett kallt batteri kan ibland ge ström trots att det inte får laddas. För Victron Lithium NG 12,8 V anges lägsta batteritemperatur för laddning till +5 °C. Andra modeller kan ha andra gränser eller inbyggd värme.</p>
+        <p>Följ manualen för laddning och förvaring. Respektera varningar från batteriets skyddssystem (BMS). Kringgå aldrig ett laddstopp.</p>
+        <a href="https://www.victronenergy.com/media/pg/Lithium_NG_battery_12%2C8_V/en/operation.html">Victrons användarguide för Lithium NG</a>
+      </details>
     </section>
     <section class="policy-card">
       <h2>Så kan du beskriva felet för verkstaden</h2>
