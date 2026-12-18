@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Solceller på husbil och husvagn – räkna på laddningen | Kavor</title>
+  <meta name="description" content="Räkna ut Wh och Ah per dygn för solceller på husbil eller husvagn. Jämför månad, ort, skugga och Renogy ShadowFlux. Lär dig läsa av regulatorn.">
+  <link rel="canonical" href="https://kavor.se/solceller-husbil-husvagn.html">
+  <meta property="og:type" content="article">
+  <meta property="og:locale" content="sv_SE">
+  <meta property="og:title" content="Solceller på husbil och husvagn – räkna på laddningen | Kavor">
+  <meta property="og:description" content="Räkna ut Wh och Ah per dygn för solceller på husbil eller husvagn. Jämför månad, ort, skugga och Renogy ShadowFlux. Lär dig läsa av regulatorn.">
+  <meta property="og:url" content="https://kavor.se/solceller-husbil-husvagn.html">
+  <meta property="og:image" content="https://kavor.se/assets/social/kavor-app-store-lansering-2026.png">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Kavor","item":"https://kavor.se/"},{"@type":"ListItem","position":2,"name":"Lär & förstå","item":"https://kavor.se/#lar-och-forsta"},{"@type":"ListItem","position":3,"name":"Solceller","item":"https://kavor.se/solceller-husbil-husvagn.html"}]}</script>
+  <meta name="theme-color" content="#0f1317">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <link rel="stylesheet" href="style.css?v=20261215-2">
+  <link rel="stylesheet" href="navigation.css?v=20261217-1">
+  <link rel="stylesheet" href="appearance.css?v=20261215-2">
+  <link rel="stylesheet" href="guider.css?v=20261217-4">
+  <link rel="stylesheet" href="solceller.css?v=1">
+  <script src="solceller.js?v=1" defer></script>
+  <script src="appearance.js?v=20261215-2" defer></script>
+  <link rel="stylesheet" href="analytics.css?v=20261213-1">
+  <script src="analytics-config.js?v=20261213-1" defer></script>
+  <script src="analytics-core.js?v=20261217-1" defer></script>
+  <script src="analytics.js?v=20261213-1" defer></script>
+</head>
+<body>
+  <div class="scenery" aria-hidden="true">
+    <span class="sunset"></span>
+    <span class="marsh"></span>
+    <span class="moose"></span>
+    <span class="river"></span>
+  </div>
+  <header class="site-header">
+    <nav class="nav" aria-label="Huvudmeny">
+      <a class="brand" href="/" aria-label="Kavor startsida">
+        <img src="assets/logo-kavor-gold.png" alt="Kavor" width="1318" height="330">
+      </a>
+      <a href="/#sa-fungerar">Så fungerar det</a>
+      <a href="/#funktioner">Funktioner</a>
+      <a href="handhavandefel-husbil.html">Vanliga problem</a>
+      <a href="kopguide-husbil-husvagn.html">Köpguiden</a>
+      <a href="/#om">Om Kavor</a>
+      <a href="account.html">Kavor-konto</a>
+      <a href="support.html">Support</a>
+      <a class="nav-status" href="/#lansering">Hämta appen</a>
+    </nav>
+  </header>
+  <div class="social-banner" lang="sv">
+    <div class="social-window">
+      <div class="social-track">
+        <p>Följ oss på
+          <a href="https://www.facebook.com/profile.php?id=61592559572999" target="_blank" rel="noopener noreferrer">Facebook</a>,
+          <a href="https://www.instagram.com/kavor.se/" target="_blank" rel="noopener noreferrer">Instagram</a> och
+          <a href="https://www.linkedin.com/company/kavor-app/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+      </div>
+    </div>
+    <button class="motion-toggle" type="button" aria-label="Pausa bildspel och rullande text" hidden></button>
+  </div>
+
+  <main class="page guide solar">
+    <nav class="guide-path" aria-label="Brödsmulor">
+      <a href="/">Kavor</a>
+      <a href="/#lar-och-forsta">Lär &amp; förstå</a>
+      <span aria-current="page">Solceller</span>
+    </nav>
+    <h1>Solceller på husbil och husvagn</h1>
+    <p class="guide-intro">Hur mycket kan takpanelen ladda under ett dygn? Välj bland 47 orter i 17 europeiska länder och jämför årets månader. Jämför sedan en vanlig panel med Renogy ShadowFlux när en del av panelen hamnar i skugga.</p>
+    <nav class="code-links" aria-label="I solcellsguiden">
+      <a href="#solkalkyl">Räkna på laddningen</a>
+      <a href="#delskugga">Vanlig panel eller ShadowFlux?</a>
+      <a href="#regulator">Läs av regulatorn</a>
+    </nav>
+
+    <section class="policy-card" id="solkalkyl" aria-labelledby="solar-title">
+      <h2 id="solar-title">Hur mycket laddar solcellerna?</h2>
+      <p>Räkna med panelernas sammanlagda märkeffekt. Två paneler på 100 Wp blir 200 Wp. Vi utgår från ett plant tak och fri himmel.</p>
+      <div id="solar-controls" hidden>
+        <div class="sun-fields sun-destinations">
+          <label>Effekt totalt (Wp)
+            <input id="sun-watts" type="text" inputmode="decimal" value="200" autocomplete="off" aria-describedby="sun-error">
+          </label>
+          <label>Välj land
+            <select id="sun-country"></select>
+          </label>
+          <label>Välj ort
+            <select id="sun-site"></select>
+          </label>
+        </div>
+        <fieldset id="sun-calendar">
+          <legend>Välj månad</legend>
+          <div class="sun-months"></div>
+        </fieldset>
+        <label id="sun-custom" hidden>Fullsoltimmar per dygn
+          <input id="sun-hours" type="text" inputmode="decimal" value="4" autocomplete="off" aria-describedby="sun-error">
+        </label>
+        <p id="sun-light"></p>
+      </div>
+      <noscript><p>Exempel: 200 Wp i Varberg i juli, med 5,67 fullsoltimmar per dygn. Aktivera JavaScript för att ändra värdena.</p></noscript>
+      <p id="sun-error" role="alert" hidden></p>
+      <div class="sun-yield" aria-live="polite" aria-atomic="true">
+        <h3 id="sun-period">Varberg i juli · snitt per dygn</h3>
+        <div class="sun-values">
+          <div>Från regulatorn<strong id="sun-wh">907 Wh</strong></div>
+          <div>Motsvarar<strong id="sun-ah">64,8 Ah</strong></div>
+        </div>
+        <p id="sun-basis">Räknat med 14 V, 20 % systemförlust och ingen lokal skugga.</p>
+      </div>
+      <details id="sun-more" hidden>
+        <summary>Ändra spänning, förluster och skugga</summary>
+        <div class="sun-fields">
+          <label>Laddspänning (V)
+            <input id="sun-volts" type="text" inputmode="decimal" value="14" autocomplete="off" aria-describedby="sun-error">
+          </label>
+          <label>Systemförlust (%)
+            <input id="sun-loss" type="text" inputmode="decimal" value="20" autocomplete="off" aria-describedby="sun-error">
+          </label>
+        </div>
+        <p>14 V och 20 % är räkneexempel, inte inställningar för laddaren. Använd uppmätt spänning på batterisidan. Systemförlusten tar här höjd för bland annat varma paneler, kablar och regulator.</p>
+        <label for="sun-shade">Extra energibortfall under dygnet <span id="sun-pct">0 %</span></label>
+        <input id="sun-shade" type="range" min="0" max="100" step="1" value="0">
+        <p>Reglaget gäller hur mycket av dygnets energi som går förlorad, <strong>inte hur stor yta som skuggas</strong>. Jämför olika antaganden eller låt det stå på noll. Lägg inte in samma förlust två gånger.</p>
+      </details>
+      <p>Räknaren visar möjlig laddning före bodelens förbrukning. <strong>Exempel:</strong> Om solcellerna ger 64,8 Ah och du använder 35 Ah under samma dygn blir överskottet 29,8 Ah. Hur mycket som kan lagras beror också på batteriets laddnivå och när du använder elen.</p>
+      <details>
+        <summary>Så räknar vi · soldata och antaganden</summary>
+        <p>En fullsoltimme motsvarar energin från en timme med 1 000 W solinstrålning per kvadratmeter. Fem fullsoltimmar kan alltså vara utspridda över en hel sommardag.</p>
+        <p><strong>Exempel:</strong> 200 Wp × 5,67 timmar × 0,80 ≈ 907 Wh. Delat med 14 V blir det 64,8 Ah. Ett extra energibortfall på 10 % skulle ge 907 × 0,90 ≈ 816 Wh.</p>
+        <p>Ortsvärdena bygger på <a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis/using-pvgis-5/pvgis-5-tools/monthly-radiation_en">EU-kommissionens PVGIS</a> (JRC, PVGIS-ERA5, 2014–2023). Vi har summerat solinstrålningen mot en vågrät yta för varje kalendermånad och delat med antalet dygn under de tio åren. Det är ett historiskt snitt, inte en väderprognos. Moln, snö, parkering och regulatorns maxström kan ändra utfallet.</p>
+        <p>Exempel på underlag i JSON: <a href="https://re.jrc.ec.europa.eu/api/v5_3/MRcalc?lat=57.11&amp;lon=12.25&amp;raddatabase=PVGIS-ERA5&amp;startyear=2014&amp;endyear=2023&amp;horirrad=1&amp;outputformat=json">Varberg</a> · <a href="https://re.jrc.ec.europa.eu/api/v5_3/MRcalc?lat=59.33&amp;lon=18.07&amp;raddatabase=PVGIS-ERA5&amp;startyear=2014&amp;endyear=2023&amp;horirrad=1&amp;outputformat=json">Stockholm</a> · <a href="https://re.jrc.ec.europa.eu/api/v5_3/MRcalc?lat=65.58&amp;lon=22.15&amp;raddatabase=PVGIS-ERA5&amp;startyear=2014&amp;endyear=2023&amp;horirrad=1&amp;outputformat=json">Luleå</a>.</p>
+      </details>
+    </section>
+
+    <section class="policy-card" id="delskugga" aria-labelledby="shade-title">
+      <h2 id="shade-title">Vanlig panel eller ShadowFlux?</h2>
+      <p>En taklucka kan kasta en smal skugga tvärs över panelen. Då spelar det roll <strong>vilka celler skuggan träffar</strong>, inte bara hur stor den är.</p>
+      <figure class="sun-test">
+        <figcaption>Renogys jämförelse · två paneler på 200 Wp</figcaption>
+        <div class="sun-panels">
+          <div>
+            <h3>Vanlig panel</h3>
+            <div class="sun-panel" aria-hidden="true"></div>
+            <strong>0 W</strong>
+          </div>
+          <div>
+            <h3>ShadowFlux</h3>
+            <div class="sun-panel" aria-hidden="true"></div>
+            <strong>134 W</strong>
+          </div>
+        </div>
+        <p>25 % av ytan skuggad i <a href="https://www.renogy.com/blogs/user-story/how-shade-affects-our-offgrid-lives">Renogys eget test</a>. Skissen visar andelen skugga, inte dess exakta placering.</p>
+      </figure>
+      <p>ShadowFlux gav 67 % av sin märkeffekt i just det försöket. Det betyder inte att alla vanliga paneler slutar ladda i delskugga eller att ShadowFlux alltid ger 134 W. Testet visar effekt i ett ögonblick, inte energi under ett dygn.</p>
+      <details>
+        <summary>Varför kan en liten skugga göra så stor skillnad?</summary>
+        <p>Solceller sitter ofta i serier. En skuggad cell kan begränsa strömmen genom hela serien. Även vanliga paneler kan ha bypassdioder som leder strömmen förbi en grupp celler. Då förlorar man också bidraget från solbelysta celler i samma grupp.</p>
+        <p>Renogy beskriver ShadowFlux som en teknik som ger strömmen fler vägar förbi skuggade celler. Panelen behöver fortfarande ljus. Under ett tätt trädtak får båda panelerna mindre energi att arbeta med.</p>
+        <p><a href="https://www.victronenergy.com/knowledge-articles/2020/2/20/pv-panel-output-voltage-shadow-effect">Victron om skugga och bypassdioder</a> · <a href="https://www.renogy.com/products/renogy-200w-shadowflux-anti-shading-n-type-solar-panel">Renogy om ShadowFlux</a></p>
+      </details>
+      <details>
+        <summary>När är skuggtålighet värd att prioritera?</summary>
+        <p><strong>På öppna platser:</strong> Jämför först hur många watt som ryms på taket och vad panelerna kostar. En vanlig panel med fri sol kan räcka för din förbrukning.</p>
+        <p><strong>Nära takbox, antenn eller AC:</strong> Se hur skuggan flyttar sig under dagen. Kan du parkera åt andra hållet? Om skuggan ofta korsar panelen mitt på dagen kan en skuggtålig modell vara intressant.</p>
+        <p>Exempel på den svenska marknaden: <a href="https://www.batteripoolen.se/produkter/solenergi-och-fritid/solenergipaket/solcellspaket-200w-_-p2140689">Batteripoolens 200 W-paket</a> innehåller en Renogy ShadowFlux-panel och en MPPT-regulator.</p>
+      </details>
+    </section>
+
+    <section class="policy-card" id="regulator">
+      <h2>Läs av solcellsregulatorn</h2>
+      <p><strong>W</strong> visar effekten just nu. <strong>Wh</strong> visar energi över tid. För att se vad en hel dag gav, välj dagens produktion i regulatorn i stället för att läsa av effekten mitt på dagen.</p>
+      <details>
+        <summary>Regulatorn visar 140 W. Hur många ampere blir det?</summary>
+        <p>Om du läser av 140 W på <strong>batterisidan</strong> vid 14 V blir det 140 ÷ 14 = 10 A. Drar bodelen samtidigt 4 A återstår 6 A till batteriet, om du inte har någon annan laddkälla. På en timme med oförändrade värden blir det 6 Ah.</p>
+        <p>En MPPT-regulator omvandlar panelens spänning och ström för batteriet. Jämför därför inte ampere på panelsidan direkt med ampere som går in i batteriet.</p>
+      </details>
+      <details>
+        <summary>Varför laddar det så lite när solen skiner?</summary>
+        <p>Ett nästan fullt batteri kan få regulatorn att dra ner laddningen. Läs först av laddfas, batterinivå och eventuella varningar. Titta sedan efter skugga från marken och jämför med en dag då batteriet behövde mer laddning.</p>
+        <p><a href="https://www.victronenergy.com/media/pg/Manual_SmartSolar_MPPT_100-30__100-50/sv/troubleshooting.html">Victrons felsökning av SmartSolar MPPT</a></p>
+      </details>
+    </section>
+    <section class="policy-card">
+      <h2>Mer om el i bodelen</h2>
+      <p><a href="12v-bodelsbatteri-husbil-husvagn.html#batteriguide">Jämför bodelsbatterier</a> eller <a href="12v-bodelsbatteri-husbil-husvagn.html#symtom-bodelsbatteri">felsök bodelsbatteriet</a>.</p>
+      <p class="guide-buttons"><a class="button primary" href="https://apps.apple.com/se/app/kavor/id6796431004" data-analytics-position="guide">Hämta Kavor i App Store</a> <a class="button secondary" href="https://play.google.com/store/apps/details?id=se.kavor.app" data-analytics-position="guide">Hämta Kavor på Google Play</a></p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p>© 2026 Kavor. Hjälpen innan verkstaden.<br>
+        Bakgrundsfoto: <a href="https://www.instagram.com/photoeditc.c/" target="_blank" rel="noopener noreferrer">@photoeditc.c</a>
+      </p>
+      <nav aria-label="Sidfot">
+        <a href="/">Startsida</a>
+        <a href="privacy.html">Integritetspolicy</a>
+      </nav>
+    </div>
+  </footer>
+  <script src="account-config.js"></script>
+</body>
+</html>
