@@ -37,6 +37,14 @@ test('All 13 public pages link to the same page in all three languages', () => {
   }
 });
 
+test('The app preview on each homepage matches its language', () => {
+  for (const [lang, prefix] of routes) {
+    const html = read(prefix + 'index.html');
+    const src = html.match(/<figure class="phone-preview">[^]*?<img src="([^"]+)"/)?.[1];
+    assert.equal(new URL(src, base + prefix).pathname, '/assets/images/app-home-' + lang + '.jpg');
+  }
+});
+
 test('Local resources, links and fragments resolve without crossing languages', () => {
   for (const f of pages) for (const [lang, prefix] of routes) {
     const html = read(prefix+f);

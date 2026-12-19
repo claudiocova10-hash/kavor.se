@@ -190,6 +190,7 @@ h3 {
 .phone-frame img {
   display: block;
   width: 100%;
+  height: auto;
   border-radius: 43px;
 }
 
