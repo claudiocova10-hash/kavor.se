@@ -5,7 +5,7 @@
   const copy={
     sv:{title:'Kakor för statistik',text:'Med ditt godkännande använder vi Google Analytics för att räkna besök och klick till App Store och Google Play. Vi använder inte statistiken för annonser. Du kan ändra ditt val när som helst.',accept:'Godkänn statistik',reject:'Avvisa statistik',settings:'Cookieinställningar',privacy:'Läs om webbstatistik',anchor:'webbstatistik'},
     en:{title:'Analytics cookies',text:'With your permission, we use Google Analytics to count visits and clicks to the App Store and Google Play. We do not use these statistics for advertising. You can change your choice at any time.',accept:'Accept analytics',reject:'Reject analytics',settings:'Cookie settings',privacy:'Read about website analytics',anchor:'web-statistics'},
-    es:{title:'Cookies de estadísticas',text:'Con tu permiso, utilizamos Google Analytics para contar visitas y clics a App Store y Google Play. No utilizamos estas estadísticas para publicidad. Puedes cambiar tu elección en cualquier momento.',accept:'Aceptar estadísticas',reject:'Rechazar estadísticas',settings:'Ajustes de cookies',privacy:'Información sobre estadísticas web',anchor:'estadisticas-web'}
+    es:{title:'Cookies de estadísticas',text:'Con tu permiso, utilizamos Google Analytics para contar visitas y clics en los enlaces al App Store y a Google Play. No utilizamos estas estadísticas para publicidad. Puedes cambiar tu elección en cualquier momento.',accept:'Aceptar estadísticas',reject:'Rechazar estadísticas',settings:'Ajustes de cookies',privacy:'Información sobre estadísticas web',anchor:'estadisticas-web'}
   };
   function read(){try{return localStorage.getItem(core.consentKey)}catch{return null}}
   function save(value){try{localStorage.setItem(core.consentKey,value)}catch{}}
