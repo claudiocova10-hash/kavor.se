@@ -69,9 +69,10 @@
   const language = document.documentElement.lang;
   let direct = false, started = false, busy = false;
 
-  // Check only availability, never send form data until explicit submission.
-  // Keep the advertised delivery method stable once the visitor starts filling in the form.
-  if (config?.supabaseUrl && config.publishableKey && window.crypto?.randomUUID) {
+  // Re-enable only after a quote can be received AND opened in Kavor Admin.
+  // An OPTIONS response alone does not establish that staff have regained access.
+  const adminDeliveryVerified = false;
+  if (adminDeliveryVerified && config?.supabaseUrl && config.publishableKey && window.crypto?.randomUUID) {
     request(config).then(available => {
       if (!available || started) return;
       direct = true;
