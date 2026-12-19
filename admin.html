@@ -109,7 +109,14 @@
 
         <section class="view" data-view-panel="cases">
           <article class="panel">
-            <div class="panel-heading"><div><h2>Kundärenden</h2><p>Besökare som uttryckligen har bett om personlig hjälp.</p></div><div class="filter-row compact"><button class="filter active" data-case-filter="active">Aktiva</button><button class="filter" data-case-filter="all">Alla</button></div></div>
+            <div class="panel-heading">
+              <div><h2>Kundärenden</h2><p>Support och offertförfrågningar från företag.</p></div>
+              <div class="filter-row compact">
+                <button class="filter active" data-case-filter="active">Aktiva</button>
+                <button class="filter" data-case-filter="quotes">Offertförfrågningar</button>
+                <button class="filter" data-case-filter="all">Alla</button>
+              </div>
+            </div>
             <div class="table-wrap"><table><thead><tr><th>Datum</th><th>Kund</th><th>Ärende</th><th>Status</th><th></th></tr></thead><tbody id="casesTable"></tbody></table></div>
           </article>
         </section>
@@ -285,6 +292,6 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="account-config.js"></script>
-  <script src="admin.js?v=13"></script>
+  <script src="admin.js?v=14"></script>
 </body>
 </html>

@@ -10,12 +10,14 @@ const base = 'https://kavor.se';
 const routes = [['sv','/'],['en','/en/'],['es','/es/']];
 const sitemap = read('sitemap.xml');
 
-test('All 13 public pages link to the same page in all three languages', () => {
-  assert.equal(pages.length, 13);
+test('All 14 public pages link to the same page in all three languages', () => {
+  assert.equal(pages.length, 14);
   for (const f of pages) for (const [lang, prefix] of routes) {
     const slug = f === 'index.html' ? '' : f;
     const url = base + prefix + slug;
     const html = read(prefix + f);
+    const nav = html.match(/<nav class="nav".*?<\/nav>/s)?.[0];
+    assert.equal(nav?.match(/href="foretag.html"/g)?.length, 1, url);
     assert.ok(html.includes('<html lang="'+lang+'">'),url);
     assert.ok(html.includes('rel="canonical" href="'+url+'"'),url);
     const menu = html.match(/<div class="lang-pick".*?<\/div>/s)?.[0];

@@ -162,7 +162,10 @@
     }).join(''):'<tr><td colspan="6"><div class="empty-state">Inga beställningar ännu.</div></td></tr>';
   }
   function renderCases(){
-    const rows=state.cases.filter(item=>state.caseFilter==='all'||item.status!=='resolved');
+    const rows=state.cases.filter(item=>{
+      if(state.caseFilter==='quotes')return item.subject?.startsWith('Offertförfrågan · ');
+      return state.caseFilter==='all'||item.status!=='resolved';
+    });
     $('#casesTable').innerHTML=rows.length?rows.map(item=>`<tr><td>${formatDate(item.created_at)}</td><td><strong>${escapeHtml(item.name)}</strong><small>${escapeHtml(item.email)}</small></td><td>${escapeHtml(item.subject||item.initial_message||'Kundfråga')}</td><td><span class="badge ${item.status}">${escapeHtml(statusLabels[item.status]||item.status)}</span></td><td><button class="table-action" data-open-case="${item.id}">Öppna</button></td></tr>`).join(''):'<tr><td colspan="5"><div class="empty-state">Inga kundärenden i den här vyn.</div></td></tr>';
   }
   function renderFinance(){
