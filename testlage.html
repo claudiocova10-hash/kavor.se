@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="sv">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Testläge för webbstatistik | Kavor</title>
+  <link rel="icon" href="/assets/favicon-32.png">
+  <link rel="stylesheet" href="/style.css?v=20261219-1">
+  <style>
+    body { min-height: 100svh; display: grid; place-items: center; padding: 20px; }
+    main { max-width: 35rem; padding: clamp(20px,5vw,40px); border: 1px solid var(--line); border-radius: 22px; background: var(--surface); }
+    img { display: block; width: 140px; margin-bottom: 32px; }
+    h1 { font-size: clamp(1.7rem,5vw,2.4rem); line-height: 1.12; }
+    p { color: var(--muted); }
+    #test-status { color: var(--gold-light); font-weight: 700; }
+    button { font: inherit; cursor: pointer; }
+    a { display: inline-block; padding: 12px 0; }
+    .controls { display: flex; flex-wrap: wrap; gap: 12px 22px; align-items: center; }
+  </style>
+  <script src="/analytics-config.js?v=20261213-1" defer></script>
+  <script src="/analytics-core.js?v=20261220-1" defer></script>
+  <script src="/analytics.js?v=20261220-1" defer></script>
+</head>
+<body>
+  <main>
+    <img src="/assets/logo-kavor-gold.png" alt="Kavor">
+    <h1>Testa utan att räknas</h1>
+    <p id="test-status" role="status">Kontrollerar testläget…</p>
+    <p>Aktivera testläget en gång i varje webbläsare du testar med. Det gäller på alla tre språken i upp till 180 dagar, så länge du inte rensar webbplatsens data.</p>
+    <p>Om du stänger av testläget är statistiken fortfarande av tills du själv godkänner den i cookieinställningarna.</p>
+    <div class="controls">
+      <button class="button primary" type="button" id="toggle-test" disabled>Aktivera testläge</button>
+      <a href="/">Till kavor.se</a>
+    </div>
+    <noscript>Du behöver JavaScript för att spara ditt val. Utan JavaScript skickas ingen statistik.</noscript>
+  </main>
+</body>
+</html>

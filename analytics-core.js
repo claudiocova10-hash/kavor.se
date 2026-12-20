@@ -19,10 +19,16 @@
     pages.add('/es'+page);
   }
   const denied={analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied'};
+  // Keep the same opt-out format for cached pages and already open tabs.
+  // Leaving test mode never restores a previous grant.
+  function testChoice(enabled,now=Date.now()){
+    return JSON.stringify({version:1,choice:'denied',at:now,testMode:enabled});
+  }
   function readChoice(raw,now=Date.now()){
     try{
       const value=typeof raw==='string'?JSON.parse(raw):raw;
       if(value?.version!==1||!['granted','denied'].includes(value.choice)||!Number.isFinite(value.at)||value.at>now||now-value.at>=consentAge)return null;
+      if(value.testMode===true)return {...value,choice:'denied'};
       return value;
     }catch{return null}
   }
@@ -42,7 +48,10 @@
     const {id,url,title='',referrer='',send,loadTag,enableTag,disableTag,clearCookies,reload,read,save,now=Date.now}=options;
     let choice=readChoice(read(),now()),loaded=false,active=false;
     let measurable=false;
-    try{measurable=/^G-[A-Z0-9]{6,}$/.test(id)&&pages.has(new URL(url).pathname)}catch{}
+    try{
+      const page=new URL(url);
+      measurable=!options.automated&&page.origin==='https://kavor.se'&&/^G-[A-Z0-9]{6,}$/.test(id)&&pages.has(page.pathname);
+    }catch{}
     function activate(){
       if(active||!measurable||readChoice(choice,now())?.choice!=='granted')return;
       active=true;enableTag();
@@ -62,7 +71,8 @@
     return{
       boot(){if(choice?.choice==='granted')activate();else{disableTag();clearCookies()}},
       decide(next){
-        if(!['granted','denied'].includes(next))return;
+        if(!['granted','denied'].includes(next)||readChoice(choice,now())?.testMode)return;
+        if(readChoice(read(),now())?.testMode){stop();return}
         choice={version:1,choice:next,at:now()};save(JSON.stringify(choice));
         if(next==='granted')activate();else stop();
       },
@@ -78,5 +88,5 @@
       }
     };
   }
-  return{consentKey,consentAge,readChoice,cleanUrl,storeLink,create};
+  return{consentKey,consentAge,testChoice,readChoice,cleanUrl,storeLink,create};
 });

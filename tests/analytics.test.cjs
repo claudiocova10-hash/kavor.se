@@ -5,10 +5,50 @@ const initial=Date.UTC(2026,11,13,12);
 function fixture(options={}){
   let time=initial,raw=options.raw||null;
   const calls=[],actions=[];
-  const controller=core.create({id:options.id||'G-ABC1234567',url:options.url||'https://kavor.se/',title:'Kavor',referrer:'https://example.test/private/path?email=someone@example.test#secret',now:()=>time,read:()=>raw,save:value=>{raw=value},send:(...args)=>calls.push(args),loadTag:()=>actions.push('load'),enableTag:()=>actions.push('enable'),disableTag:()=>actions.push('disable'),clearCookies:()=>actions.push('clear'),reload:()=>actions.push('reload')});
+  const controller=core.create({automated:options.automated,id:options.id||'G-ABC1234567',url:options.url||'https://kavor.se/',title:'Kavor',referrer:'https://example.test/private/path?email=someone@example.test#secret',now:()=>time,read:()=>raw,save:value=>{raw=value},send:(...args)=>calls.push(args),loadTag:()=>actions.push('load'),enableTag:()=>actions.push('enable'),disableTag:()=>actions.push('disable'),clearCookies:()=>actions.push('clear'),reload:()=>actions.push('reload')});
   return{controller,calls,actions,raw:()=>raw,setRaw:value=>{raw=value},advance:delta=>{time+=delta}};
 }
 const saved=choice=>JSON.stringify({version:1,choice,at:initial});
+
+test('testläget spärrar mätning på alla språk och sparas som avslag även för äldre sidor',()=>{
+  const raw=core.testChoice(true,initial);
+  assert.equal(JSON.parse(raw).choice,'denied');
+  for(const path of ['/','/en/','/es/','/en/privacy.html','/es/vattenpump-husbil-husvagn.html']){
+    const f=fixture({raw,url:'https://kavor.se'+path});
+    f.controller.boot();
+    f.controller.decide('granted');
+    assert.equal(f.controller.trackStore('https://apps.apple.com/se/app/kavor/id6796431004'),false);
+    assert.equal(f.controller.trackStore('https://play.google.com/store/apps/details?id=se.kavor.app'),false);
+    assert.equal(f.raw(),raw);
+    assert.deepEqual(f.calls,[]);
+    assert.deepEqual(f.actions,['disable','clear']);
+    f.advance(core.consentAge);
+    f.controller.sync();
+    assert.equal(f.controller.choice(),null);
+    assert.deepEqual(f.calls,[]);
+  }
+});
+
+test('testläge i annan flik återkallar godkännande, avslut kräver nytt samtycke för mätning',()=>{
+  const f=fixture({raw:saved('granted')});
+  f.controller.boot();
+  f.setRaw(core.testChoice(true,initial));f.controller.sync();
+  assert.deepEqual(f.actions.slice(-3),['disable','clear','reload']);
+  const next=fixture({raw:core.testChoice(false,initial)});
+  next.controller.boot();
+  assert.deepEqual(next.calls,[]);
+  next.controller.decide('granted');
+  assert.equal(next.calls.filter(c=>c[0]==='config').length,1);
+});
+
+test('testverktyg, lokala kopior och själva testlägessidan mäts aldrig',()=>{
+  for(const opts of [{automated:true},{url:'http://localhost:3000/'},{url:'https://preview.example/en/'},{url:'https://kavor.se/testlage.html'}]){
+    const f=fixture({...opts,raw:saved('granted')});
+    f.controller.boot();f.controller.decide('granted');
+    assert.deepEqual(f.calls,[]);
+    assert.equal(f.actions.includes('load'),false);
+  }
+});
 
 test('Köpguiden följer samma statistikval som övriga publika guider',()=>{
   const f=fixture({url:'https://kavor.se/kopguide-husbil-husvagn.html#checklista'});
