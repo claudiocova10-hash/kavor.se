@@ -62,7 +62,7 @@ test('Local resources, links and fragments resolve without crossing languages', 
     for (const [,attrs,href] of html.matchAll(/<a\s+([^>]*?)href="([^"]+)"/g)) {
       if (attrs.includes('hreflang=')) continue;
       const link = new URL(href,url);
-      if (link.origin===base) assert.equal((/^\/(en|es)\//.exec(link.pathname)?.[1] || 'sv'),lang,url+' → '+href);
+      if (link.origin===base && !link.pathname.startsWith('/assets/')) assert.equal((/^\/(en|es)\//.exec(link.pathname)?.[1] || 'sv'),lang,url+' → '+href);
     }
   }
 });

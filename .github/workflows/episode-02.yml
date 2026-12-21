@@ -1,0 +1,76 @@
+name: Kavor – webbpublicering av avsnitt 2
+on:
+  workflow_dispatch:
+  schedule:
+    # UTC. Start early so the runner can wait for 20:00 Stockholm time.
+    - cron: '43 17,18 23 12 *'
+    - cron: '13 19 23 12 *'
+
+permissions:
+  contents: write
+  pages: write
+concurrency:
+  group: kavor-episode-02
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main' && github.repository == 'claudiocova10-hash/kavor.se'
+    runs-on: ubuntu-latest
+    timeout-minutes: 115
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Check release window and skip a duplicate
+        id: check
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule && "$(date -u +%F)" != 2026-12-23 ]]; then exit 0; fi
+          if [[ -f assets/luna-bruno/02-vilken-otur.mp4 ]]; then exit 0; fi
+          echo "prepare=yes" >> "$GITHUB_OUTPUT"
+      - name: Prepare and test without publishing
+        if: steps.check.outputs.prepare == 'yes'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases/assets/918436733" -H 'Accept: application/octet-stream' > "$RUNNER_TEMP/episode.zip"
+          python3 .github/scripts/episode-02.py "$RUNNER_TEMP/episode.zip"
+          node --test tests/luna-bruno.test.cjs tests/languages.test.cjs
+          git add -- index.html en/index.html es/index.html assets/luna-bruno/02-*
+          git diff --cached --check
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Publicera Luna och Brunos resor, avsnitt 2, på tre språk'
+      - name: Publish only on 23 December 2026 at or after 19:00 UTC
+        if: steps.check.outputs.prepare == 'yes' && github.event_name == 'schedule'
+        run: |
+          due=$(date -u -d '2026-12-23 19:00:00 UTC' +%s)
+          wait_for=$((due - $(date -u +%s)))
+          if ((wait_for > 0)); then sleep "$wait_for"; fi
+          test "$(date -u +%s)" -ge "$due"
+          test "$(date -u +%F)" = 2026-12-23
+          if ! git push origin HEAD:main; then
+            git fetch origin main
+            git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' rebase origin/main
+            git push origin HEAD:main
+          fi
+      - name: Request Pages build of main (unchanged on a manual test)
+        if: steps.check.outputs.prepare == 'yes' || github.event_name == 'schedule' && hashFiles('assets/luna-bruno/02-vilken-otur.mp4') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then
+            if [[ "$(date -u +%F)" != 2026-12-23 ]]; then exit 0; fi
+            if curl -fsS https://kavor.se/ | grep -q 'id="luna-bruno-02"'; then exit 0; fi
+          fi
+          gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds"
+      - name: Verify the three live pages
+        if: github.event_name == 'schedule' && steps.check.outputs.prepare == 'yes'
+        run: |
+          for attempt in {1..20}; do
+            ok=0
+            for lang in '' 'en/' 'es/'; do
+              if curl -fsSL "https://kavor.se/$lang?episode=02-$attempt" | grep -q 'id="luna-bruno-02"'; then ok=$((ok+1)); fi
+            done
+            if [[ $ok == 3 ]] && curl -fsSI 'https://kavor.se/assets/luna-bruno/02-vilken-otur.mp4'; then exit 0; fi
+            sleep 15
+          done
+          exit 1

@@ -122,3 +122,7 @@
   .episode-links { justify-content: center; gap: 8px; }
   .episode-links a { gap: 6px; padding-inline: 12px; font-size: .94rem; }
 }
+
+.episode + .episode {
+  margin-top: clamp(24px, 4vw, 48px);
+}

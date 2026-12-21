@@ -27,3 +27,28 @@ test('Episode 1 is playable on each homepage with matching links and subtitle tr
     }
   }
 });
+
+test('Episode 2 is published as one complete release, ahead of episode 1', () => {
+  const dir = path.join(root, 'assets/luna-bruno');
+  const released = fs.existsSync(path.join(dir, '02-vilken-otur.mp4'));
+  for (const lang of ['sv', 'en', 'es']) {
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'index.html'), 'utf8');
+    assert.equal(html.includes('id="luna-bruno-02"'), released);
+    if (!released) continue;
+    const block = fs.readFileSync(path.join(dir, '02-' + lang + '.html'), 'utf8');
+    assert.ok(html.includes(block) && html.indexOf(block) < html.indexOf('id="luna-bruno-01"'));
+    const hash = require('node:crypto').createHash('sha256').update(block).digest('base64');
+    assert.ok(fs.readFileSync(path.join(root, 'luna-bruno.js'), 'utf8').includes(hash));
+    assert.match(block, /playsinline controls preload="none"/);
+    assert.doesNotMatch(block, /autoplay|muted|DhKyvGYhXE9|1521450039833104/);
+    for (const [, file] of block.matchAll(/(?:poster|src)="([^"]+)"/g)) {
+      assert.ok(fs.statSync(path.join(root, file)).size > 0);
+    }
+    const tracks = [...block.matchAll(/<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"( default)?>/g)];
+    assert.deepEqual(tracks.map(track => track[1]), ['sv', 'en', 'es']);
+    for (const [, code, file, selected] of tracks) {
+      assert.equal(Boolean(selected), code === lang && lang !== 'sv');
+      assert.equal(fs.readFileSync(path.join(root, file), 'utf8').split(' --> ').length, 10);
+    }
+  }
+});
