@@ -32,7 +32,7 @@ document.querySelector('.travel-series')?.addEventListener('play', event => {
 async function premiere() {
   const first = document.getElementById('luna-bruno-01');
   if (!first || document.getElementById('luna-bruno-02')) return;
-  const elapsed = Date.now() - Date.parse('2026-12-23T19:00:00Z');
+  const elapsed = Date.now() - Date.parse('2026-12-22T15:56:00Z');
   if (elapsed < 0) {
     setTimeout(premiere, Math.min(-elapsed, 86400000));
     return;
