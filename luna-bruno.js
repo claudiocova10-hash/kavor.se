@@ -28,33 +28,28 @@ document.querySelector('.travel-series')?.addEventListener('play', event => {
 }, true);
 
 // Bridge the Pages build and CDN cache for visitors already on the homepage.
-// New pages include both films directly, even when JavaScript is disabled.
-async function premiere() {
-  const first = document.getElementById('luna-bruno-01');
-  if (!first || document.getElementById('luna-bruno-02')) return;
-  const elapsed = Date.now() - Date.parse('2026-12-22T15:56:00Z');
+// New pages include all films directly, even when JavaScript is disabled.
+async function premiere(id, previous, release, film, hashes) {
+  const first = document.getElementById('luna-bruno-' + previous);
+  if (!first || document.getElementById('luna-bruno-' + id)) return;
+  const elapsed = Date.now() - Date.parse(release);
   if (elapsed < 0) {
-    setTimeout(premiere, Math.min(-elapsed, 86400000));
+    setTimeout(() => premiere(id, previous, release, film, hashes), Math.min(-elapsed, 86400000));
     return;
   }
   const lang = document.documentElement.lang;
-  const hashes = {
-    sv: '5kfKkLLaJDp0rHNrfFP/bNHlPKnr97FOpvjbzA+C5D0=',
-    en: 'LlACKUV3UxlrvYPddRpw/G6uGwvLlCxXfmw1rXIhMdE=',
-    es: '17mXeyX/SSjF54nS3jbVP3TGmnhBCjQa4JHD3GtlKFk='
-  };
   if (!hashes[lang]) return;
   const raw = 'https://raw.githubusercontent.com/claudiocova10-hash/kavor.se/main';
   const base = '/assets/luna-bruno/';
   for (const host of (elapsed < 120000 ? [raw, ''] : ['', raw])) {
     try {
-      const response = await fetch(host + base + '02-' + lang + '.html?release=' + Math.floor(elapsed / 5000), {
+      const response = await fetch(host + base + id + '-' + lang + '.html?release=' + Math.floor(elapsed / 5000), {
         credentials: 'omit', integrity: 'sha256-' + hashes[lang], referrerPolicy: 'no-referrer'
       });
       if (!response.ok) continue;
       const template = document.createElement('template');
       template.innerHTML = await response.text();
-      const entry = template.content.querySelector('#luna-bruno-02');
+      const entry = template.content.querySelector('#luna-bruno-' + id);
       if (host) {
         const video = entry.querySelector('video');
         video.crossOrigin = 'anonymous';
@@ -65,15 +60,24 @@ async function premiere() {
           }
         }
         video.addEventListener('error', () => {
-          video.src = base + '02-vilken-otur.mp4';
+          video.src = base + film;
         }, {once: true});
       }
       setupEpisode(entry.querySelector('.episode-player'));
       first.before(entry);
-      first.closest('section').setAttribute('aria-labelledby', 'series-title-02');
+      first.closest('section').setAttribute('aria-labelledby', 'series-title-' + id);
       return;
-    } catch { /* A missing or incomplete release must leave episode 1 usable. */ }
+    } catch { /* A missing or incomplete release must leave older episodes usable. */ }
   }
-  if (elapsed < 3600000) setTimeout(premiere, elapsed < 60000 ? 5000 : 30000);
+  if (elapsed < 3600000) setTimeout(() => premiere(id, previous, release, film, hashes), elapsed < 60000 ? 5000 : 30000);
 }
-premiere();
+premiere('02', '01', '2026-12-22T15:56:00Z', '02-vilken-otur.mp4', {
+  sv: '5kfKkLLaJDp0rHNrfFP/bNHlPKnr97FOpvjbzA+C5D0=',
+  en: 'LlACKUV3UxlrvYPddRpw/G6uGwvLlCxXfmw1rXIhMdE=',
+  es: '17mXeyX/SSjF54nS3jbVP3TGmnhBCjQa4JHD3GtlKFk='
+});
+premiere('03', '02', '2026-12-28T17:00:00Z', '03-det-piper.mp4', {
+  sv: 'L4ISb6wNf/MFuZ6EsB+r7Gk8TsUOGAtoGIgGkGQLjFw=',
+  en: 'j0MKHE1QzE5zkxr4i8CNMTVhE7RTmFKXg5Cn5hy58T0=',
+  es: 'lvxXtTeYNUgGguJ/gCMaRP6hwOaINqLr9wfsNdVBwX0='
+});
