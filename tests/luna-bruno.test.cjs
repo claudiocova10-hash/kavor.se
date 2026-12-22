@@ -86,3 +86,36 @@ test('Episode 3 is published as one complete release, ahead of episode 2', () =>
     }
   }
 });
+
+test('Episode 4 is published as one complete release, ahead of episode 3', () => {
+  const script = fs.readFileSync(path.join(root, 'luna-bruno.js'), 'utf8');
+  assert.ok(script.includes("premiere('04', '03', '2027-01-04T17:00:00Z'"));
+  const dir = path.join(root, 'assets/luna-bruno');
+  const released = fs.existsSync(path.join(dir, '04-det-ar-svinkallt.mp4'));
+  for (const lang of ['sv', 'en', 'es']) {
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'index.html'), 'utf8');
+    assert.equal(html.includes('id="luna-bruno-04"'), released);
+    if (!released) continue;
+    const block = fs.readFileSync(path.join(dir, '04-' + lang + '.html'), 'utf8');
+    const previous = html.includes('id="luna-bruno-03"') ? '03' : '02';
+    assert.ok(html.includes(block) && html.indexOf(block) < html.indexOf('id="luna-bruno-' + previous + '"'));
+    const hash = require('node:crypto').createHash('sha256').update(block).digest('base64');
+    assert.ok(script.includes(hash));
+    assert.match(block, /playsinline controls preload="none"/);
+    assert.doesNotMatch(block, /autoplay|muted|DhKyvGYhXE9|1521450039833104/);
+    assert.doesNotMatch(block, /1183138997974553|DhQboO1FOHk/);
+    assert.match(block, /href="https:\/\/www\.facebook\.com\//);
+    assert.match(block, /href="https:\/\/www\.instagram\.com\//);
+    assert.match(block, /aria-labelledby="series-title-04 episode-04"/);
+    assert.match(block, /src="\/assets\/luna-bruno\/04-det-ar-svinkallt.mp4"/);
+    for (const [, file] of block.matchAll(/(?:poster|src)="([^"]+)"/g)) {
+      assert.ok(fs.statSync(path.join(root, file)).size > 0);
+    }
+    const tracks = [...block.matchAll(/<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"( default)?>/g)];
+    assert.deepEqual(tracks.map(track => track[1]), ['sv', 'en', 'es']);
+    for (const [, code, file, selected] of tracks) {
+      assert.equal(Boolean(selected), code === lang && lang !== 'sv');
+      assert.equal(fs.readFileSync(path.join(root, file), 'utf8').split(' --> ').length, 16);
+    }
+  }
+});

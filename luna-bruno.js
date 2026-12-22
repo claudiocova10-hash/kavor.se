@@ -30,7 +30,7 @@ document.querySelector('.travel-series')?.addEventListener('play', event => {
 // Bridge the Pages build and CDN cache for visitors already on the homepage.
 // New pages include all films directly, even when JavaScript is disabled.
 async function premiere(id, previous, release, film, hashes) {
-  const first = document.getElementById('luna-bruno-' + previous);
+  const first = document.getElementById('luna-bruno-' + previous) || document.querySelector('.travel-series .episode');
   if (!first || document.getElementById('luna-bruno-' + id)) return;
   const elapsed = Date.now() - Date.parse(release);
   if (elapsed < 0) {
@@ -64,7 +64,12 @@ async function premiere(id, previous, release, film, hashes) {
         }, {once: true});
       }
       setupEpisode(entry.querySelector('.episode-player'));
-      first.before(entry);
+      const latest = document.querySelector('.travel-series .episode');
+      if (latest && latest.id > entry.id) {
+        first.before(entry);
+        return;
+      }
+      (latest || first).before(entry);
       first.closest('section').setAttribute('aria-labelledby', 'series-title-' + id);
       return;
     } catch { /* A missing or incomplete release must leave older episodes usable. */ }
@@ -80,4 +85,9 @@ premiere('03', '02', '2026-12-28T17:00:00Z', '03-det-piper.mp4', {
   sv: 'L4ISb6wNf/MFuZ6EsB+r7Gk8TsUOGAtoGIgGkGQLjFw=',
   en: 'j0MKHE1QzE5zkxr4i8CNMTVhE7RTmFKXg5Cn5hy58T0=',
   es: 'lvxXtTeYNUgGguJ/gCMaRP6hwOaINqLr9wfsNdVBwX0='
+});
+premiere('04', '03', '2027-01-04T17:00:00Z', '04-det-ar-svinkallt.mp4', {
+  sv: 'P8xt+bb4OtfUZdoxrgJt/HaW3ZvNx0Mnta4TeJk5DxQ=',
+  en: 'NebrdKE+3MmHfCsoZVtaQTNgQSNKU3nPm8PYa3JBbf8=',
+  es: 'hFtHUd7x0HQvxqk42+E/NRTLjcgzoKjxjh/eyz96Wzg='
 });
