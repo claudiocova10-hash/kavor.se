@@ -41,6 +41,8 @@ test('Episode 2 is published as one complete release, ahead of episode 1', () =>
     assert.ok(fs.readFileSync(path.join(root, 'luna-bruno.js'), 'utf8').includes(hash));
     assert.match(block, /playsinline controls preload="none"/);
     assert.doesNotMatch(block, /autoplay|muted|DhKyvGYhXE9|1521450039833104/);
+    assert.ok(block.includes('href="https://www.facebook.com/reel/1183138997974553"'));
+    assert.ok(block.includes('href="https://www.instagram.com/p/DhQboO1FOHk/"'));
     for (const [, file] of block.matchAll(/(?:poster|src)="([^"]+)"/g)) {
       assert.ok(fs.statSync(path.join(root, file)).size > 0);
     }

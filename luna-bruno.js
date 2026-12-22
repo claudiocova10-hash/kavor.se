@@ -39,9 +39,9 @@ async function premiere() {
   }
   const lang = document.documentElement.lang;
   const hashes = {
-    sv: 'bvI4bcALb8VBIOqgeCjtdyKmCTOX2osuz12/zzErPg4=',
-    en: 'LKNbdEcqfZC+LeRjb1V0seuZzEjCATsCwbMWJtFamLg=',
-    es: 'DWsmvOOZN8ygvGim+YGMcabxZPR9p4YgFcMt1WViHT0='
+    sv: '5kfKkLLaJDp0rHNrfFP/bNHlPKnr97FOpvjbzA+C5D0=',
+    en: 'LlACKUV3UxlrvYPddRpw/G6uGwvLlCxXfmw1rXIhMdE=',
+    es: '17mXeyX/SSjF54nS3jbVP3TGmnhBCjQa4JHD3GtlKFk='
   };
   if (!hashes[lang]) return;
   const raw = 'https://raw.githubusercontent.com/claudiocova10-hash/kavor.se/main';
