@@ -101,3 +101,8 @@ premiere('05', '04', '2027-01-11T17:00:00Z', '05-har-du-glomt-nat.mp4', {
   en: 'QZ07nsgZPu9TxPJuLvK17HhMlCXjzYD9a2+e9PVIeqM=',
   es: 'Rbj5GRQ8D7tl7aARxHJ6sHstagdnJzPU+jU4cVB21dE='
 });
+premiere('06', '05', '2027-01-18T17:00:00Z', '06-dromhusbilen.mp4', {
+  sv: 'OD0QOAELXMtV1tjiBopXeoHg1sDWXQCx2eVoefH8moU=',
+  en: 'WspEgUzfU9qFMbQxPK2YBSkEG53DMNvsSAbjZ23J+cw=',
+  es: '+An/e3DmswVzb1uWB7RyDkKC5YUWnheUlMoeh/FkDP0='
+});

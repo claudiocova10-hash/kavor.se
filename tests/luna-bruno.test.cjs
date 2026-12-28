@@ -193,3 +193,40 @@ test('Episode 5 is published as one complete release, ahead of previous episodes
     }
   }
 });
+
+test('Episode 6 is published as one complete release, ahead of previous episodes', () => {
+  const script = fs.readFileSync(path.join(root, 'luna-bruno.js'), 'utf8');
+  assert.ok(script.includes("premiere('06', '05', '2027-01-18T17:00:00Z'"));
+  const dir = path.join(root, 'assets/luna-bruno');
+  const released = fs.existsSync(path.join(dir, '06-dromhusbilen.mp4'));
+  for (const lang of ['sv', 'en', 'es']) {
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'index.html'), 'utf8');
+    assert.equal(html.includes('id="luna-bruno-06"'), released);
+    if (!released) continue;
+    const block = fs.readFileSync(path.join(dir, '06-' + lang + '.html'), 'utf8');
+    assert.ok(html.includes(block));
+    for (const id of ['05','04','03b','03','02']) {
+      const pos = html.indexOf('id="luna-bruno-' + id + '"');
+      if (pos >= 0) assert.ok(html.indexOf(block) < pos);
+    }
+    assert.equal(html.split('id="luna-bruno-06"').length, 2);
+    const hash = require('node:crypto').createHash('sha256').update(block).digest('base64');
+    assert.ok(script.includes(hash));
+    assert.match(block, /playsinline controls preload="none"/);
+    assert.doesNotMatch(block, /autoplay|muted|DhKyvGYhXE9|1521450039833104/);
+    assert.doesNotMatch(block, /1183138997974553|DhQboO1FOHk/);
+    assert.match(block, /href="https:\/\/www\.facebook\.com\//);
+    assert.match(block, /href="https:\/\/www\.instagram\.com\//);
+    assert.match(block, /aria-labelledby="series-title-06 episode-06"/);
+    assert.match(block, /src="\/assets\/luna-bruno\/06-dromhusbilen.mp4"/);
+    for (const [, file] of block.matchAll(/(?:poster|src)="([^"]+)"/g)) {
+      assert.ok(fs.statSync(path.join(root, file)).size > 0);
+    }
+    const tracks = [...block.matchAll(/<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"( default)?>/g)];
+    assert.deepEqual(tracks.map(track => track[1]), ['sv', 'en', 'es']);
+    for (const [, code, file, selected] of tracks) {
+      assert.equal(Boolean(selected), code === lang && lang !== 'sv');
+      assert.equal(fs.readFileSync(path.join(root, file), 'utf8').split(' --> ').length, 16);
+    }
+  }
+});
