@@ -1,10 +1,6 @@
 name: Kavor – webbpublicering av avsnitt 4
 on:
   workflow_dispatch:
-  schedule:
-    # UTC. Start early so the runner can wait for 18:00 Stockholm time.
-    - cron: '43 15,16 4 1 *'
-    - cron: '13 17 4 1 *'
 
 permissions:
   contents: write

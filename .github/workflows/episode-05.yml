@@ -6,12 +6,6 @@ on:
         description: 'Publicera den 11 januari 2027 tidigast kl. 18 svensk tid. Lämna av för test.'
         type: boolean
         default: false
-  schedule:
-    # UTC. Start early so the runner can wait for 18:00 Stockholm time.
-    - cron: '43 15 11 1 *'
-    - cron: '14,43 16 11 1 *'
-    - cron: '6,28,53 17 11 1 *'
-    - cron: '22 18 11 1 *'
 
 permissions:
   contents: write
