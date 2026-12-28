@@ -14,7 +14,7 @@ with zipfile.ZipFile(sys.argv[1]) as archive:
     for lang in ['sv', 'en', 'es']:
         page = Path('.' if lang == 'sv' else lang) / 'index.html'
         html = page.read_text(encoding='utf-8')
-        previous = '03' if 'id="luna-bruno-03"' in html else '02'
+        previous = '03b' if 'id="luna-bruno-03b"' in html else '03' if 'id="luna-bruno-03"' in html else '02'
         marker = f'      <article class="episode" id="luna-bruno-{previous}"'
         if html.count(marker) != 1 or 'id="luna-bruno-04"' in html:
             sys.exit(f'Unexpected episode list in {page}')

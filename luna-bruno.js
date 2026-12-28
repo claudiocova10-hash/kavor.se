@@ -86,6 +86,11 @@ premiere('03', '02', '2026-12-28T17:00:00Z', '03-det-piper.mp4', {
   en: 'j0MKHE1QzE5zkxr4i8CNMTVhE7RTmFKXg5Cn5hy58T0=',
   es: 'lvxXtTeYNUgGguJ/gCMaRP6hwOaINqLr9wfsNdVBwX0='
 });
+premiere('03b', '03', '2026-12-31T17:00:00Z', '03b-nyarsloftet.mp4', {
+  sv: '0FxvmtKNUw1bS7uLTwdsiHqmD8rNkgk+et8jWATcQcY=',
+  en: '7PUjvGiqHFSZPJPn0DwXJCNuzlgWR9g8mwZyo5wA/5M=',
+  es: 'YnErbsAth2BsYkPgLtZEdWCqvtWGqORVJvcTJx4P9d8='
+});
 premiere('04', '03', '2027-01-04T17:00:00Z', '04-det-ar-svinkallt.mp4', {
   sv: 'P8xt+bb4OtfUZdoxrgJt/HaW3ZvNx0Mnta4TeJk5DxQ=',
   en: 'NebrdKE+3MmHfCsoZVtaQTNgQSNKU3nPm8PYa3JBbf8=',
