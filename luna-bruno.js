@@ -82,9 +82,9 @@ premiere('02', '01', '2026-12-22T15:56:00Z', '02-vilken-otur.mp4', {
   es: '17mXeyX/SSjF54nS3jbVP3TGmnhBCjQa4JHD3GtlKFk='
 });
 premiere('03', '02', '2026-12-28T17:00:00Z', '03-det-piper.mp4', {
-  sv: 'L4ISb6wNf/MFuZ6EsB+r7Gk8TsUOGAtoGIgGkGQLjFw=',
-  en: 'j0MKHE1QzE5zkxr4i8CNMTVhE7RTmFKXg5Cn5hy58T0=',
-  es: 'lvxXtTeYNUgGguJ/gCMaRP6hwOaINqLr9wfsNdVBwX0='
+  sv: 'rI/4lwf83SFkBBS/qbyJwZIRDc0jkyiVveWhKqHKALE=',
+  en: 'Q1b7ZD04XJakuOSz9mMEDL+l9NR7DlEPDnDB9KUDeGY=',
+  es: 'Krtaaa+l3p1saaZaSeAt91mZmL4CybYxjyYx8QBt73M='
 });
 premiere('03b', '03', '2026-12-31T17:00:00Z', '03b-nyarsloftet.mp4', {
   sv: '0FxvmtKNUw1bS7uLTwdsiHqmD8rNkgk+et8jWATcQcY=',
