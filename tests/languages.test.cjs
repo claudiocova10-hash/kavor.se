@@ -10,8 +10,8 @@ const base = 'https://kavor.se';
 const routes = [['sv','/'],['en','/en/'],['es','/es/']];
 const sitemap = read('sitemap.xml');
 
-test('All 14 public pages link to the same page in all three languages', () => {
-  assert.equal(pages.length, 14);
+test('All 15 public pages link to the same page in all three languages', () => {
+  assert.equal(pages.length, 15);
   for (const f of pages) for (const [lang, prefix] of routes) {
     const slug = f === 'index.html' ? '' : f;
     const url = base + prefix + slug;

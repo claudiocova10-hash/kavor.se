@@ -4,10 +4,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const root = path.join(__dirname, '..');
 
-test('Episode 1 is playable on each homepage with matching links and subtitle tracks', () => {
+test('Episode 1 is playable on each series page with matching links and subtitle tracks', () => {
   for (const lang of ['sv', 'en', 'es']) {
-    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'index.html'), 'utf8');
-    assert.match(html, /href="#luna-och-brunos-resor"/);
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'luna-och-brunos-resor.html'), 'utf8');
+    assert.match(html, /id="luna-och-brunos-resor"/);
     const episode = html.match(/<article [^>]*id="luna-bruno-01"[^>]*>[^]*?<\/article>/)?.[0];
     assert.ok(episode, lang);
     const video = episode.match(/<video[^>]*>/)?.[0];
@@ -32,7 +32,7 @@ test('Episode 2 is published as one complete release, ahead of episode 1', () =>
   const dir = path.join(root, 'assets/luna-bruno');
   const released = fs.existsSync(path.join(dir, '02-vilken-otur.mp4'));
   for (const lang of ['sv', 'en', 'es']) {
-    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'index.html'), 'utf8');
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'luna-och-brunos-resor.html'), 'utf8');
     assert.equal(html.includes('id="luna-bruno-02"'), released);
     if (!released) continue;
     const block = fs.readFileSync(path.join(dir, '02-' + lang + '.html'), 'utf8');
@@ -61,7 +61,7 @@ test('Episode 3 is published as one complete release, ahead of episode 2', () =>
   const dir = path.join(root, 'assets/luna-bruno');
   const released = fs.existsSync(path.join(dir, '03-det-piper.mp4'));
   for (const lang of ['sv', 'en', 'es']) {
-    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'index.html'), 'utf8');
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'luna-och-brunos-resor.html'), 'utf8');
     assert.equal(html.includes('id="luna-bruno-03"'), released);
     if (!released) continue;
     const block = fs.readFileSync(path.join(dir, '03-' + lang + '.html'), 'utf8');
@@ -93,7 +93,7 @@ test('Episode 4 is published as one complete release, ahead of episode 3', () =>
   const dir = path.join(root, 'assets/luna-bruno');
   const released = fs.existsSync(path.join(dir, '04-det-ar-svinkallt.mp4'));
   for (const lang of ['sv', 'en', 'es']) {
-    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'index.html'), 'utf8');
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'luna-och-brunos-resor.html'), 'utf8');
     assert.equal(html.includes('id="luna-bruno-04"'), released);
     if (!released) continue;
     const block = fs.readFileSync(path.join(dir, '04-' + lang + '.html'), 'utf8');
@@ -126,7 +126,7 @@ test('New Year special is published as one complete release, ahead of episode 3'
   const dir = path.join(root, 'assets/luna-bruno');
   const released = fs.existsSync(path.join(dir, '03b-nyarsloftet.mp4'));
   for (const lang of ['sv', 'en', 'es']) {
-    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'index.html'), 'utf8');
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'luna-och-brunos-resor.html'), 'utf8');
     assert.equal(html.includes('id="luna-bruno-03b"'), released);
     if (!released) continue;
     const block = fs.readFileSync(path.join(dir, '03b-' + lang + '.html'), 'utf8');
@@ -163,7 +163,7 @@ test('Episode 5 is published as one complete release, ahead of previous episodes
   const dir = path.join(root, 'assets/luna-bruno');
   const released = fs.existsSync(path.join(dir, '05-har-du-glomt-nat.mp4'));
   for (const lang of ['sv', 'en', 'es']) {
-    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'index.html'), 'utf8');
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'luna-och-brunos-resor.html'), 'utf8');
     assert.equal(html.includes('id="luna-bruno-05"'), released);
     if (!released) continue;
     const block = fs.readFileSync(path.join(dir, '05-' + lang + '.html'), 'utf8');
@@ -200,7 +200,7 @@ test('Episode 6 is published as one complete release, ahead of previous episodes
   const dir = path.join(root, 'assets/luna-bruno');
   const released = fs.existsSync(path.join(dir, '06-dromhusbilen.mp4'));
   for (const lang of ['sv', 'en', 'es']) {
-    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'index.html'), 'utf8');
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'luna-och-brunos-resor.html'), 'utf8');
     assert.equal(html.includes('id="luna-bruno-06"'), released);
     if (!released) continue;
     const block = fs.readFileSync(path.join(dir, '06-' + lang + '.html'), 'utf8');
@@ -228,5 +228,32 @@ test('Episode 6 is published as one complete release, ahead of previous episodes
       assert.equal(Boolean(selected), code === lang && lang !== 'sv');
       assert.equal(fs.readFileSync(path.join(root, file), 'utf8').split(' --> ').length, 16);
     }
+  }
+});
+
+test('The archive has its own nav item and all videos live off the homepage', () => {
+  for (const prefix of ['', 'en', 'es']) {
+    const read = f => fs.readFileSync(path.join(root,prefix,f),'utf8');
+    const home = read('index.html');
+    assert.doesNotMatch(home, /<video\b|class="episode"|luna-bruno\.js/);
+    assert.ok(home.includes('/series-redirect.js'));
+    for (const file of fs.readdirSync(path.join(root,'en')).filter(f=>f.endsWith('.html'))) {
+      const nav = read(file).match(/<nav class="nav".*?<\/nav>/s)[0];
+      assert.equal(nav.split('href="luna-och-brunos-resor.html"').length,2);
+    }
+    const archive = read('luna-och-brunos-resor.html');
+    assert.match(archive,/class="series-tab" aria-current="page"/);
+    assert.equal(archive.split('<h1 ').length,2);
+    assert.equal(archive.split('<video ').length,8);
+  }
+});
+
+test('Old links retain the chosen episode, language and query parameters', () => {
+  const script=fs.readFileSync(path.join(root,'series-redirect.js'),'utf8');
+  for(const hash of ['#luna-och-brunos-resor','#luna-bruno-03b','#funktioner']){
+    let result=null;
+    const location={hash,search:'?ref=fb',href:'https://kavor.se/en/?ref=fb'+hash,replace:url=>{result=url}};
+    require('node:vm').runInNewContext(script,{URL,location,window:{addEventListener(){}}});
+    assert.equal(result,hash==='#funktioner'?null:'https://kavor.se/en/luna-och-brunos-resor.html?ref=fb'+(hash.endsWith('resor')?'':hash));
   }
 });

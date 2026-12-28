@@ -126,3 +126,44 @@
 .episode + .episode {
   margin-top: clamp(24px, 4vw, 48px);
 }
+
+/* The archive shows the series name once, with each episode named below. */
+.travel-series {
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:clamp(16px,2.4vw,32px);
+  align-items:stretch;
+}
+#series-heading {
+  grid-column:1/-1;
+  text-align:center;
+  letter-spacing:-.045em;
+  font-size:clamp(2rem,4.7vw,3.8rem);
+  margin:clamp(10px,2vw,26px) 0 8px;
+  line-height:1.08;
+}
+.travel-series .episode {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  text-align:center;
+  gap:16px;
+  padding:clamp(18px,2vw,28px) clamp(14px,1.8vw,22px);
+  margin:0;
+  border-radius:24px;
+}
+.episode-heading {align-self:center}
+.episode-heading .eyebrow {margin:0}
+.episode-heading h2 {
+  position:absolute; width:1px; height:1px; overflow:hidden;
+  clip-path:inset(50%);white-space:nowrap;margin:0;
+}
+.episode-player {width:min(100%,276px,max(225px,39svh))}
+.episode-copy {display:flex;flex-direction:column;flex:1;align-items:center;width:100%}
+.episode-copy h3 {margin:0 0 10px;line-height:1.15;font-size:1.5rem}
+.episode-copy p {font-size:1rem;margin:0 0 20px;line-height:1.5}
+.episode-links {margin-top:auto;justify-content:center;gap:8px}
+.episode-links a {font-size:.9rem;gap:6px;min-height:42px;padding-inline:12px}
+.episode:target {outline:2px solid var(--gold-light);outline-offset:3px}
+@media(max-width:65rem){.travel-series{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:43rem){.travel-series{grid-template-columns:minmax(0,1fr);max-width:455px}}
