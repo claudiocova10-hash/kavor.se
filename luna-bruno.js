@@ -96,3 +96,8 @@ premiere('04', '03', '2027-01-04T17:00:00Z', '04-det-ar-svinkallt.mp4', {
   en: 'NebrdKE+3MmHfCsoZVtaQTNgQSNKU3nPm8PYa3JBbf8=',
   es: 'hFtHUd7x0HQvxqk42+E/NRTLjcgzoKjxjh/eyz96Wzg='
 });
+premiere('05', '04', '2027-01-11T17:00:00Z', '05-har-du-glomt-nat.mp4', {
+  sv: 'CynMfzPomOqZ67I95DrCbzv5wuumcA532j6jB0VV5gU=',
+  en: 'QZ07nsgZPu9TxPJuLvK17HhMlCXjzYD9a2+e9PVIeqM=',
+  es: 'Rbj5GRQ8D7tl7aARxHJ6sHstagdnJzPU+jU4cVB21dE='
+});
