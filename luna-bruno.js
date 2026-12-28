@@ -60,7 +60,7 @@ async function premiere(id, previous, release, film, hashes) {
           }
         }
         video.addEventListener('error', () => {
-          video.src = base + film;
+          video.src = base + (lang === 'sv' ? film : id + '-' + lang + '.mp4');
         }, {once: true});
       }
       setupEpisode(entry.querySelector('.episode-player'));
@@ -78,31 +78,31 @@ async function premiere(id, previous, release, film, hashes) {
 }
 premiere('02', '01', '2026-12-22T15:56:00Z', '02-vilken-otur.mp4', {
   sv: '5kfKkLLaJDp0rHNrfFP/bNHlPKnr97FOpvjbzA+C5D0=',
-  en: 'LlACKUV3UxlrvYPddRpw/G6uGwvLlCxXfmw1rXIhMdE=',
-  es: '17mXeyX/SSjF54nS3jbVP3TGmnhBCjQa4JHD3GtlKFk='
+  en: 'ymyci0MAbur5sZ/iBLLCNL+5hmxZIYz5nxEDXjoZ2/0=',
+  es: '+K6UDLpvaaMUmwANDu/N3Ljot9koNL12y5E6AGGYRP4='
 });
 premiere('03', '02', '2026-12-28T17:00:00Z', '03-det-piper.mp4', {
   sv: 'rI/4lwf83SFkBBS/qbyJwZIRDc0jkyiVveWhKqHKALE=',
-  en: 'Q1b7ZD04XJakuOSz9mMEDL+l9NR7DlEPDnDB9KUDeGY=',
-  es: 'Krtaaa+l3p1saaZaSeAt91mZmL4CybYxjyYx8QBt73M='
+  en: 'AZFzLSS9jxF+k61/lCvI7gJR0YYCuBI2X72fCNUbdJ0=',
+  es: 'uqv+ocjBQB9iqt+V0jG16hYa1InHrzOKrrcJlwhDNZU='
 });
 premiere('03b', '03', '2026-12-31T17:00:00Z', '03b-nyarsloftet.mp4', {
   sv: '0FxvmtKNUw1bS7uLTwdsiHqmD8rNkgk+et8jWATcQcY=',
-  en: '7PUjvGiqHFSZPJPn0DwXJCNuzlgWR9g8mwZyo5wA/5M=',
-  es: 'YnErbsAth2BsYkPgLtZEdWCqvtWGqORVJvcTJx4P9d8='
+  en: '9u3s30F1RzoePA8dIu00DpL36YytZ586nTUhuCbDDyU=',
+  es: '5lWiBIvKwMG5NFgJT7LL1HmMdPA8nZ4cP3dgPptpzMw='
 });
 premiere('04', '03', '2027-01-04T17:00:00Z', '04-det-ar-svinkallt.mp4', {
   sv: 'P8xt+bb4OtfUZdoxrgJt/HaW3ZvNx0Mnta4TeJk5DxQ=',
-  en: 'NebrdKE+3MmHfCsoZVtaQTNgQSNKU3nPm8PYa3JBbf8=',
-  es: 'hFtHUd7x0HQvxqk42+E/NRTLjcgzoKjxjh/eyz96Wzg='
+  en: 'y0U2HuXTlcqiVpfMpo379l6ECOH+uQ1VTj2/i64Sxzk=',
+  es: '0xDPH8vpPNjh1haP2Un0Oci4s4uW5M+EDHztos+z/VI='
 });
 premiere('05', '04', '2027-01-11T17:00:00Z', '05-har-du-glomt-nat.mp4', {
   sv: 'CynMfzPomOqZ67I95DrCbzv5wuumcA532j6jB0VV5gU=',
-  en: 'QZ07nsgZPu9TxPJuLvK17HhMlCXjzYD9a2+e9PVIeqM=',
-  es: 'Rbj5GRQ8D7tl7aARxHJ6sHstagdnJzPU+jU4cVB21dE='
+  en: 'm5iVNwsKMXL56yJvE5JI+EztHZ65gHsjdj4hvBGQbIE=',
+  es: 'MoYi0VYWFG+uhaKcLTgbdzFaDTP5b2YCuoy1ZihZEOA='
 });
 premiere('06', '05', '2027-01-18T17:00:00Z', '06-dromhusbilen.mp4', {
   sv: 'OD0QOAELXMtV1tjiBopXeoHg1sDWXQCx2eVoefH8moU=',
-  en: 'WspEgUzfU9qFMbQxPK2YBSkEG53DMNvsSAbjZ23J+cw=',
-  es: '+An/e3DmswVzb1uWB7RyDkKC5YUWnheUlMoeh/FkDP0='
+  en: 'ovBusuXC091pFTR2Lmvp+uFa3zVD08egRlaWmI5ENWQ=',
+  es: 'vOxr2E6CMBDNoY7kx5NPS53kKxfkE3O1t4j2rEpu9e4='
 });

@@ -22,7 +22,7 @@ test('Episode 1 is playable on each series page with matching links and subtitle
     const tracks = [...episode.matchAll(/<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"( default)?>/g)];
     assert.deepEqual(tracks.map(t => t[1]), ['sv', 'en', 'es']);
     for (const [, code, file, selected] of tracks) {
-      assert.equal(Boolean(selected), code === lang && lang !== 'sv');
+      assert.equal(selected, undefined);
       assert.match(fs.readFileSync(path.join(root, file), 'utf8'), /^WEBVTT\s+00:/);
     }
   }
@@ -49,7 +49,7 @@ test('Episode 2 is published as one complete release, ahead of episode 1', () =>
     const tracks = [...block.matchAll(/<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"( default)?>/g)];
     assert.deepEqual(tracks.map(track => track[1]), ['sv', 'en', 'es']);
     for (const [, code, file, selected] of tracks) {
-      assert.equal(Boolean(selected), code === lang && lang !== 'sv');
+      assert.equal(selected, undefined);
       assert.equal(fs.readFileSync(path.join(root, file), 'utf8').split(' --> ').length, 10);
     }
   }
@@ -74,14 +74,14 @@ test('Episode 3 is published as one complete release, ahead of episode 2', () =>
     assert.match(block, /href="https:\/\/www\.facebook\.com\//);
     assert.match(block, /href="https:\/\/www\.instagram\.com\//);
     assert.match(block, /aria-labelledby="series-title-03 episode-03"/);
-    assert.match(block, /src="\/assets\/luna-bruno\/03-det-piper.mp4"/);
+    assert.ok(block.includes('src="/assets/luna-bruno/03-' + (lang === 'sv' ? 'det-piper' : lang) + '.mp4"'));
     for (const [, file] of block.matchAll(/(?:poster|src)="([^"]+)"/g)) {
       assert.ok(fs.statSync(path.join(root, file)).size > 0);
     }
     const tracks = [...block.matchAll(/<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"( default)?>/g)];
     assert.deepEqual(tracks.map(track => track[1]), ['sv', 'en', 'es']);
     for (const [, code, file, selected] of tracks) {
-      assert.equal(Boolean(selected), code === lang && lang !== 'sv');
+      assert.equal(selected, undefined);
       assert.equal(fs.readFileSync(path.join(root, file), 'utf8').split(' --> ').length, 19);
     }
   }
@@ -107,14 +107,14 @@ test('Episode 4 is published as one complete release, ahead of episode 3', () =>
     assert.match(block, /href="https:\/\/www\.facebook\.com\//);
     assert.match(block, /href="https:\/\/www\.instagram\.com\//);
     assert.match(block, /aria-labelledby="series-title-04 episode-04"/);
-    assert.match(block, /src="\/assets\/luna-bruno\/04-det-ar-svinkallt.mp4"/);
+    assert.ok(block.includes('src="/assets/luna-bruno/04-' + (lang === 'sv' ? 'det-ar-svinkallt' : lang) + '.mp4"'));
     for (const [, file] of block.matchAll(/(?:poster|src)="([^"]+)"/g)) {
       assert.ok(fs.statSync(path.join(root, file)).size > 0);
     }
     const tracks = [...block.matchAll(/<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"( default)?>/g)];
     assert.deepEqual(tracks.map(track => track[1]), ['sv', 'en', 'es']);
     for (const [, code, file, selected] of tracks) {
-      assert.equal(Boolean(selected), code === lang && lang !== 'sv');
+      assert.equal(selected, undefined);
       assert.equal(fs.readFileSync(path.join(root, file), 'utf8').split(' --> ').length, 16);
     }
   }
@@ -144,14 +144,14 @@ test('New Year special is published as one complete release, ahead of episode 3'
     assert.match(block, /href="https:\/\/www\.facebook\.com\//);
     assert.match(block, /href="https:\/\/www\.instagram\.com\//);
     assert.match(block, /aria-labelledby="series-title-03b episode-03b"/);
-    assert.match(block, /src="\/assets\/luna-bruno\/03b-nyarsloftet.mp4"/);
+    assert.ok(block.includes('src="/assets/luna-bruno/03b-' + (lang === 'sv' ? 'nyarsloftet' : lang) + '.mp4"'));
     for (const [, file] of block.matchAll(/(?:poster|src)="([^"]+)"/g)) {
       assert.ok(fs.statSync(path.join(root, file)).size > 0);
     }
     const tracks = [...block.matchAll(/<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"( default)?>/g)];
     assert.deepEqual(tracks.map(track => track[1]), ['sv', 'en', 'es']);
     for (const [, code, file, selected] of tracks) {
-      assert.equal(Boolean(selected), code === lang && lang !== 'sv');
+      assert.equal(selected, undefined);
       assert.equal(fs.readFileSync(path.join(root, file), 'utf8').split(' --> ').length, 11);
     }
   }
@@ -181,14 +181,14 @@ test('Episode 5 is published as one complete release, ahead of previous episodes
     assert.match(block, /href="https:\/\/www\.facebook\.com\//);
     assert.match(block, /href="https:\/\/www\.instagram\.com\//);
     assert.match(block, /aria-labelledby="series-title-05 episode-05"/);
-    assert.match(block, /src="\/assets\/luna-bruno\/05-har-du-glomt-nat.mp4"/);
+    assert.ok(block.includes('src="/assets/luna-bruno/05-' + (lang === 'sv' ? 'har-du-glomt-nat' : lang) + '.mp4"'));
     for (const [, file] of block.matchAll(/(?:poster|src)="([^"]+)"/g)) {
       assert.ok(fs.statSync(path.join(root, file)).size > 0);
     }
     const tracks = [...block.matchAll(/<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"( default)?>/g)];
     assert.deepEqual(tracks.map(track => track[1]), ['sv', 'en', 'es']);
     for (const [, code, file, selected] of tracks) {
-      assert.equal(Boolean(selected), code === lang && lang !== 'sv');
+      assert.equal(selected, undefined);
       assert.equal(fs.readFileSync(path.join(root, file), 'utf8').split(' --> ').length, 15);
     }
   }
@@ -218,14 +218,14 @@ test('Episode 6 is published as one complete release, ahead of previous episodes
     assert.match(block, /href="https:\/\/www\.facebook\.com\//);
     assert.match(block, /href="https:\/\/www\.instagram\.com\//);
     assert.match(block, /aria-labelledby="series-title-06 episode-06"/);
-    assert.match(block, /src="\/assets\/luna-bruno\/06-dromhusbilen.mp4"/);
+    assert.ok(block.includes('src="/assets/luna-bruno/06-' + (lang === 'sv' ? 'dromhusbilen' : lang) + '.mp4"'));
     for (const [, file] of block.matchAll(/(?:poster|src)="([^"]+)"/g)) {
       assert.ok(fs.statSync(path.join(root, file)).size > 0);
     }
     const tracks = [...block.matchAll(/<track [^>]*srclang="(\w+)"[^>]*src="([^"]+)"( default)?>/g)];
     assert.deepEqual(tracks.map(track => track[1]), ['sv', 'en', 'es']);
     for (const [, code, file, selected] of tracks) {
-      assert.equal(Boolean(selected), code === lang && lang !== 'sv');
+      assert.equal(selected, undefined);
       assert.equal(fs.readFileSync(path.join(root, file), 'utf8').split(' --> ').length, 16);
     }
   }
@@ -244,7 +244,7 @@ test('The archive has its own nav item and all videos live off the homepage', ()
     const archive = read('luna-och-brunos-resor.html');
     assert.match(archive,/class="series-tab" aria-current="page"/);
     assert.equal(archive.split('<h1 ').length,2);
-    assert.equal(archive.split('<video ').length,8);
+    assert.equal(archive.split('<video ').length - 1,8);
   }
 });
 
@@ -256,4 +256,33 @@ test('Old links retain the chosen episode, language and query parameters', () =>
     require('node:vm').runInNewContext(script,{URL,location,window:{addEventListener(){}}});
     assert.equal(result,hash==='#funktioner'?null:'https://kavor.se/en/luna-och-brunos-resor.html?ref=fb'+(hash.endsWith('resor')?'':hash));
   }
+});
+
+test('All eight films follow the page language, with episode 7 first and optional captions', () => {
+  const sources = new Set();
+  for (const lang of ['sv', 'en', 'es']) {
+    const html = fs.readFileSync(path.join(root, lang === 'sv' ? '' : lang, 'luna-och-brunos-resor.html'), 'utf8');
+    const articles = [...html.matchAll(/<article class="episode" id="luna-bruno-(\w+)"[^>]*>([^]*?)<\/article>/g)];
+    assert.deepEqual(articles.map(m => m[1]), ['07','06','05','04','03b','03','02','01']);
+    for (const [, id, block] of articles) {
+      const src = block.match(/<video[^>]+src="([^"]+)"/)[1];
+      assert.ok(src.startsWith('/assets/luna-bruno/' + id + '-'));
+      if (lang !== 'sv') assert.equal(src, '/assets/luna-bruno/' + id + '-' + lang + '.mp4');
+      assert.ok(block.includes('href="' + src + '"'));
+      assert.ok(fs.statSync(path.join(root, src)).size > 100000);
+      sources.add(src);
+      const poster = block.match(/poster="([^"]+)"/)[1];
+      assert.ok(poster.startsWith('/assets/luna-bruno/' + id + '-'));
+      assert.ok(fs.statSync(path.join(root, poster)).size);
+      assert.doesNotMatch(block, /<track[^>]+ default/);
+      assert.ok(block.includes('kind="captions" srclang="' + lang + '"'));
+      assert.match(block, /playsinline controls preload="none"/);
+      for (const track of ['sv','en','es']) {
+        const file = '/assets/luna-bruno/' + id + '-' + track + '.vtt';
+        assert.ok(block.includes('src="' + file + '"'));
+        assert.match(fs.readFileSync(path.join(root, file), 'utf8'), /^WEBVTT\s+00:/);
+      }
+    }
+  }
+  assert.equal(sources.size, 24);
 });
