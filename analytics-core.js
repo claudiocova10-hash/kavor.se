@@ -35,6 +35,33 @@
   function cleanUrl(value,originOnly=false){
     try{const url=new URL(value);return /^https?:$/.test(url.protocol)?url.origin+(originOnly?'/':url.pathname):''}catch{return ''}
   }
+  // Only send known campaign labels to GA4. Never forward raw queries, click IDs or search terms.
+  const searchGuides=new Map([
+    ['/varmen-fungerar-inte-husbil-husvagn.html','varme'],
+    ['/kylskap-kyler-inte-husbil-husvagn.html','kylskap'],
+    ['/12v-bodelsbatteri-husbil-husvagn.html','bodelsbatteri'],
+    ['/vattenpump-husbil-husvagn.html','vattenpump'],
+    ['/kopguide-husbil-husvagn.html','kopguide'],
+  ]);
+  function campaignFields(value){
+    const {pathname,searchParams:params}=new URL(value);
+    const single=(key,expected)=>params.getAll(key).length===1&&params.get(key)===expected;
+    const guide=searchGuides.get(pathname.replace(/^\/(en|es)\//,'/'));
+    const campaign='kavor_sok_se_202701';
+    const paid={campaign_source:'google',campaign_medium:'cpc'};
+    if(single('utm_source','google')&&single('utm_medium','cpc')){
+      if(guide&&single('utm_campaign',campaign)){
+        return {...paid,campaign_name:campaign,campaign_content:guide};
+      }
+      return paid;
+    }
+    // Auto-tagging alone does not identify which campaign was clicked.
+    if(!params.has('utm_source')&&!params.has('utm_medium')&&
+       ['gclid','gbraid','wbraid'].some(key=>params.getAll(key).length===1&&/^[A-Za-z0-9_-]{6,512}$/.test(params.get(key)))){
+      return paid;
+    }
+    return {};
+  }
   function storeLink(value){
     try{
       const url=new URL(value);
@@ -55,9 +82,10 @@
     function activate(){
       if(active||!measurable||readChoice(choice,now())?.choice!=='granted')return;
       active=true;enableTag();
-      const page={page_location:cleanUrl(url),page_referrer:cleanUrl(referrer,true),page_title:title};
+      const page={page_location:cleanUrl(url),page_referrer:cleanUrl(referrer,true),page_title:title,...campaignFields(url)};
       send('consent','default',{...denied});
       send('consent','update',{...denied,analytics_storage:'granted'});
+      send('set','ads_data_redaction',true);
       send('js',new Date(now()));
       // Let the Google tag send its normal page view; do not send a second manual one.
       send('config',id,{...page,send_page_view:true,allow_google_signals:false,allow_ad_personalization_signals:false,cookie_expires:90*86400,cookie_update:false,linker:{accept_incoming:false}});

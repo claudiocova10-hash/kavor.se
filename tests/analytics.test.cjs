@@ -9,6 +9,64 @@ function fixture(options={}){
   return{controller,calls,actions,raw:()=>raw,setRaw:value=>{raw=value},advance:delta=>{time+=delta}};
 }
 const saved=choice=>JSON.stringify({version:1,choice,at:initial});
+const tags='utm_source=google&utm_medium=cpc&utm_campaign=kavor_sok_se_202701';
+
+test('kampanjens fem guider får fasta GA4-fält först med samtycke, även i översättningar',()=>{
+  const guides={
+    'varmen-fungerar-inte-husbil-husvagn':'varme',
+    'kylskap-kyler-inte-husbil-husvagn':'kylskap',
+    '12v-bodelsbatteri-husbil-husvagn':'bodelsbatteri',
+    'vattenpump-husbil-husvagn':'vattenpump',
+    'kopguide-husbil-husvagn':'kopguide'
+  };
+  for(const [path,guide] of Object.entries(guides))for(const lang of ['','en/','es/']){
+    const base='https://kavor.se/'+lang+path+'.html';
+    const url=base+'?'+tags+'&utm_content=private&utm_term=secret&gclid=private123&email=test%40example.org#token';
+    const f=fixture({url});
+    f.controller.boot();
+    assert.deepEqual(f.calls,[]);
+    f.controller.decide('granted');f.controller.sync();
+    const configs=f.calls.filter(c=>c[0]==='config');
+    assert.equal(configs.length,1);
+    const config=configs[0][2];
+    assert.equal(config.page_location,base);
+    assert.equal(config.campaign_source,'google');
+    assert.equal(config.campaign_medium,'cpc');
+    assert.equal(config.campaign_name,'kavor_sok_se_202701');
+    assert.equal(config.campaign_content,guide);
+    assert.equal(f.controller.trackStore('https://apps.apple.com/se/app/kavor/id6796431004','guide'),true);
+    assert.doesNotMatch(JSON.stringify(f.calls),/private|secret|token|gclid|utm_|example\.org/);
+    assert.doesNotMatch(f.raw(),/campaign|google|kavor_sok/);
+  }
+});
+
+test('automatisk märkning anger endast Google CPC; okända och dubbla värden läcker inte',()=>{
+  function config(query){
+    const f=fixture({raw:saved('granted'),url:'https://kavor.se/kopguide-husbil-husvagn.html?'+query});
+    f.controller.boot();
+    assert.doesNotMatch(JSON.stringify(f.calls),/private|secret|gclid|gbraid|wbraid/);
+    return f.calls.find(c=>c[0]==='config')[2];
+  }
+  for(const key of ['gclid','gbraid','wbraid']){
+    const c=config(key+'=private_123');
+    assert.equal(c.campaign_source,'google');assert.equal(c.campaign_medium,'cpc');
+    assert.equal(c.campaign_name,undefined);
+  }
+  for(const query of ['','gclid=','utm_source=google','gclid=private_123&utm_source=other',tags+'&utm_medium=private','utm_source=private&utm_medium=cpc']){
+    assert.equal(config(query).campaign_source,undefined);
+  }
+  assert.equal(config(tags+'&utm_campaign=private').campaign_name,undefined);
+  assert.equal(config('utm_source=google&utm_medium=cpc&utm_campaign=secret').campaign_name,undefined);
+});
+
+test('kampanjlänkar åsidosätter aldrig avslag, testläge eller privata sidor',()=>{
+  for(const opts of [{raw:saved('denied')},{raw:core.testChoice(true,initial)},{raw:saved('granted'),automated:true},{raw:saved('granted'),private:true}]){
+    const f=fixture({...opts,url:'https://kavor.se/'+(opts.private?'account':'kopguide-husbil-husvagn')+'.html?'+tags});
+    f.controller.boot();
+    assert.deepEqual(f.calls,[]);
+    assert.equal(f.actions.includes('load'),false);
+  }
+});
 
 test('testläget spärrar mätning på alla språk och sparas som avslag även för äldre sidor',()=>{
   const raw=core.testChoice(true,initial);
